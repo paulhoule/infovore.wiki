@@ -8,3 +8,10 @@ Infovore also contains two modules that are not supported in the 1.0 version:
 
 * basekb-reports,  for generating reports based on Freebase data
 * inspector,  scalable tools for superficial analysis and validation of RDF data.
+
+There are four specific tasks that you may wish to accomplish with Infovore
+
+* [Create :BaseKBPro from a Freebase Quad Dump]
+* [Create :BaseKBLite from :BaseKBPro]
+* [Run the basekb-tests over :BaseKBPro or :BaseKBLite]
+* [Run Grounded SPARQL queries over :BaseKBPro or :BaseKBLite]
