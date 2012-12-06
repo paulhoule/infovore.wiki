@@ -13,5 +13,6 @@ There are four specific tasks that you may wish to accomplish with Infovore
 
 * [Create :BaseKBPro from a Freebase Quad Dump](wiki/ConvertQuadDump)
 * [Create :BaseKBLite from :BaseKBPro] (wiki/CreateLite) 
-* [Run the basekb-tests over :BaseKBPro or :BaseKBLite]
-* [Run Grounded SPARQL queries over :BaseKBPro or :BaseKBLite]
+* [Run the basekb-tests over :BaseKBPro or :BaseKBLite] (wiki/RunTests)
+* [Run Grounded SPARQL queries over :BaseKBPro or :BaseKBLite] (wiki/GroundedSparql)
+
