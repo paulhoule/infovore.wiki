@@ -4,7 +4,9 @@
 
 Once you've built the software and configured environment variables as described in [Converting the quad dump](wiki/Converting-the-quad-dump) and created a copy of :BaseKB Pro,  creating :BaseKB Lite is as simple as
 
+```
 $ createLite.sh
+```
 
 This process takes several hours to complete and will deliver the files into the "baseKBLite" subdirectory of the "output" directory.
 
