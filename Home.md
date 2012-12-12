@@ -11,8 +11,8 @@ Infovore also contains two modules that are not supported in the 1.0 version:
 
 There are four specific tasks that you may wish to accomplish with Infovore
 
-* [Create :BaseKBPro from a Freebase Quad Dump](wiki/ConvertQuadDump)
-* [Create :BaseKBLite from :BaseKBPro] (wiki/CreateLite) 
+* [Create :BaseKBPro from a Freebase Quad Dump](wiki/Converting-the-quad-dump)
+* [Create :BaseKBLite from :BaseKBPro] (wiki/Create-BaseKB-Lite) 
 * [Run the basekb-tests over :BaseKBPro or :BaseKBLite] (wiki/RunTests)
 * [Run Grounded SPARQL queries over :BaseKBPro or :BaseKBLite] (wiki/GroundedSparql)
 
