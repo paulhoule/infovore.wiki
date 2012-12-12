@@ -25,7 +25,8 @@ As currently configured, the instance directory grows to 80GB in the process of 
 
 First you should build and run the script that installs the path and environment variables to run infovore
 
-$ mvn clean install $ source hydroxide-apps/path.sh
+$ mvn clean install 
+$ source hydroxide-apps/path.sh
 
 then do
 
