@@ -35,3 +35,25 @@ http://www.springframework.org/schema/util http://www.springframework.org/schema
                 </util:map></constructor-arg>
         </bean>
 ```
+
+By default the basekb-tools will connect to a SPARQL protocol endpoint at http://localhost:8890/sparql/.  You can change this by copying this file to
+
+```
+basekb-core/src/main/resources/basekb-defaults.xml 
+```
+
+and editing the appropriate <value> element.
+
+Once you have configured the tools,  you need to make sure these are incorporated into the system by rebuilding infovore
+
+```
+$ cd infovore
+$ mvn clean install
+```
+
+and then running the tests
+
+```
+$ cd basekb-tests
+$ mvn test
+```
