@@ -35,7 +35,6 @@ Name rewriting
 Grounded SPARQL implements the same name resolution behavior as graphd, the proprietary database that powers Freebase. 
 
 Freebase names are composed of a number of tokens, like `/book/magazine` we convert these to RDF by replacing slashes with periods, unescaping Unicode characters, and adding a prefix 
-
 ```
 <http://rdf.basekb.com/ns/book.magazine>
 ```
