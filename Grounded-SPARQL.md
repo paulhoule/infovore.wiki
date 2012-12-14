@@ -18,7 +18,7 @@ select ?date {
       basekb:en.united_states basekb:location.dated_location.date_founded ?date . 
    }
 }
-111
+```
 
 GroundedSparql is standard SPARQL 1.1 with two transformations: (i) identifiers in the basekb: namespace are rewritten for convenience and (ii) a set of default prefix declarations is added to all queries. 
 
