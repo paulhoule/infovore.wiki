@@ -10,43 +10,42 @@ select ?date {
 } 
 ```
 
-is difficult to understand. basekb-tools resolve names in a manner similiar to graphd, the proprietary database used by Freebase. With basekb-tools, you can write queries in GroundedSparql, which looks like 
+is difficult to write and understand. basekb-tools resolve names in a manner similiar to graphd, the proprietary database used by Freebase. With basekb-tools, you can write queries in GroundedSparql, which looks like 
+
+```sparql
 select ?date {
    graph public:baseKB {
       basekb:en.united_states basekb:location.dated_location.date_founded ?date . 
    }
-} 
+}
+111
 
 GroundedSparql is standard SPARQL 1.1 with two transformations: (i) identifiers in the basekb: namespace are rewritten for convenience and (ii) a set of default prefix declarations is added to all queries. 
 
 basekb-tools also contains a test suite that tests for the correct operation of :BaseKB in conjunction with basekb-tools 
 
-About Grounded SPARQL¶
+About Grounded SPARQL
 
 Grounded SPARQL is a transformation that transforms a standard SPARQL 1.1 query into a standard SPARQL 1.1 query, rewriting names and adding prefix declarations. 
 
 basekb-tools uses the SPARQL parser in Jena to perform rewriting, so basekb-tools will not accept proprietary variations in SPARQL syntax. This might surprise you if you use OpenLink Virtuoso, which accepts nonstandard syntax in many situations. 
 
-Name rewriting¶
+Name rewriting
 
 Grounded SPARQL implements the same name resolution behavior as graphd, the proprietary database that powers Freebase. 
 
-Freebase names are composed of a number of tokens, like 
-/book/magazine
+Freebase names are composed of a number of tokens, like `/book/magazine` we convert these to RDF by replacing slashes with periods, unescaping Unicode characters, and adding a prefix 
 
-we convert these to RDF by replacing slashes with periods, unescaping Unicode characters, and adding a prefix 
+```
 <http://rdf.basekb.com/ns/book.magazine>
+```
 
-To resolve a name like this to the mid identifier, we need to follow a chain that starts at the root namespace, basekb:m.01. Resolving a name is a matter of following links on a directed acyclic graph: 
+To resolve a name like this to the mid identifier, we need to follow a chain that starts at the root namespace, `basekb:m.01`. Resolving a name is a matter of following links on a directed acyclic graph: 
 
- 
+The object `basekb:m.02k9ydn` is a `basekb:type.type` which is known as `basekb:publishing.magazine`,
+`basekb:book.magazine`, and `basekb:periodicals.magazine`.
 
-The object basekb:m.02k9ydn is a basekb:type.type which is known as: 
-basekb:publishing.magazine
-basekb:book.magazine, and
-basekb:periodicals.magazine
-
-The other three objects in the graph above are basekb:type.namespace objects. To resolve any of the names, we start at the root node and follow arcs labeled with name segments ('publishing', 'book', 'magazine', etc.) 
+The other three objects in the graph above are `basekb:type.namespace` objects. To resolve any of the names, we start at the root node and follow arcs labeled with name segments ('publishing', 'book', 'magazine', etc.) 
 
 :BaseKB uses namespaces as predicates that mean 
     "?subject has name ?object in the ?predicate namespace"
