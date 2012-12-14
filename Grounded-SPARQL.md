@@ -52,26 +52,35 @@ The other three objects in the graph above are `basekb:type.namespace` objects. 
     "?subject has name ?object in the ?predicate namespace"
 
 The graph above is expressed as follows in RDF 
+
+```
 basekb:m.01xryvc basekb:m.01 "publishing","book" .
 basekb:m.09rkx5w basekb:m.01 "periodicals" .
 basekb:m.02k9ydn
    basekb:m.01xryvc "magazine" ;
    basekb:m.09rkx5w "magazine" .
+```
 
-GroundedSparql implements this behavior, so any of the three names above will be rewritten with basekb:m.02k9ydn. 
+GroundedSparql implements this behavior, so any of the three names above will be rewritten with `basekb:m.02k9ydn`. 
 
 #Redirection of obsolete mids
 
 Freebase sometimes merges topics, and when that happens, graphd replaces the old mid for the topic with the new mid. basekb-tools also performs this behavior, following statements of the form 
+
+```
 ?newIdentifier basekb:basekb.thing.replaces ?oldIdentifier .
+```
 
 The basekb:basekb.thing.replaces is the inverse property of fbase:dataworld.gardening_hint.replaced_by; reversing the direction of this process early in our processing chain helps us process Freebase data in a scalable streaming mode. 
 
 #Default prefixes
 
 For query writing convenience, basekb-tools appends the following prefixes to all queries 
+
+```
 prefix basekb: <http://rdf.basekb.com/ns/>
 prefix public: <http://rdf.basekb.com/public/>
 prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+```
 
-This list of prefixes can be changed if you so desire. 
+This list of prefixes can be changed if you desire. 
