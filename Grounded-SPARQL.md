@@ -1,3 +1,5 @@
+#Overview
+
 All subjects and predicates in :BaseKB have identifiers derived from Freebase mids. 
 
 These mid identifiers are precise but they are opaque, so a simple SPARQL query like 
@@ -24,15 +26,15 @@ GroundedSparql is standard SPARQL 1.1 with two transformations: (i) identifiers 
 
 basekb-tools also contains a test suite that tests for the correct operation of :BaseKB in conjunction with basekb-tools 
 
-About Grounded SPARQL
+#About Grounded SPARQL
 
 Grounded SPARQL is a transformation that transforms a standard SPARQL 1.1 query into a standard SPARQL 1.1 query, rewriting names and adding prefix declarations. 
 
 basekb-tools uses the SPARQL parser in Jena to perform rewriting, so basekb-tools will not accept proprietary variations in SPARQL syntax. This might surprise you if you use OpenLink Virtuoso, which accepts nonstandard syntax in many situations. 
 
-Name rewriting
+#Name rewriting
 
-Grounded SPARQL implements the same name resolution behavior as graphd, the proprietary database that powers Freebase. 
+Grounded SPARQL implements similary resolution behavior as graphd, the proprietary database that powers Freebase. 
 
 Freebase names are composed of a number of tokens, like `/book/magazine` we convert these to RDF by replacing slashes with periods, unescaping Unicode characters, and adding a prefix 
 ```
@@ -58,14 +60,14 @@ basekb:m.02k9ydn
 
 GroundedSparql implements this behavior, so any of the three names above will be rewritten with basekb:m.02k9ydn. 
 
-Redirection of obsolete mids¶
+#Redirection of obsolete mids
 
 Freebase sometimes merges topics, and when that happens, graphd replaces the old mid for the topic with the new mid. basekb-tools also performs this behavior, following statements of the form 
 ?newIdentifier basekb:basekb.thing.replaces ?oldIdentifier .
 
 The basekb:basekb.thing.replaces is the inverse property of fbase:dataworld.gardening_hint.replaced_by; reversing the direction of this process early in our processing chain helps us process Freebase data in a scalable streaming mode. 
 
-Default prefixes¶
+#Default prefixes
 
 For query writing convenience, basekb-tools appends the following prefixes to all queries 
 prefix basekb: <http://rdf.basekb.com/ns/>
