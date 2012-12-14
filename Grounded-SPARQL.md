@@ -1,11 +1,14 @@
 All subjects and predicates in :BaseKB have identifiers derived from Freebase mids. 
 
 These mid identifiers are precise but they are opaque, so a simple SPARQL query like 
+
+```sparql
 select ?date {
    graph public:baseKB {
       basekb:m.09c7w0 basekb:m.035qyst ?date . 
    }
 } 
+```
 
 is difficult to understand. basekb-tools resolve names in a manner similiar to graphd, the proprietary database used by Freebase. With basekb-tools, you can write queries in GroundedSparql, which looks like 
 select ?date {
