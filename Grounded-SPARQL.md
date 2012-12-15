@@ -84,3 +84,39 @@ prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#>
 ```
 
 This list of prefixes can be changed if you desire. 
+
+#Putting it together
+
+Here is a sample from the ... file
+
+```
+public void testAirports() {
+	Query q=queryFactory.create( 
+			"select ?code ?name ?item {\r\n" + 
+			"   graph graph:baseKB {\r\n" + 
+			"      ?item a basekb:aviation.airport .\r\n" + 
+			"      ?item rdfs:label ?name .\r\n" + 
+			"      ?item public:gravity ?gravity .\r\n" + 
+			"      ?item basekb:authority.iata ?code . \r\n" + 
+			"      filter(lang(?name)='en')\r\n" + 
+			"    }\r\n" + 
+			"} order by desc(?gravity) limit 25");
+	
+	QueryExecution qe=sparql.create(q);
+	ResultSet results=qe.execSelect();
+	assertTrue(results.hasNext());
+	
+	String field="code";
+	Set<String> codes=Sets.newHashSet();
+	while(results.hasNext()) {
+		QuerySolution row=results.next();
+		String value=row.get(field).toString();
+		codes.add(value);
+	}
+	
+	assertEquals(25,codes.size());
+	assertTrue(codes.contains("LAX"));
+	assertTrue(codes.contains("JFK"));
+	assertTrue(codes.contains("LHR"));
+}
+```
