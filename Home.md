@@ -1,6 +1,6 @@
 Infovore is a complete RDF processing framework that contains several supported components:
 
-* millipede,  a Map/Reduce framework for memory efficient parallel processing processing of RDF and related data 
+* [millipede](wiki/Millipede),  a Map/Reduce framework for memory efficient parallel processing processing of RDF and related data 
 * hydroxide,  a millipede application that converts a Freebase quad dump to industry-standard RDF
 * basekb-tools,  a system that transparently rewrites SPARQL queries to resolve identifiers like basekb:location.dated_location.date_founded to unique mid identifiers such as basekb:m.035qyst
 
