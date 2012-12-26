@@ -21,7 +21,7 @@ The following modules are supported in Infovore 1.0
 
 **hydroxide-apps** is a placeholder project that contains command-line programs generated for applications derived in **hydroxide**
 
-**millipede** is a Map/Reduce framework especially designed for processing RDF using multiple threads on a single computer;  **hydroxide** depends on millipede
+**millipede** is a Map/Reduce framework especially designed for processing RDF using multiple threads on a single computer;  **hydroxide** depends on millipede.  (See [Millipede](wiki/Millipede))
 
 ##unsupported modules
 
