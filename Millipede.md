@@ -24,8 +24,26 @@ triples0001.nt.gz
 triples1023.nt.gz
 ```
 
-Facts are assigned to files on the basis of a [PartitionFunction](https://github.com/paulhoule/infovore/blob/master/millipede/src/main/java/com/ontology2/millipede/PartitionFunction.java) supplied when the MultiFile object is initialized.  Many subclasses of MultiFile exist such as [LineMultiFile](https://github.com/paulhoule/infovore/blob/master/millipede/src/main/java/com/ontology2/millipede/LineMultiFile.java) and [TripleMultiFile|https://github.com/paulhoule/infovore/blob/master/millipede/src/main/java/com/ontology2/millipede/TripleMultiFile.java].  In addition to the ```pushBin()``` method inherited from MultiSource,  MultiFiles implement a ```createSink()``` method that creates Sink objects that deposit facts into separate files.
+Facts are assigned to files on the basis of a [PartitionFunction](https://github.com/paulhoule/infovore/blob/master/millipede/src/main/java/com/ontology2/millipede/PartitionFunction.java) supplied when the MultiFile object is initialized.  Many subclasses of MultiFile exist such as [LineMultiFile](https://github.com/paulhoule/infovore/blob/master/millipede/src/main/java/com/ontology2/millipede/LineMultiFile.java) and [TripleMultiFile](https://github.com/paulhoule/infovore/blob/master/millipede/src/main/java/com/ontology2/millipede/TripleMultiFile.java).  In addition to the ```pushBin()``` method inherited from MultiSource,  MultiFiles implement a ```createSink()``` method that creates Sink objects that deposit facts into separate files.
 
 **PushMultiSource** because certain operations (such as [OrderedMergeSource](https://github.com/paulhoule/infovore/blob/master/millipede/src/main/java/com/ontology2/millipede/source/OrderedMergeSource.java) are difficult to do in push mode,  [PullMultiSource](https://github.com/paulhoule/infovore/blob/master/millipede/src/main/java/com/ontology2/millipede/PullMultiSource.java) provides an alternate API for pull-mode processing.  This is implemented by [LineMultiFile](https://github.com/paulhoule/infovore/blob/master/millipede/src/main/java/com/ontology2/millipede/LineMultiFile.java) for instance.
 
 **Millipede** A Millipede implements ```createSegment(int segmentNumber)``` where the segmentNumber is the number of the file that is being processed.  Each "segment" is a Sink.  Typically you'll write a Millipede and a segment implementation that go together,  such as [Sort](https://github.com/paulhoule/infovore/blob/master/millipede/src/main/java/com/ontology2/millipede/pop/Sort.java) and [SortSegment](https://github.com/paulhoule/infovore/blob/master/millipede/src/main/java/com/ontology2/millipede/pop/SortSegment.java).
+
+**Accumulator** An Accumulator is Sink that implements a ```getResult()``` method that returns a result calculated on the complete stream.
+
+**Runner** A [Runner](https://github.com/paulhoule/infovore/blob/master/millipede/src/main/java/com/ontology2/millipede/pop/Runner.java) spawns multiple threads to stream data from a MultiSource into Millipede segments in parallel.  If a segment implements [Accumulator](https://github.com/paulhoule/infovore/blob/master/millipede/src/main/java/com/ontology2/millipede/sink/Accumulator.java) the Runner will return all of the results returned as a List.
+
+**Partitioner** Given a PartitionFunction,  the Partitioner breaks up a single file into a MultiFile suitable for parallel processing.
+
+# Examples
+
+A number of processing pipelines based on millipede exist in the hydroxide framework.
+
+[PartitionQuadDumpApp](https://github.com/paulhoule/infovore/blob/master/hydroxide/src/main/java/com/ontology2/hydroxide/partitionQuads/PartitionQuadDumpApp.java) is the first step in processing a Freebase quad file and combines the Partitioner with a simple pipeline to filter and reverse certain quads.
+
+[SortQuadDumpApp](https://github.com/paulhoule/infovore/blob/master/hydroxide/src/main/java/com/ontology2/hydroxide/sortQuads/SortQuadDumpApp.java) uses the Sort millipede to order the quad dump on subject.
+
+[ExtractKeyRecordsApp](https://github.com/paulhoule/infovore/blob/master/hydroxide/src/main/java/com/ontology2/hydroxide/turtleZero/ExtractKeyRecordsApp.java) is a simple Map operation that extracts a simple type of quad in an efficient format.
+
+[Ex
