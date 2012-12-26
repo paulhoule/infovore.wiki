@@ -11,7 +11,7 @@ The following modules are supported in Infovore 1.0
 *hydroxide-apps
 *millipede
 
-**basekb-core** provides the facilities for using :BaseKB in other applications. If you wish to use [Grounded SPARQL](wiki/Grounded SPARQL) in your project, this is the only module you need to include 
+**basekb-core** provides the facilities for using :BaseKB in other applications. If you wish to use [Grounded SPARQL](wiki/Grounded+SPARQL) in your project, this is the only module you need to include 
 
 basekb-tests contains a test suite that tests the correct operation of :BaseKB and the basekb-tools. 
 
