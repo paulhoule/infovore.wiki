@@ -4,9 +4,9 @@
 
 The following modules are supported in Infovore 1.0
 
-• basekb-core
-• basekb-tests
-• basekb-apps
+* basekb-core
+* basekb-tests
+* basekb-apps
 * hydroxide
 * hydroxide-apps
 * millipede
