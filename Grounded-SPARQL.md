@@ -87,7 +87,7 @@ This list of prefixes can be changed if you desire.
 
 #Putting it together
 
-Here is a sample from the ... file
+Here is a sample from the ```JenaGroundedSparqlTest``` file
 
 ```
 public void testAirports() {
