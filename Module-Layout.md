@@ -1,4 +1,4 @@
-#Module Layout
+ #Module Layout
 
 #supported modules
 
@@ -27,8 +27,8 @@ The following modules are supported in Infovore 1.0
 
 Unsupported modules are included in the source code but they are not supported in Infovore 1.0.
 
-*basekb-reports
-*inspector
+* basekb-reports
+* inspector
 
 **basekb-reports** is a planned report generation framework for :BaseKB and other RDF data sets.  **basekb-reports** is designed to generate reports based on data stored in a triple store using **basekb-core** to rewrite queries.
 
