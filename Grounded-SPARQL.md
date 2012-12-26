@@ -87,9 +87,20 @@ This list of prefixes can be changed if you desire.
 
 #Putting it together
 
-Here is a sample from the ```JenaGroundedSparqlTest``` file
+Here is a sample from the ```JenaGroundedSparqlTest``` class file
 
 ```
+private AnyQueryExecutionFactory sparql;
+private AnyQueryFactory queryFactory;
+	
+@Before
+public void setUp() {
+	RawConfiguration jConfig=DefaultSpringConfiguration.getInstance().getRawConfiguration();
+	sparql=jConfig.getSparql();
+        queryFactory=DefaultSpringConfiguration.getInstance().getGroundedQueryFactory();
+}
+
+@Test
 public void testAirports() {
 	Query q=queryFactory.create( 
 			"select ?code ?name ?item {\r\n" + 
