@@ -85,9 +85,11 @@ prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#>
 
 This list of prefixes can be changed if you desire. 
 
-#Putting it together
+#Running Grounded SPARQL queries against a triple store
 
-Here is a sample from the ```JenaGroundedSparqlTest``` class file
+In this mode of operation you can write queries against an abstraction of a triple store that automatically rewrites identifiers.
+
+Here is a sample from the [JenaGroundedSparqlTest](https://github.com/paulhoule/infovore/blob/master/basekb-tests/src/test/java/com/ontology2/basekb/tests/JenaGroundedSparqlTest.java) class file
 
 ```
 private AnyQueryExecutionFactory sparql;
@@ -131,3 +133,12 @@ public void testAirports() {
 	assertTrue(codes.contains("LHR"));
 }
 ```
+
+In this case we're getting configuration from the Spring configuration files packaged in basekb-core although this configuration can be specified elsewhere.  (see [Configuring Tools](wiki/Configure tools).
+
+A key concept is the pair of interfaces ```AnyQueryExecutionFactory``` and ```AnyQueryFactory``` which exist because Jena does not provide a single interface which can transparently encapsulate both a SPARQL protocol endpoint and an in-memory model.
+
+#Rewriting queries
+
+It is also possible to rewrite queries explicitly,  converting a Grounded Sparql query into a query which can be run against any ordinary endpoint.  Some examples of this can be found in the ```proAssembler``` app,  particularly in the class [AddLabels](https://github.com/paulhoule/infovore/blob/master/hydroxide/src/main/java/com/ontology2/hydroxide/assembler/AddLabels.java).
+
