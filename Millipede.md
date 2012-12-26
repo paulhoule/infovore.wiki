@@ -46,4 +46,4 @@ A number of processing pipelines based on millipede exist in the hydroxide frame
 
 [ExtractKeyRecordsApp](https://github.com/paulhoule/infovore/blob/master/hydroxide/src/main/java/com/ontology2/hydroxide/turtleZero/ExtractKeyRecordsApp.java) is a simple Map operation that extracts a simple type of quad in an efficient format.
 
-[Ex
+[AssemblerApp](https://github.com/paulhoule/infovore/blob/master/hydroxide/src/main/java/com/ontology2/hydroxide/assembler/AssemblerApp.java) is a fairly complex application that implements a reduce operation with processing steps described in the SPARQL language.
