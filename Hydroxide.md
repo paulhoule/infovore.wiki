@@ -3,7 +3,7 @@
 Hydroxide is a [Millipede](Millipede) application that converts an old Freebase quad dump into queryable RDF.  Hydroxide functions in two major stages.
 
 1. The creation of [BaseKB Pro](BaseKB Pro) (a complete conversion of Freebase to RDF)
-2. The creation of [BaseKB Lite](/wiki/BaseKBLite) (a subset of Freebase roughly equivalent to DBpedia)
+2. The creation of [BaseKB Lite](BaseKB Lite) (a subset of Freebase roughly equivalent to DBpedia)
 
 # Prerequisites
 
