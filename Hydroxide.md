@@ -25,7 +25,7 @@ Infovore will write temporary files to the work subdirectory of the instance dir
 
 As currently configured, the instance directory grows to 80GB in the process of creating baseKBLite and baseKBPro. Future versions of Infovore may reduce disk consumption, but currently intermediate files are saved in case they are necessary for research and debugging
 
-Running Infovore
+#Running Infovore
 
 First you should build and run the script that installs the path and environment variables to run infovore
 
