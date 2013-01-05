@@ -1,4 +1,4 @@
-# BaseKB's point of view
+## BaseKB's point of view
 
 One critical property of both Freebase and :BaseKB is the _unique name assumption_.  That is,  inside either knowledge base,  there is a unique primary key for every concept.
 
