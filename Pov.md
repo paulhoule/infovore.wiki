@@ -31,4 +31,6 @@ and now the query returns 51!  Once we start using owl:sameAs,  we lose the abil
 
 In general this is quite a difficult problem,  as even the simplest chemical element :Hydrogen,  could stand for ten or so different entities.  People doing nuclear work would want to differentiate :Protium from :Deuterium,  while people handling large amounts of liquid hydrogen must differentiate between the ortho- and para- forms of diatomic hydrogen.  Different problems require different levels of descriptions,  and the extraction of unique concepts is hard.
 
+### Grounding
+
 :BaseKB takes a simple approach to these problems.  First,  it depends on Freebase to be an arbiter of which concepts exist.  Secondly,  :BaseKB is an island of data in which objects are referred to using unique mid identifiers.  :BaseKB maintains a database of alternative names for concepts;  whenever queries or data are brought into :BaseKB's world,  whatever identifiers people use are transformed into the unique identifiers used internally.  Applied to data,  this process is known as [smushing](http://patterns.dataincubator.org/book/smushing.html) although I think "grounding" is more dignified.
