@@ -66,7 +66,7 @@ all identifiers in Freebase are looked up against Turtle 0 and resolved to
 mid identifiers
 
 Turtle 2 is a processed version of the Freebase schema that can be easily
-be extracted by Turtle 1.  Turtle 2 is used to control the process that
+be extracted from Turtle 1.  Turtle 2 is used to control the process that
 creates Turtle 3.
 
 Turtle 3 is created by inferring,  for individual triples,  the object type
