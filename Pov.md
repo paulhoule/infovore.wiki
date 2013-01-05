@@ -2,6 +2,8 @@
 
 One critical property of both Freebase and :BaseKB is the _unique name assumption_.  That is,  inside either knowledge base,  there is a unique primary key for every concept.
 
+### Why the UNA?
+
 Although the UNA cannot hold for the semantic web as a whole,  there are many practical benefits when UNA holds for a knowledge base,  particularly if you wish to do SPARQL queries.  In a nutshell,  the UNA gives the same benefits that the use of primary keys gives in SQL.  Suppose,  for instance,  we assert
 
 ```
