@@ -16,3 +16,7 @@ There are four specific tasks that you may wish to accomplish with Infovore
 * [Run the basekb-tests over :BaseKBPro or :BaseKBLite] (wiki/Run-Tests)
 * [Run Grounded SPARQL queries over :BaseKBPro or :BaseKBLite] (wiki/Grounded Sparql)
 
+Additional topics:
+
+* [UNA and the :BaseKB Point of View](wiki/POV)
+
