@@ -4,6 +4,8 @@ Infovore is a complete RDF processing framework that contains several supported 
 * [hydroxide](wiki/Hydroxide),  a Millipede application that converts a Freebase quad dump to industry-standard RDF
 * basekb-core,  a system that transparently rewrites SPARQL queries to resolve identifiers like ```basekb:location.dated_location.date_founded``` to unique mid identifiers such as ```basekb:m.035qyst```
 
+If you're interested in processing an old Freebase quad dump into :BaseKB,  you'll want to get the [1.0 tag](https://github.com/paulhoule/infovore/archive/v1.0.tar.gz).  Pre-computed versions of :BaseKB Pro and :BaseKB Lite can also be [downloaded](http://basekb.com/).
+
 Infovore also contains two modules that are not supported in the 1.0 version:
 
 * basekb-reports,  for generating reports based on Freebase data
