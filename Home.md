@@ -19,4 +19,5 @@ There are four specific tasks that you may wish to accomplish with Infovore
 Additional topics:
 
 * [UNA and the :BaseKB Point of View](wiki/POV)
+* User documentation for :BaseKB itself(http://basekb.com/docs/)
 
