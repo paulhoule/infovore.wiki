@@ -5,7 +5,8 @@ valid source material for further transformations and explorations of Freebas da
 
 A copy of :BaseKB Lime derived from the 2012-02-10 Freebase RDF dump is available at the [:BaseKB Site](http://basekb.com/),  or you can produce a copy from any Freebase quad dump using the following steps:
 
-Check out Infovore from trunk,  or for quality assurance,  use the [t20130213][https://github.com/paulhoule/infovore/archive/t20130213.tar.gz] tag.
+Check out Infovore from trunk,  or for quality assurance,  use the 
+[t20130213](https://github.com/paulhoule/infovore/archive/t20130213.tar.gz) tag.
  
     cd infovore
     mvn clean install
