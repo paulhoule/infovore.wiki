@@ -5,19 +5,11 @@ Infovore is a complete RDF processing framework that contains several supported 
 
 Current development on Infovore is focused on exploitation of the Freebase RDF export.  Release [t20130213](https://github.com/paulhoule/infovore/archive/t20130213.tar.gz) can convert Freebase RDF to a product called [:BaseKB Lime](wiki/:BaseKB Lime) which is refreshingly compatible with industry standard RDF tools.  
 
-If you're interested in processing an old Freebase quad dump into :BaseKB,  you'll want to get the [1.0 tag](https://github.com/paulhoule/infovore/archive/v1.0.tar.gz).  Pre-computed versions of :BaseKB Pro and :BaseKB Lite can also be [downloaded](http://basekb.com/).
+:BaseKB Lime has been designed to support the construction of a number of useful data products,  on which research is under way.
 
-Infovore also contains two modules that are not supported in the 1.0 version:
-
-* basekb-reports,  for generating reports based on Freebase data
-* inspector,  scalable tools for superficial analysis and validation of RDF data.
-
-There are four specific tasks that you may wish to accomplish with Infovore
-
-* [Create :BaseKBPro from a Freebase Quad Dump](wiki/Converting-the-quad-dump)
-* [Create :BaseKBLite from :BaseKBPro] (wiki/Create-BaseKB-Lite) 
-* [Run the basekb-tests over :BaseKBPro or :BaseKBLite] (wiki/Run-Tests)
-* [Run Grounded SPARQL queries over :BaseKBPro or :BaseKBLite] (wiki/Grounded Sparql)
+An earlier version of Infovore,  the [1.0 tag]](https://github.com/paulhoule/infovore/archive/v1.0.tar.gz) can process the old Freebase quad dump into products such as [:BaseKBPro](wiki/Converting-the-quad-dump) and 
+[:BaseKBLite] (wiki/Create-BaseKB-Lite);  it contains an implementation of [Grounded SPARQL](wiki/Grounded Sparql), which emulates the name resolution process of graphd,  the Freebase proprietary database and a 
+[Test Suite] (wiki/Run-Tests) for the knowledge base and Grounded SPARQL system.
 
 Additional topics:
 
