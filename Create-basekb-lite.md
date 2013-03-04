@@ -1,4 +1,4 @@
-:BaseKB Lite is a subset of the facts in :BaseKB Pro that includes only facts about topics that are (1) schema objects or (2) exist in Wikipedia.
+:BaseKB Lite is a subset of the facts in :BaseKB Pro that includes only facts about topics that are (1) schema objects or (2) exist in Wikipedia; the use of :BaseKB Lite is [documented here](http://basekb.com/docs/using.php).
 
 :BaseKB Lite is considerably smaller than :BaseKB Pro and is easier to handle,  both in terms of bulk and in terms of correspondence to "common sense."  That is,  the notability requirement of Wikipedia controls the tendency for Freebase and :BaseKB Pro to make distinctions that are finer than most people make.
 
