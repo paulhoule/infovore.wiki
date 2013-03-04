@@ -1,4 +1,4 @@
-You can convert a Freebase quad dump to RDF with the [Hydroxide](wiki/Hydroxide) application,  which is built on the [Millipede](wiki/Millipede) parallel processing framework.
+You can convert a Freebase quad dump to RDF with the [Hydroxide](wiki/Hydroxide) application,  which is built on the [Millipede](wiki/Millipede) parallel processing framework.  The use of this product,  :BaseKB Pro,  is [documented here.](http://basekb.com/docs/using.php)
 
 # Get Started
 
