@@ -15,7 +15,7 @@ An earlier version of Infovore,  the [1.0 tag](https://github.com/paulhoule/info
 [:BaseKBLite] (wiki/Create-BaseKB-Lite);  it contains an implementation of [Grounded SPARQL](wiki/Grounded Sparql), which emulates the name resolution process of graphd,  the Freebase proprietary database and a 
 [Test Suite] (wiki/Run-Tests) for the knowledge base and Grounded SPARQL system.
 
-Additional topics:
+## Additional Topics
 
 * [UNA and the :BaseKB Point of View](wiki/POV)
 * [User documentation for :BaseKB itself](http://basekb.com/docs/)
