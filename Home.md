@@ -1,13 +1,16 @@
-## Current development
+## Version 1.1
 
-Infovore is a complete RDF processing framework that contains several supported components including
+### Overview 
+Infovore 1.1 is a complete RDF processing framework that contains several supported components including
 
 * [millipede](wiki/Millipede),  a Map/Reduce framework for memory efficient parallel processing processing of RDF and related data 
 * [hydroxide](wiki/Hydroxide),  a Millipede application that converts a Freebase quad or RDF dump to valid RDF.
 
-Current development on Infovore is focused on exploitation of the Freebase RDF export.  Release [t20130213](https://github.com/paulhoule/infovore/archive/t20130213.tar.gz) can convert Freebase RDF to a product called [:BaseKB Lime](wiki/:BaseKB Lime) which is refreshingly compatible with industry standard RDF tools.  
+Current development on Infovore is focused on exploitation of both DBpedia and the the Freebase RDF export.  Release [v1.1](https://github.com/paulhoule/infovore/tree/v1.1) can convert Freebase RDF to a product called [:BaseKB Lime](wiki/:BaseKB Lime) which is refreshingly compatible with industry standard RDF tools.  
 
 :BaseKB Lime has been designed to support the construction of a number of useful data products,  on which research is under way.
+
+### Using Infovore 1.0 
 
 ## Version 1.0
 
