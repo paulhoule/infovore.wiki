@@ -10,7 +10,15 @@ Current development on Infovore is focused on exploitation of both DBpedia and t
 
 :BaseKB Lime has been designed to support the construction of a number of useful data products,  on which research is under way.
 
-### Using Infovore 1.0 
+### Using Infovore 1.1
+
+#### Building
+
+Get a [tarball](https://github.com/paulhoule/infovore/archive/v1.1.tar.gz) and unpack it.  Build as follows:
+
+
+
+
 
 ## Version 1.0
 
