@@ -16,7 +16,25 @@ Current development on Infovore is focused on exploitation of both DBpedia and t
 
 Get a [tarball](https://github.com/paulhoule/infovore/archive/v1.1.tar.gz) and unpack it.  Build as follows:
 
+    mvn clean install
 
+#### The infovore shell
+
+if you use the bash source command like so
+
+    source infovore-apps/path.sh
+
+your path will be configured to run the infovore shell,  which is used to run all infovore applications.
+
+#### Infovore storage
+
+Infovore storage is used by infovore to store intermediate and final results.  It can be set with the `$INFOVORE_BASE` environment variable and defaults to `$HOME/infovoreStorage` if this is not set.  Infovore storage is subdivided into a number of instances,  which are selected with the $INFOVORE_INSTANCE environment variable.  A typical infovore file is written a location like
+
+    $INFOFORE_BASE/data/$INFOVORE_INSTANCE/baseKBLime
+
+If you don't set `$INFOVORE_INSTANCE` it defaults to `default`.  
+
+Infovore runs out of the box without setting any parameters,  but as it is easy to process very large files with Infovore,  it wise to locate infovore storage on a large non-system partition.
 
 
 
