@@ -1,6 +1,17 @@
 ## Version 1.1
 
-### Overview 
+### Purpose
+
+Infovore addresses many problems that come up when working with billion-triple RDF data sets such as Freebase and DBPedia.
+
+Conventional RDF tools,  such as triple stores,  run into performance limitations as the quantity of data exceeds the size of main memory.  Infovore contains a simple Map/Reduce framework tuned for operation on a single computer with four processor cores that makes it easy to work with billion-triple data sets on any ordinary computer.  Infovore works well,  and has been tested,  on both Linux and Windows using the Cygwin environment.
+
+It's unfortunately true that most large RDF data sets contain invalid triples,  and also that many RDF tools deal poorly with data sets that contain invalid triples.  Infovore contains a tool,  called `parallelSuperEyeball` that can rapidly sift through a collection of "triples" and separate valid and invalid facts.
+
+Infovore's unique capabilities can help you get better results with other RDF tools.  By removing invalid triples and filtering exactly the data you want,  you can complete projects which would be difficult, expensive or impossible to do with a triple store alone.
+
+
+### Architecture
 Infovore 1.1 is a complete RDF processing framework that contains several supported components including
 
 * [millipede](wiki/Millipede),  a Map/Reduce framework for memory efficient parallel processing processing of RDF and related data 
