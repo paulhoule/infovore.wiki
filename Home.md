@@ -30,7 +30,7 @@ your path will be configured to run the infovore shell,  which is used to run al
 
 Infovore storage is used by infovore to store intermediate and final results.  It can be set with the `$INFOVORE_BASE` environment variable and defaults to `$HOME/infovoreStorage` if this is not set.  Infovore storage is subdivided into a number of instances,  which are selected with the $INFOVORE_INSTANCE environment variable.  A typical infovore file is written a location like
 
-    $INFOFORE_BASE/data/$INFOVORE_INSTANCE/baseKBLime
+    $INFOVORE_BASE/data/$INFOVORE_INSTANCE/baseKBLime
 
 If you don't set `$INFOVORE_INSTANCE` it defaults to `default`.  
 
@@ -48,7 +48,27 @@ To load RDF data into Infovore storage,  you must partition it.  Infovore 1.1 co
 
     infovore run partitionFreebaseRDF freebase-rdf-2013-03-03-00-00-00.gz baseKBLime
 
-Note that the partitioning process does not parse individual RDF nodes,  so that the result is a file of "primitive triples" which may contain invalid notes
+Note that the partitioning process does not parse individual RDF nodes,  so that the result is a file of "primitive triples" which may contain invalid nodes -- this raw output file may not be valid RDF;  in the
+case of the `baseKBLime` load above,  the primitive triples are deposited in
+
+    $INFOVORE_BASE/data/$INFOVORE_INSTANCE/baseKBLime/rawPartitioned,  and
+    $INFOVORE_BASE/data/$INFOVORE_INSTANCE/baseKBLime/rawRejected.tsv
+
+the first is a directory that contains 1024 partitions of data accepted by the partitioner,  and the second is a single file that contains grossly ill-formed lines that could not be separated into primitive triples.
+
+#### Cleaning RDF data
+
+Large RDF data files often contain invalid triples that can cause problems processing data.  Infovore uses the
+`parallelSuperEyeball` tool to parse primitive triples produced by the partitioner and remove invalid data to produce pure standards-compliant RDF in N-Triples format.  Once you have data partitioned,  you can write
+
+   infovore run parallelSuperEyeball baseKBLime
+
+to remove separate valid from invalid RDF data.  In this case the output RDF is written to
+
+   $INFOVORE_BASE/data/$INFOVORE_INSTANCE/baseKBLime/accepted,  and
+   $INFOVORE_BASE/data/$INFOVORE_INSTANCE/baseKBLime/rejected
+
+
 
 ## Version 1.0
 
