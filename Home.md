@@ -46,13 +46,13 @@ To load RDF data into Infovore storage,  you must partition it.  Infovore 1.1 co
 
 (2) `partitionFreebaseRDF` partitions the RDF data dump produced by Freebase,  which is in a subset of Turtle that is similar to N-Triples.  This program processes the prefix declarations in the RDF dump and also does some filtering of predicates,  such as `fbase:type.type.instance` that impair the scalability of parallel processing.
 
-    infovore run partitionFreebaseRDF freebase-rdf-2013-03-03-00-00-00.gz baseKBLime
+     infovore run partitionFreebaseRDF freebase-rdf-2013-03-03-00-00-00.gz baseKBLime
 
 Note that the partitioning process does not parse individual RDF nodes,  so that the result is a file of "primitive triples" which may contain invalid nodes -- this raw output file may not be valid RDF;  in the
 case of the `baseKBLime` load above,  the primitive triples are deposited in
 
-    $INFOVORE_BASE/data/$INFOVORE_INSTANCE/baseKBLime/rawPartitioned,  and
-    $INFOVORE_BASE/data/$INFOVORE_INSTANCE/baseKBLime/rawRejected.tsv
+     $INFOVORE_BASE/data/$INFOVORE_INSTANCE/baseKBLime/rawPartitioned,  and
+     $INFOVORE_BASE/data/$INFOVORE_INSTANCE/baseKBLime/rawRejected.tsv
 
 the first is a directory that contains 1024 partitions of data accepted by the partitioner,  and the second is a single file that contains grossly ill-formed lines that could not be separated into primitive triples.
 
