@@ -10,6 +10,9 @@ It's unfortunately true that most large RDF data sets contain invalid triples,  
 
 Infovore's unique capabilities can help you get better results with other RDF tools.  By removing invalid triples and filtering exactly the data you want,  you can complete projects which would be difficult, expensive or impossible to do with a triple store alone.
 
+Current development on Infovore is focused on exploitation of both DBpedia and the the Freebase RDF export.  Release [v1.1.1](https://github.com/paulhoule/infovore/tree/v1.1.1) can convert Freebase RDF to a product called [:BaseKB Lime](wiki/:BaseKB Lime) which is refreshingly compatible with industry standard RDF tools.  
+
+:BaseKB Lime has been designed to support the construction of a number of useful data products,  on which research is under way.
 
 ### Architecture
 Infovore 1.1 is a complete RDF processing framework that contains several supported components including
@@ -17,15 +20,11 @@ Infovore 1.1 is a complete RDF processing framework that contains several suppor
 * [millipede](wiki/Millipede),  a Map/Reduce framework for memory efficient parallel processing processing of RDF and related data 
 * [hydroxide](wiki/Hydroxide),  a Millipede application that converts a Freebase quad or RDF dump to valid RDF.
 
-Current development on Infovore is focused on exploitation of both DBpedia and the the Freebase RDF export.  Release [v1.1](https://github.com/paulhoule/infovore/tree/v1.1) can convert Freebase RDF to a product called [:BaseKB Lime](wiki/:BaseKB Lime) which is refreshingly compatible with industry standard RDF tools.  
-
-:BaseKB Lime has been designed to support the construction of a number of useful data products,  on which research is under way.
-
 ### Using Infovore 1.1
 
 #### Building
 
-Get a [tarball](https://github.com/paulhoule/infovore/archive/v1.1.tar.gz) and unpack it.  Build as follows:
+Get a [tarball](https://github.com/paulhoule/infovore/archive/v1.1.1.tar.gz) and unpack it.  Build as follows:
 
     mvn clean install
 
