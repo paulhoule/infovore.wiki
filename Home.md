@@ -14,12 +14,6 @@ Current development on Infovore is focused on exploitation of both DBpedia and t
 
 :BaseKB Lime has been designed to support the construction of a number of useful data products,  on which research is under way.
 
-### Architecture
-Infovore 1.1 is a complete RDF processing framework that contains several supported components including
-
-* [millipede](wiki/Millipede),  a Map/Reduce framework for memory efficient parallel processing processing of RDF and related data 
-* [hydroxide](wiki/Hydroxide),  a Millipede application that converts a Freebase quad or RDF dump to valid RDF.
-
 ### Using Infovore 1.1
 
 #### Building
