@@ -71,14 +71,12 @@ the first is a directory that contains 1024 partitions of data accepted by the p
 Large RDF data files often contain invalid triples that can cause problems processing data.  Infovore uses the
 `parallelSuperEyeball` tool to parse primitive triples produced by the partitioner and remove invalid data to produce pure standards-compliant RDF in N-Triples format.  Once you have data partitioned,  you can write
 
-   infovore run parallelSuperEyeball baseKBLime
+    infovore run parallelSuperEyeball baseKBLime
 
 to remove separate valid from invalid RDF data.  In this case the output RDF is written to
 
-   $INFOVORE_BASE/data/$INFOVORE_INSTANCE/baseKBLime/accepted,  and
-   $INFOVORE_BASE/data/$INFOVORE_INSTANCE/baseKBLime/rejected
-
-
+    $INFOVORE_BASE/data/$INFOVORE_INSTANCE/baseKBLime/accepted,  and
+    $INFOVORE_BASE/data/$INFOVORE_INSTANCE/baseKBLime/rejected
 
 ## Version 1.0
 
