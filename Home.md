@@ -36,7 +36,19 @@ If you don't set `$INFOVORE_INSTANCE` it defaults to `default`.
 
 Infovore runs out of the box without setting any parameters,  but as it is easy to process very large files with Infovore,  it wise to locate infovore storage on a large non-system partition.
 
+#### Partitioning RDF Data
 
+To load RDF data into Infovore storage,  you must partition it.  Infovore 1.1 comes with two partitioners:
+
+(1) `partitionNTriples` lightly parses standard N-Triples files,  partitions on a hash of the subject,  and puts data into Infovore storage.  `partitionNTriples` can be used to load data from dbpedia like so:
+
+    infofore run partitionNTriples dbpedia_2013_03_04.nt.bz2 dbpediaLive
+
+(2) `partitionFreebaseRDF` partitions the RDF data dump produced by Freebase,  which is in a subset of Turtle that is similar to N-Triples.  This program processes the prefix declarations in the RDF dump and also does some filtering of predicates,  such as `fbase:type.type.instance` that impair the scalability of parallel processing.
+
+    infovore run partitionFreebaseRDF freebase-rdf-2013-03-03-00-00-00.gz baseKBLime
+
+Note that the partitioning process does not parse individual RDF nodes,  so that the result is a file of "primitive triples" which may contain invalid notes
 
 ## Version 1.0
 
