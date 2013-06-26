@@ -1,6 +1,7 @@
 I inspected the EA-1 release of :BaseKB Lime and counted the prevalence of URI Nodes in any of the subject,  predicate or object fields.
 
-(<http://www.w3.org/1999/02/22-rdf-syntax-ns#type>,133141625)
+```
+<http://www.w3.org/1999/02/22-rdf-syntax-ns#type> 133,141,625
 (<http://rdf.freebase.com/ns/type.object.key>,74316426)
 (<http://rdf.freebase.com/ns/type.object.name>,48753159)
 (<http://www.w3.org/2000/01/rdf-schema#label>,48753151)
@@ -25,3 +26,4 @@ I inspected the EA-1 release of :BaseKB Lime and counted the prevalence of URI N
 (<http://rdf.freebase.com/ns/common.document>,5452716)
 (<http://rdf.freebase.com/key/soft.isbn>,5335612)
 (<http://rdf.freebase.com/ns/m.0775xvm>,5335609)
+```
