@@ -2,6 +2,8 @@
 
 To address the challenge of larger files,  such as recent Freebase dumps,  the Infovore framework is being rebuilt on the Hadoop framework.  Progress is rapid on this now,  and [Join our Google Group](https://groups.google.com/d/forum/infovore-basekb) to follow it.
 
+[slideshare id=23160792&doc=ithacathirdtuesday-130618130402-phpapp02]
+
 ## Version 1.1
 
 ### Purpose
