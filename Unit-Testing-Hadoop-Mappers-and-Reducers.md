@@ -89,9 +89,24 @@ at the top of the file.  At this point it is also easy to write a test
 		verify(pse3mapper.accepted).write(
 				Node_URI.createURI("http://example.com/A"),
 				new NodePair(
-						Node_URI.createURI("http://example.com/B"),
-						Node_URI.createURI("http://example.com/C")
+					Node_URI.createURI("http://example.com/B"),
+				        Node_URI.createURI("http://example.com/C")
 				));
 		verifyNoMoreInteractions(pse3mapper.accepted);
 	}
+```
+
+This test sends a key value pair to the mapper object.  Normally,  the key is a sequence number used in a file (that's how it is by default in Hadoop) so for the test it is OK to pass in a random number.  We then pass in the string form of a PrimitiveTriple,  converted to a Hadoop Text objects which occupy less space than Strings.  The test works if we mock up a Context interface that does nothing at all.
+
+When the map is operation is run,  the mock objects record what was done to them,  and we can later check that record to see what happened.
+
+Anyway,  with some delightful applications of generics,  Mockito allows you express your requirements as a simple DSL.
+
+```
+		verify(pse3mapper.accepted).write(
+				Node_URI.createURI("http://example.com/A"),
+				new NodePair(
+					Node_URI.createURI("http://example.com/B"),
+					Node_URI.createURI("http://example.com/C")
+				));
 ```
