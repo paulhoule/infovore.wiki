@@ -54,7 +54,11 @@ note that the fields set above are all declared with default access (no private,
    KeyValueAcceptor<Text,Text> rejected;
 ```
 
-this allows other classes in the same package as the PSE3Mapper to access these fields.  Some people would prefer that these be private or protected,  and to accommodate this we could use Spring.  As it is,  it is dead simple to replace these with mock objects by writing
+this allows other classes in the same package as the PSE3Mapper to access these fields.  Some people would prefer that these be private or protected,  and to accommodate this we could use Spring.  
+
+## Writing tests
+
+As it is,  it is dead simple to replace these with mock objects by writing
 
 ```java
 	@Before
@@ -64,4 +68,30 @@ this allows other classes in the same package as the PSE3Mapper to access these 
 		pse3mapper.accepted=mock(KeyValueAcceptor.class);
 		pse3mapper.rejected=mock(KeyValueAcceptor.class);
 	}
+```
+
+in the setup() method of the ps3mapper class.  The mock() method works because we did the static import
+
 ```java
+import static org.mockito.Mockito.*;
+```
+
+at the top of the file.  At this point it is also easy to write a test
+
+```java
+	@Test
+	public void acceptsAGoodTriple() throws IOException, InterruptedException {
+		pse3mapper.map(
+				new LongWritable(944L),
+				new Text("<http://example.com/A>\t<http://example.com/B>\t<http://example.com/C>."),
+				mock(Context.class));
+		verifyNoMoreInteractions(pse3mapper.rejected);
+		verify(pse3mapper.accepted).write(
+				Node_URI.createURI("http://example.com/A"),
+				new NodePair(
+						Node_URI.createURI("http://example.com/B"),
+						Node_URI.createURI("http://example.com/C")
+				));
+		verifyNoMoreInteractions(pse3mapper.accepted);
+	}
+```
