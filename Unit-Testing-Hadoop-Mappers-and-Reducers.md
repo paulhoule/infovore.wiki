@@ -53,3 +53,15 @@ note that the fields set above are all declared with default access (no private,
    KeyValueAcceptor<Node,NodePair> accepted;
    KeyValueAcceptor<Text,Text> rejected;
 ```
+
+this allows other classes in the same package as the PSE3Mapper to access these fields.  Some people would prefer that these be private or protected,  and to accommodate this we could use Spring.  As it is,  it is dead simple to replace these with mock objects by writing
+
+```java
+	@Before
+	public void setup() {
+		pse3mapper=new PSE3Mapper();
+		pse3mapper.mos=mock(MultipleOutputs.class);
+		pse3mapper.accepted=mock(KeyValueAcceptor.class);
+		pse3mapper.rejected=mock(KeyValueAcceptor.class);
+	}
+```java
