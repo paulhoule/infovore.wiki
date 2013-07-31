@@ -10,7 +10,7 @@ With unit testing of the mappers and reducers,  this cycle can be greatly sped u
 
 There is an MRUnit library for this,  but so far I've been using [Mockito](http://code.google.com/p/mockito/) with great success.  In particular,  it works in the case where MultipleOutput(s) used.  This documentation describes the state of the code at [tag t20130731b](https://github.com/paulhoule/infovore/releases/tag/20130731b).
 
-## Making Mockable
+## Mocking Hadoop
 
 The interfaces presented by Hadoop to write to the primary output stream and named output streams are somewhat irregular,  as I have to write
 
@@ -117,7 +117,21 @@ Go to the [Mockito](http://code.google.com/p/mockito/) site to learn the details
 
 If you have a large number of @Tests inside a test file,  Mockito is efficient.  Although there's a substantial cost in creating a mock class,  you pay this cost just once,  the first time the mock object is used,  not the time it is created.  (Mockito is doing lazy initialization.)  It costs perhaps 0.5 seconds to initialize the mock class but then it is cheap to use -- once Mockito is initialized,  tests run in a millisecond or so.
 
-## Things that could change
+## Controlling the risk from the default scope
+
+Mappers,  Reducers,  and Tools are defined in their own packages underneath the
+
+```
+com.ontology2.bakemono.mappers
+com.ontology2.bakemono.reducers
+com.ontology2.bakemono.tools
+```
+
+An example of this is the class com.ontology2.bakemono.mappers.pse3.PSE3Mapper.java.
+
+All of these extra directories probably slow down the build operation,  but they let us write test classes in the same package as the classes under the test that have access to fields in the default scope.
+
+Nothing stops somebody developing a downstream project from adding new classes to the pse3 package,  however,  it's generally a bad practice to do that,  and developer who do this take responsibility for whatever problems they make for themselves.
 
 At this point,  most of the bakemono project is in a giant package.  As I understand the relationship with Hadoop better and what kind of classes will emerge,  I'm sure new packages will be created and the adapter classes above will   If the project is subdivided into packages,  the possible scope leakage through the default scope shrinks greatly.  One logical idea is to bunch the tools together in separate packages,  possibly with a 'tools' package organizing them in the hierarchy.  The mappers and reducers could be similarly packaged.  This would encourage the independent testing of all these components,  which would be a
 great thing.
