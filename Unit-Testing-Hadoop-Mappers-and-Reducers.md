@@ -8,7 +8,7 @@ With unit testing of the mappers and reducers,  this cycle can be greatly sped u
 
 # How?
 
-There is an MRUnit library for this,  but so far I've been using Mockito with great success.  In particular,  it works in the case where MultipleOutput(s) used.  This documentation describes the state of the code at [tag t20130731a](https://github.com/paulhoule/infovore/releases/tag/20130731a).
+There is an MRUnit library for this,  but so far I've been using [Mockito](http://code.google.com/p/mockito/) with great success.  In particular,  it works in the case where MultipleOutput(s) used.  This documentation describes the state of the code at [tag t20130731b](https://github.com/paulhoule/infovore/releases/tag/20130731b).
 
 ## Making Mockable
 
@@ -24,7 +24,7 @@ to write to the main stream and write
 thatMultipleOutpurs.write(name,key,value)
 ```
 
-to write to a named output stream.  To abstract the general idea of "something that accepts K-V pairs",  I created an adapter class.
+to write to a named output stream.  To abstract the general idea of "something that accepts Key-Value pairs",  I created an adapter class.
 
 ``` java
 public interface KeyValueAcceptor<K,V> {
@@ -112,7 +112,7 @@ this verifies that the write method was called on accepted for this valid triple
 verifyNoMoreInteractions(pse3mapper.accepted);
 verifyNoMoreInteractions(pse3mapper.rejected);
 ```
-
+Go to the [Mockito](http://code.google.com/p/mockito/) site to learn the details.
 ## Performance
 
 If you have a large number of @Tests inside a test file,  Mockito is efficient.  Although there's a substantial cost in creating a mock class,  you pay this cost just once,  the first time the mock object is used,  not the time it is created.  (Mockito is doing lazy initialization.)  It costs perhaps 0.5 seconds to initialize the mock class but then it is cheap to use -- once Mockito is initialized,  tests run in a millisecond or so.
