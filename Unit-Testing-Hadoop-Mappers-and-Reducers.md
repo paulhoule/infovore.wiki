@@ -12,12 +12,36 @@ There is an MRUnit library for this,  but so far I've been using Mockito with gr
 
 ## Making Mockable
 
-The interfaces presented by Hadoop to write to the primary output stream and named output streams are somewhat irregular,  so define something that can receive key-value pairs,  I created the interface
+The interfaces presented by Hadoop to write to the primary output stream and named output streams are somewhat irregular,  as I have to write
+
+``` java
+someContext.write(key,value)
+```
+
+to write to the main stream and write
+
+```java
+thatMultipleOutpurs.write(name,key,value)
+```
+
+to write to a named output stream.  To abstract the general idea of "something that accepts K-V pairs",  I created an adapter class.
 
 ``` java
 public interface KeyValueAcceptor<K,V> {
 	public void write(K k,V v) throws IOException,InterruptedException;
-
 	public void close() throws IOException, InterruptedException;
 }
-``` 
+```
+ 
+At the moment we do a very primitive kind of dependency injection.  When Hadoop runs a Mapper like PSE3Mapper.java,  it calls the setup() method to initialize the class:
+
+```
+	@Override
+	protected void setup(Context context) throws IOException,
+			InterruptedException {
+		super.setup(context);
+		mos=new MultipleOutputs(context);
+		accepted=new PrimaryKeyValueAcceptor(context);
+		rejected=new NamedKeyValueAcceptor(mos,"rejected");
+	}
+```
