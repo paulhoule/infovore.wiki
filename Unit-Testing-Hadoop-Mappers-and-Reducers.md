@@ -8,5 +8,5 @@ With unit testing of the mappers and reducers,  this cycle can be greatly sped u
 
 # How?
 
-There is an MRUnit library for this,  but so far I've been using Mockito with great success.  In particular,  it works in the case where MultipleOutput(s) used.  At of [tag t01030731|https://github.com/paulhoule/infovore/releases/tag/20130731]
+There is an MRUnit library for this,  but so far I've been using Mockito with great success.  In particular,  it works in the case where MultipleOutput(s) used.  At of [tag t0103073][https://github.com/paulhoule/infovore/releases/tag/20130731]
 
