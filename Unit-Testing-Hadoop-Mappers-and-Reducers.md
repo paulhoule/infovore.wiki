@@ -8,5 +8,16 @@ With unit testing of the mappers and reducers,  this cycle can be greatly sped u
 
 # How?
 
-There is an MRUnit library for this,  but so far I've been using Mockito with great success.  In particular,  it works in the case where MultipleOutput(s) used.  At of [tag t0103073][https://github.com/paulhoule/infovore/releases/tag/20130731]
+There is an MRUnit library for this,  but so far I've been using Mockito with great success.  In particular,  it works in the case where MultipleOutput(s) used.  This documentation describes the state of the code at [tag t20130731](https://github.com/paulhoule/infovore/releases/tag/20130731).
 
+## Making Mockable
+
+The interfaces presented by Hadoop to write to the primary output stream and named output streams are somewhat irregular,  so define something that can receive key-value pairs,  I created the interface
+
+``` java
+public interface KeyValueAcceptor<K,V> {
+	public void write(K k,V v) throws IOException,InterruptedException;
+
+	public void close() throws IOException, InterruptedException;
+}
+``` 
