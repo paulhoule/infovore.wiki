@@ -8,7 +8,7 @@ With unit testing of the mappers and reducers,  this cycle can be greatly sped u
 
 # How?
 
-There is an MRUnit library for this,  but so far I've been using Mockito with great success.  In particular,  it works in the case where MultipleOutput(s) used.  This documentation describes the state of the code at [tag t20130731](https://github.com/paulhoule/infovore/releases/tag/20130731).
+There is an MRUnit library for this,  but so far I've been using Mockito with great success.  In particular,  it works in the case where MultipleOutput(s) used.  This documentation describes the state of the code at [tag t20130731a](https://github.com/paulhoule/infovore/releases/tag/20130731a).
 
 ## Making Mockable
 
@@ -86,12 +86,7 @@ at the top of the file.  At this point it is also easy to write a test
 				new Text("<http://example.com/A>\t<http://example.com/B>\t<http://example.com/C>."),
 				mock(Context.class));
 		verifyNoMoreInteractions(pse3mapper.rejected);
-		verify(pse3mapper.accepted).write(
-				Node_URI.createURI("http://example.com/A"),
-				new NodePair(
-					Node_URI.createURI("http://example.com/B"),
-				        Node_URI.createURI("http://example.com/C")
-				));
+
 		verifyNoMoreInteractions(pse3mapper.accepted);
 	}
 ```
@@ -100,13 +95,37 @@ This test sends a key value pair to the mapper object.  Normally,  the key is a 
 
 When the map is operation is run,  the mock objects record what was done to them,  and we can later check that record to see what happened.
 
-Anyway,  with some delightful applications of generics,  Mockito allows you express your requirements as a simple DSL.
+Anyway,  with a delightful applications of generics,  Mockito allows you express your requirements as follows:
 
+```java
+verify(pse3mapper.accepted).write(
+  Node_URI.createURI("http://example.com/A"),
+  new NodePair(
+     Node_URI.createURI("http://example.com/B"),
+     Node_URI.createURI("http://example.com/C")
+  ));
 ```
-		verify(pse3mapper.accepted).write(
-				Node_URI.createURI("http://example.com/A"),
-				new NodePair(
-					Node_URI.createURI("http://example.com/B"),
-					Node_URI.createURI("http://example.com/C")
-				));
+
+this verifies that the write method was called on accepted for this valid triple,  which is correct.  Then we need to check that nothing else went on between the mapper and the mock streams.
+
+```java
+verifyNoMoreInteractions(pse3mapper.accepted);
+verifyNoMoreInteractions(pse3mapper.rejected);
 ```
+
+## Performance
+
+If you have a large number of @Tests inside a test file,  Mockito is efficient.  Although there's a substantial cost in creating a mock class,  you pay this cost just once,  the first time the mock object is used,  not the time it is created.  (Mockito is doing lazy initialization.)  It costs perhaps 0.5 seconds to initialize the mock class but then it is cheap to use -- once Mockito is initialized,  tests run in a millisecond or so.
+
+## Things that could change
+
+At this point,  most of the bakemono project is in a giant package.  As I understand the relationship with Hadoop better and what kind of classes will emerge,  I'm sure new packages will be created and the adapter classes above will   If the project is subdivided into packages,  the possible scope leakage through the default scope shrinks greatly.  One logical idea is to bunch the tools together in separate packages,  possibly with a 'tools' package organizing them in the hierarchy.  The mappers and reducers could be similarly packaged.  This would encourage the independent testing of all these components,  which would be a
+great thing.
+
+## Summary
+
+Unit tests can greatly speed the development of Hadoop applications.  By cutting the feedback cycle from hours or minutes to just seconds,  unit tests make developers productive.  At the same time,  risk is controlled,  because problems can be found and solved outside of the production system -- in some cases developers can work entirely with unit tests alone and not need to deal with the bother of having a development cluster.
+
+This document describes practices that are good in general,  but that,  specifically,  are standard for development of unit tests in the Infovore system.  This is a living document which we will update as the project goes forward.
+
+
