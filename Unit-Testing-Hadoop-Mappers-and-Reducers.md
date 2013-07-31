@@ -45,3 +45,11 @@ At the moment we do a very primitive kind of dependency injection.  When Hadoop 
 		rejected=new NamedKeyValueAcceptor(mos,"rejected");
 	}
 ```
+
+note that the fields set above are all declared with default access (no private, public or protected)
+
+```java
+   MultipleOutputs mos;	
+   KeyValueAcceptor<Node,NodePair> accepted;
+   KeyValueAcceptor<Text,Text> rejected;
+```
