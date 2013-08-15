@@ -1,4 +1,4 @@
-The main part of infovore is [bakemono],  a Hadoop application.  Thus,  running Hadoop is a prerequisite for running Infovore.  Creating your first Hadoop cluster can be time-consuming and frustrating,  but here are some hints for getting started.
+The main part of infovore is [Bakemono](bakemono) a Hadoop application.  Thus,  running Hadoop is a prerequisite for running Infovore.  Creating your first Hadoop cluster can be time-consuming and frustrating,  but here are some hints for getting started.
 
 Here you'll find an explanation of what a Hadoop application is,  specific instructions for running _bakemono_ in the Amazon Elastic Map Reduce cloud,  how to run it in your own Hadoop cluster,  and the steps that I took to construct a successful development Hadoop cluster.
 
