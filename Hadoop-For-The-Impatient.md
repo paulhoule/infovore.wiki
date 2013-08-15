@@ -1,4 +1,4 @@
-The main part of infovore is [Bakemono](bakemono) a Hadoop application.  Thus,  running Hadoop is a prerequisite for running Infovore.  Creating your first Hadoop cluster can be time-consuming and frustrating,  but here are some hints for getting started.
+The main part of infovore is [Bakemono](bakemono), a Hadoop application.  Thus,  running Hadoop is a prerequisite for running Infovore.  Creating your first Hadoop cluster can be time-consuming and frustrating,  but here are some hints for getting started.
 
 Here you'll find an explanation of what a Hadoop application is,  specific instructions for running _bakemono_ in the Amazon Elastic Map Reduce cloud,  how to run it in your own Hadoop cluster,  and the steps that I took to construct a successful development Hadoop cluster.
 
@@ -24,9 +24,9 @@ Running a job in a managed service,  such as Amazon Elastic Map/Reduce, is prett
 
 ## Amazon EMR
 
-With Amazon EMR,  you can run bakemono jobs without provisioning any hardware or even compiling a binary.  The cost of processing a data set on the size of Freebase can range from $2-$20 depending on what you are doing,  in a place where you can access S3 storage for free and have access to Amazon's very fat data pipes.
+With [Amazon Elastic Map Reduce](http://docs.aws.amazon.com/ElasticMapReduce/latest/DeveloperGuide/emr-what-is-emr.html)Amazon EMR,  you can run bakemono jobs without provisioning any hardware or even compiling a binary.  The cost of processing a data set on the size of Freebase can range from $2-$20 depending on what you are doing,  in a place where you can access S3 storage for free and have access to Amazon's very fat data pipes.
 
-If you got to the Amazon EMR Console,  you can enter the name of a JAR,  like this one,  published in our public S3 bucket,
+If you got to the Amazon EMR Console and create a "Custom JAR" job,  you can enter the name of a JAR,  like this one,  published in our public S3 bucket,
 
 ```
 s3://bakemono-public/bakemono-t20130815-job.jar
@@ -74,5 +74,7 @@ I allocated 8 GB to Linux on the two machines with a lot of RAM,  and just 4G on
 The network is all gigabit Ethernet full duplex with switched hubs.  I've been very happy with the TrendNet TEG-S80G switch after trialing several others.  If you use Wi-Fi or 100 megabit ethernet you really need to get on cables or upgrade because the performance difference is palpable.
 
 I installed Ubuntu 13.04 on the three machines and I installed Hadoop version 1.1.2 directly from the Apache site.  There are a number of vendors that offer pre-packaged virtual machines,  but I develop for Linux as a server platform,  so I like having control of the environment.
+
+With the nodes provisioned as above,  I followed the [Official Hadoop Installation Instructions](http://hadoop.apache.org/docs/r1.2.1/cluster_setup.html),  and being well prepared,  things went smoothly.  You'll almost certainly want to bump up the numbers `mapred.tasktracker.{map|reduce}.tasks.maximum` to something more than the default if you have more than 2 CPUs.
 
 In case one of your (physical) machines is running low on space,  I've found that e-SATA hard drives perform comparably to internal drives. 
