@@ -8,6 +8,8 @@ Infovore 2 is packaged in the [Bakemono](wiki/bakemono) super jar -- a jar that 
 * developing tools for rapidly exploring large RDF files with Pig (the [Chopper](wiki/chopper) project)
 * developing bakemono apps for further processing of data sets.
 
+To get started quickly,  see [Hadoop for the Impatient](/wiki/Hadoop-For-The-Impatient).
+
 Paul Houle's talk on the motivations behind Infovore has been given in Ithaca and San Francisco -- see the [slides](http://www.slideshare.net/paulahoule/ithaca-thirdtuesday)
 
 ## Version 1.1
