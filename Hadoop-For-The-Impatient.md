@@ -22,7 +22,7 @@ which causes _bakemono_ to `run` the pse3 application,  taking input from `/rdfI
 
 Running a job in a managed service,  such as Amazon Elastic Map/Reduce, is pretty much the same,  except that you pass the name of the JAR and the command line arguments in a slightly different way.
 
-## Amazon EMR
+## Running Bakemono in Amazon EMR
 
 With [Amazon Elastic Map Reduce](http://docs.aws.amazon.com/ElasticMapReduce/latest/DeveloperGuide/emr-what-is-emr.html)Amazon EMR,  you can run bakemono jobs without provisioning any hardware or even compiling a binary.  The cost of processing a data set on the size of Freebase can range from $2-$20 depending on what you are doing,  in a place where you can access S3 storage for free and have access to Amazon's very fat data pipes.
 
