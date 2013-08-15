@@ -2,7 +2,7 @@
 
 To address the challenge of larger files,  such as recent Freebase dumps,  the Infovore framework is being rebuilt on the Hadoop framework.  Progress is rapid on this now,  and [Join our Google Group](https://groups.google.com/d/forum/infovore-basekb) to follow it.
 
-Infovore 2 is packaged in the [Bakemono](wiki/bakemono) super jar -- a jar that contains multiple Hadoop applications.  The two applications supported now are [freebaseRDFFilter](wiki/freebaseRDFFilter) and [pse3](pse3),  tools that produce a purified extract of freebase known as :BaseKB Lime.  Some immediate topics of work are
+Infovore 2 is packaged in the [Bakemono](wiki/bakemono) super jar -- a jar that contains multiple Hadoop applications.  The two applications supported now are [freebaseRDFFilter](wiki/freebaseRDFFilter) and [pse3](wiki/pse3),  tools that produce a purified extract of freebase known as :BaseKB Lime.  Some immediate topics of work are
 
 * perfecting the automation of a process that deploys :BaseKB Lime in the AMZN cloud weekly 
 * developing tools for rapidly exploring large RDF files with Pig (the [Chopper](wiki/chopper) project)
