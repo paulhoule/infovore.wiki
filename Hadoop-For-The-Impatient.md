@@ -1,6 +1,6 @@
 The main part of infovore is [bakemono],  a Hadoop application.  Thus,  running Hadoop is a prerequisite for running Infovore.  Creating your first Hadoop cluster can be time-consuming and frustrating,  but here are some hints for getting started.
 
-Here you'll find an explanation of what a Hadoop application is,  specific instructions for running _bakemono_ in the Amazon Elastic Map Reduce cloud,  and some things I learned building my development cluster using several Windows machines attached to a gigabit network.
+Here you'll find an explanation of what a Hadoop application is,  specific instructions for running _bakemono_ in the Amazon Elastic Map Reduce cloud,  how to run it in your own Hadoop cluster,  and the steps that I took to construct a successful development Hadoop cluster.
 
 ## What is a Hadoop application?
 
@@ -26,7 +26,7 @@ Running a job in a managed service,  such as Amazon Elastic Map/Reduce, is prett
 
 With Amazon EMR,  you can run bakemono jobs without provisioning any hardware or even compiling a binary.  The cost of processing a data set on the size of Freebase can range from $2-$20 depending on what you are doing,  in a place where you can access S3 storage for free and have access to Amazon's very fat data pipes.
 
-If you got to the Amazon EMR Console,  you can enter the name of a JAR,  like this one,  published in our requester-pays S3 bucket,
+If you got to the Amazon EMR Console,  you can enter the name of a JAR,  like this one,  published in our public S3 bucket,
 
 ```
 s3://bakemono-public/bakemono-t20130815-job.jar
@@ -42,6 +42,22 @@ where `your-bucket` is a bucket that belongs to you.  This job runs in about 40 
 
 It takes about 3 minutes for the standard Amazon Hadoop edition to boot up.  If you make a mistake,  say,  if `your-bucket` doesn't exist or doesn't belong to you,  it will take you 3 minutes to find out.  It will,  however,  cost a whole hour of computer time because EC2 rounds up to the next hour.  This is a small loss if it is a small cluster,  but could hurt your pocketbook with a large one.  Thus,  make your mistakes with small clusters,  use automation and develop your discipline so you can run big jobs without a hitch.
 
+## Running it in your cluster
+
+If you're fortunate enough to have a Hadoop cluster,  such as a development or departmental cluster,  it
+The S3 binary mentioned above is public,  and can be downloaded from
+
+<http://bakemono-public.amazonaws.com/bakemono-t20130815a-job.jar>
+
+you can install this and run something like
+
+```
+hadoop jar bakemono-t20130815a-job.jar s3n://freebase-dumps/freebase-rdf-2013-08-11-00-00/ /myLocalCopy
+```
+
+`/myLocalCopy` goes into your HDFS (or other filesystem.)  This may be slow,  because it is downloading over the internet,  however,  it would take as long to download by other means.  This special edition data set is available for public download so this will work without authorization keys for S3. 
+
+Feel free to copy this data with another tool,  install it into another filesystem and process it that way too.
 
 ## My development cluster
 
@@ -60,5 +76,3 @@ The network is all gigabit Ethernet full duplex with switched hubs.  I've been v
 I installed Ubuntu 13.04 on the three machines and I installed Hadoop version 1.1.2 directly from the Apache site.  There are a number of vendors that offer pre-packaged virtual machines,  but I develop for Linux as a server platform,  so I like having control of the environment.
 
 In case one of your (physical) machines is running low on space,  I've found that e-SATA hard drives perform comparably to internal drives. 
-
- 
