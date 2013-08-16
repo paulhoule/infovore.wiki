@@ -1,4 +1,11 @@
-Bakemono is an application that exposes the functionality of Infovore as an executable JAR file for Hadoop.
+Bakemono is an super JAR that packages a set of applications built into the Infovore system.
+
+It is a super JAR in two senses:  (1) it is an executable that contains more than one application and (2) it has embedded within itself a number of dependency JARs.
+
+Current bakemono applications include:
+
+* [freebaseRDFPrefilter](freebaseRDFPrefilter)
+* [pse3](pse3)
 
 It has a crazy name (as opposed to Infovore) because it is actually the third front end for the functionality of the application,  which were previously `hydroxide` and `infovore-apps`.  When I was building my development cluster,  I wanted a theme for my node names and I chose monsters in alphabetical order such as amefurashi, basilisk, cerebus,  etc.
 
