@@ -24,7 +24,7 @@ Running a job in a managed service,  such as Amazon Elastic Map/Reduce, is prett
 
 ## Running Bakemono in Amazon EMR
 
-With [Amazon Elastic Map Reduce](http://docs.aws.amazon.com/ElasticMapReduce/latest/DeveloperGuide/emr-what-is-emr.html)Amazon EMR,  you can run bakemono jobs without provisioning any hardware or even compiling a binary.  The cost of processing a data set on the size of Freebase can range from $2-$20 depending on what you are doing,  in a place where you can access S3 storage for free and have access to Amazon's very fat data pipes.
+With [Amazon Elastic Map Reduce](http://docs.aws.amazon.com/ElasticMapReduce/latest/DeveloperGuide/emr-what-is-emr.html),  you can run bakemono jobs without provisioning any hardware or even compiling a binary.  The cost of processing a data set on the size of Freebase can range from $2-$20 depending on what you are doing,  in a place where you can access S3 storage for free and have access to Amazon's very fat data pipes.
 
 If you got to the Amazon EMR Console and create a "Custom JAR" job,  you can enter the name of a JAR,  like this one,  published in our public S3 bucket,
 
