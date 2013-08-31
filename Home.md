@@ -2,6 +2,8 @@
 
 To address the challenge of larger files,  such as recent Freebase dumps,  the Infovore framework is being rebuilt on the Hadoop framework.  Progress is rapid on this now,  and [Join our Google Group](https://groups.google.com/d/forum/infovore-basekb) to follow it.
 
+You will probably control Infovore 2 with the [Haruhi](wiki/haruhi) command line application.  Installed on your command line,  Haruhi can launch jobs on a locally available hadoop cluster (i.e. the "hadoop" command is in the $PATH) or it can provision a cluster in Amazon EMR for prices starting from 7.5 cents an hour.
+
 Most of Infovore 2 is packaged in the [Bakemono](wiki/bakemono) super jar -- a jar that contains multiple Hadoop applications.  Infovore contains another [Haruhi](wiki/haruhi) super jar that can deploy a bakemono configuration to any Hadoop-compatible platform for ease of manual use and automation.
 
 The two applications supported now are [freebaseRDFFilter](wiki/freebaseRDFFilter) and [pse3](wiki/pse3),  tools that produce a purified extract of freebase known as :BaseKB Lime.  Some immediate topics of work are
