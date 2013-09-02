@@ -63,6 +63,68 @@ $HOME/.haruhi/applicationContext.xml
 where you can override existing bean definitions or define new ones.
 ```
 
+# Configuration
+
+A Hadoop Job consists of two things:  (a) A jar file,  (b) a set of command line arguments for the Main application built into the JAR file.  Nothing happens unless we have a cluster,  so we also need to supply a cluster that will run the job.
+
+The `defaultCluster`,  which runs the job using the 'hadoop' executable on your machine,  runs if you don't specify a cluster id.  If the `hadoop` command works in the environment of the Java process,  you are all set and have nothing to configure.
+
+The `defaultJar` is,  by default,  the `2.0-SNAPSHOT` version of `bakemono`.  If you are running Hadoop locally,  this JAR will be found in your `$HOME/.m2' directory after you run `mvn install`.  If you are running in AMR,  the JAR will be looked for at
+
+```
+{s3JarPath}/{artifactId}-{version}-{classifier}
+```
+
+which would typically be
+
+```
+s3://bakemono-public/bakemono-2.0-SNAPSHOT-job.jar
+```
+
+this won't be my development snapshot,  but instead I'll try to put something reasonably stable there,  such as a copy of the last tag.
+
+If you want some guarantee that you're running a certain version in the public repository,  try
+
+```
+$ haruhi -clusterId largeAwsCluster -jarId t20130902 run job pse3 s3://my-bucket/input s3://my-bucket/output
+```
+
+but note all of this is configured in the applicationContext.xml like this:
+
+```
+  <bean name="bakemonoJar defaultJar" class="com.ontology2.haruhi.MavenManagedJar">
+    <property name="groupId" value="com.ontology2" />
+    <property name="artifactId" value="bakemono" />
+    <property name="version" value="2.0-SNAPSHOT" />
+    <property name="classifier" value="job" />
+    <property name="headArguments">
+      <list>
+        <value>run</value>
+      </list>
+    </property>
+  </bean>
+
+  <bean name="t20130902" parent="bakemonoJar">
+    <property name="version" value="t20130902" />
+  </bean>
+```
+
+If you are doing development in S3,  you create your own bucket to put your JARs in and specify it like
+this in your personal `applicationContext.xml`.
+
+```
+   <bean name="awsSoftwareBucket" class="java.lang.String">
+       <constructor-arg value="s3://your-software-bucket/" />
+   </bean>
+```
+
+you can then deploy your latest jars to your bucket like
+
+```
+$ s3cmd put bakemono/target/bakemono-2.0-SNAPSHOT.jar s3://your-software-bucket/
+```
+
+
 # Architecture, Requirements, Evolution
 
 Haruhi is independent of Hadoop,  bakemono and the many dependencies that could come from those sources.
@@ -71,7 +133,7 @@ The HaruhiShell inherites from the CentipedeShell defined in the centipede frame
 
 `JobApp` uses a `PeekingIterator` to eat dash-options from command lines,  and I like that as an approach to the `getopt` problem but there is an issue with that.
 
-Some kind of input validation is necessary for large jobs run on AWS.  For instance,  the largeInstance provisions 13 machines at about 70 cents/hour.  Amazon rounds up to the next hour,  so if your job fails at initialization,  you get dinged $9,  which gets painful,  particularly when you could have made the same mistake for $0.075 with a single m1.small.
+Some kind of input validation is necessary for large jobs run on AWS.  For instance,  the largeAwsClouster provisions 13 machines at about 70 cents/hour.  Amazon rounds up to the next hour,  so if your job fails at initialization,  you get dinged $9,  which gets painful,  particularly when you could have made the same mistake for $0.075 with a single m1.small.
 
 There are answers for this,  such as write shell scripts,  and "being careful" but it's just a matter of time before you fail a big job.  Some kind of validation system would make use of the system less stressful.
 
