@@ -87,4 +87,10 @@ A third is to simulate the validation step inside Haruhi.  If we had machine-rea
 
 The last two have the advantage of interactive (few second) turnaround,  which makes developers more productive.
 
+Right now all of the classes in Haruhi are organized into a single package.  if I decide to move things around into smaller packages,  this would break your Spring configuration files and I wouldn't want to do that to myself,  never mind you.  Perhaps this is a commitment to keep Haruhi small.
+
+# Extensibility
+
+Just as the HaruhiShell extends the CentipedeShell,  you can write your own shell that extends the HaruhiShell.  By writing Java classes and wiring them up through Spring,  you can define new cluster types,  commands,  etc.
+
 
