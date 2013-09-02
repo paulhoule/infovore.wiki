@@ -1,12 +1,18 @@
-Haruhi is a Java application for managing Hadoop jobs and Hadoop clusters.  It lets you submit a job to an existing cluster,  or to a temporarily provisioned cluster in Amazon Elastic Map Reduce.
+# Overview
 
-To take a specific example,  I can run a task on my development cluster with
+Haruhi is a Java application for managing Hadoop jobs and Hadoop clusters.  It lets you submit a job to an existing cluster,  or to a temporarily provisioned cluster in Amazon Elastic Map Reduce.  From the source code directory,  you can configure your shell for `haruhi` by writing
+
+```
+$ source haruhi/path.sh
+```
+
+Now I can run a task on my development cluster with
 
 ```
 $ haruhi run job pse3 /input /output
 ```
 
-and I can run the same task in Amazon EMR by typing
+(this works by running the local `hadoop` binary.)  I can run the same task in Amazon EMR by typing
 
 ```
 $ haruhi -clusterId largeAwsCluster run job pse3 s3://my-bucket/input s3://my-bucket/output
@@ -31,34 +37,11 @@ If you wish to use Amazon Web Services you need only to configure your access cr
 </beans>
 ```
 
+Although the configuration can involve wordy XML,  it's as simple as that most of the time while keeping it possible (with no dev time on my part) to create your own custom configurations.  In the case of EMR,  for instance,  you have full access to the model objects describing your cluster,  so you are free to build out additional instance groups and populate them with spot instances.
 
+# Usage
 
-
-The Haruhi process produces a super JAR that can be run as an executable JAR.
-
-Haruhi is packaged as an executable jar,  so if you run
-
-```
-source haruhi/path.sh
-```
-
-it loads an alias file,
-
-```
-#!/bin/sh
-
-alias haruhi="java -jar $HOME/.m2/repository/com/ontology2/haruhi/2.0-SNAPSHOT/haruhi-2.0-SNAPSHOT-jar-with-dependencies.jar"
-```
-
-and then you can type something like
-
-```
-$ haruhi run job freebaseRDFPrefilter /005percent.bz2 /005ntriples
-```
-
-in which case the default cluster and default jar are used.  These are defined in the {{applicationContext.xml}} packaged in the resources in the app,  but can be overridden by any bean definitions in `$HOME\.haruhi\applicationContext.xml` if that file exists.
-
-Here is the `usage()` text from this application: 
+The following text was copied from the usage information of the Haruhi App
 
 ```
 To submit a job to the JobApplication do the following:
@@ -79,3 +62,29 @@ $HOME/.haruhi/applicationContext.xml
 
 where you can override existing bean definitions or define new ones.
 ```
+
+# Architecture, Requirements, Evolution
+
+Haruhi is independent of Hadoop,  bakemono and the many dependencies that could come from those sources.
+
+The HaruhiShell inherites from the CentipedeShell defined in the centipede framework and represents the most complex application made yet of the CentipedeShell;  in fact,  there is functionality in the HaruhiShell that ought to be backported to CentipedeShell and it all should be moved there,  firmed up and tested.
+
+`JobApp` uses a `PeekingIterator` to eat dash-options from command lines,  and I like that as an approach to the `getopt` problem but there is an issue with that.
+
+Some kind of input validation is necessary for large jobs run on AWS.  For instance,  the largeInstance provisions 13 machines at about 70 cents/hour.  Amazon rounds up to the next hour,  so if your job fails at initialization,  you get dinged $9,  which gets painful,  particularly when you could have made the same mistake for $0.075 with a single m1.small.
+
+There are answers for this,  such as write shell scripts,  and "being careful" but it's just a matter of time before you fail a big job.  Some kind of validation system would make use of the system less stressful.
+
+The most common problems,  by far,  are people entering the wrong name for the input file or pointing to an output file that preserves,  and a system that prevents this (even if imperfect) will save a lot of pain and $.
+
+So far I have looked at three alternatives.
+
+One of them is to submit a cheap 'probe' job that runs in a tiny AWS cluster that will validate the configuration,  then shuts down.  This insurance costs 7.5 cents and less than 10 minutes of wallclock time.  It may not work for Hadoop applications in general,  but we could add a `validate` action to Bakemono and organize Bakemono apps so this validation is possible.
+
+Another one is to run the real validation step inside Haruhi (which means making it bakemono and hadoop dependent,  which I don't want but might accept)
+
+A third is to simulate the validation step inside Haruhi.  If we had machine-readable `getopts()` that would let us identify input and output files,  for instance,  the problem would be solved.  Even something stupid based on regexes could eliminate 75-80% of the pain.  Metadata can be easily exported by having bakemono compile a special JAR with a `-client` classifier.
+
+The last two have the advantage of interactive (few second) turnaround,  which makes developers more productive.
+
+
