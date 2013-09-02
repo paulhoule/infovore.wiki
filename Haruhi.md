@@ -149,7 +149,15 @@ A third is to simulate the validation step inside Haruhi.  If we had machine-rea
 
 The last two have the advantage of interactive (few second) turnaround,  which makes developers more productive.
 
-Right now all of the classes in Haruhi are organized into a single package.  if I decide to move things around into smaller packages,  this would break your Spring configuration files and I wouldn't want to do that to myself,  never mind you.  Perhaps this is a commitment to keep Haruhi small.
+Right now all of the classes in Haruhi are organized into a single package.  if I decide to move things around into smaller packages,  this would break your Spring configuration files and I wouldn't want to do that to myself,  never mind you.  Perhaps this is a commitment to keep Haruhi small (see Extensibility below!)
+
+Almost certainly some mechanism for setting Hadoop-wide parameters will be necessary someday because I've already run into situations where I've wanted to change the parameters.
+
+There's also a tension between the natural data model of AWS and how I want things to work for users.  For instance,  a Cluster can be configured to either shut down or not shut down when all steps are completed.  It would be nice to be able to specify this as a command-line option (thinking of it really as a property of the "job").  On the other hand it ought to be easy to make something that starts up a persistent cluster with an AWS shell.
+
+# Build Issues
+
+Long builds drive me up the wall and I'm almost annoyed enough to create profiles to separate a Haruhi build from a Bakemono build.  Haruhi could be a good candidate for forming a `2.0` release and leaving it alone for a while so we can take some `-SNAPSHOT` dependencies out.
 
 # Extensibility
 
