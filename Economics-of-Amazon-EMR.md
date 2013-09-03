@@ -1,16 +1,22 @@
 # Overview
 
-This article describes latency and cost tradeoffs involved with the Amazon EMR system as well as other cost accounting issues
+This article contains a simple analysis of the economics of EMR that give you some idea of how to estimate and control cost.  The key concept is that you should understand costs and take steps to minimize them,  and we present both "seat-of-the-pants" methods aimed for small groups and rapid growth and outline the methods that would be used if reducing cost was seen as more important than increasing revenue.
 
 # Risk and Politics
 
-The flexibility of EC2 creates the risk that an EC2-authorized user can incur large costs quickly.  If a person,  for instance,  creates an instance that costs $3 an hour to run and forgets about it,  he could run up a $2160 bill in a month (more than his health insurance premiums) -- and this situation could go on for months if the bill keeps being paid.
+The flexibility of EC2 creates the risk that an EC2-authorized user can incur large costs quickly.  If a person,  for instance,  creates an instance that costs $3 an hour to run and forgets about it,  he could run up a $2160 bill in a month (more than his health insurance premiums!) -- and this situation could go on for months if the bill keeps being paid.
 
 Be you a moonlighter or a venture capitalist,  you will find Amazon Web Services expensive if you don't have financial controls.
 
 If you are an individual or responsible for a small group you should monitor the status of your EC2 system at least once a day and account for every running machine.  As your organization gets larger,  a larger system of controls is necessary.
 
 I am no fan of paperwork.  However,  if you control your EC2 costs proactively,  you can maintain the maximum amount of autonomy,  in your situation,  for your AWS use.
+
+# Minimize the cost of failure
+
+It is cheap to make mistakes against a 7.5 cent cluster,  but it is costly to make mistakes with a $25 cluster.  Large clusters must be protected against simple errors using technological, procedural and human development methods.
+
+Careful investigation of the cause of failures in your organization and a systematic campaign to reduce them using checklists and other mechanisms is worthwhile for all your endeavors,  including cloud cluster computing
 
 # Latency and Cost for Ephemeral Clusters
 
