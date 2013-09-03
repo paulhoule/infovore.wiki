@@ -6,7 +6,7 @@ This article describes latency and cost tradeoffs involved with the Amazon EMR s
 
 The flexibility of EC2 creates the risk that an EC2-authorized user can incur large costs quickly.  If a person,  for instance,  creates an instance that costs $3 an hour to run and forgets about it,  he could run up a $2160 bill in a month -- and this situation could go on for months if the bill keeps being paid.
 
-Be you a moonlighter or a venture capitalist,  you will find Amazon Web Services expensive if you don't impose financial controls.
+Be you a moonlighter or a venture capitalist,  you will find Amazon Web Services expensive if you don't have financial controls.
 
 If you are an individual or responsible for a small group you should monitor the status of your EC2 system at least once a day and account for every running machine.  As your organization gets larger,  a larger system of controls is necessary.
 
@@ -34,7 +34,9 @@ Note that an EMR cluster can also be configured to continue running after the jo
 
 # Reserved Instances,  Spot Instances, ...
 
-If you are racking up and unracking clusters very often,  you might consider buying EC2 reserved instances.  The calculations are tricky,  because multiple reserved instance types exist,  but in some cases this could make EC2 more competitive relative to a departmental cluster.
+If you are racking up and unracking clusters very often,  you might consider buying EC2 reserved instances.  (These are a must if you run web or database servers in EC2)
+
+The calculations are tricky,  because multiple reserved instance types exist,  but for some of you this may improve the competitivemess of EC2 vs. a departmental cluster.
 
 You don't need to configure anything in Haruhi to use reserved instances.  For instance,  if you have 5 reserved instances for `c1.xlarge`,  and two of them are in use outside of EMR,  there are three reserved instances outstanding.  If you buy a cluster with 6 instances of `c1.xlarge1` you will be charged the reserve instance rate for the first 3,  and the other 3 will be charged at the higher on-demand rate.
 
