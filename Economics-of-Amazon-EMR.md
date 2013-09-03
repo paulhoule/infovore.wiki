@@ -4,7 +4,7 @@ This article describes latency and cost tradeoffs involved with the Amazon EMR s
 
 # Risk and Politics
 
-The flexibility of EC2 creates the risk that an EC2-authorized user can incur large costs quickly.  If a person,  for instance,  creates an instance that costs $3 an hour to run and forgets about it,  he could run up a $2160 bill in a month -- and this situation could go on for months if the bill keeps being paid.
+The flexibility of EC2 creates the risk that an EC2-authorized user can incur large costs quickly.  If a person,  for instance,  creates an instance that costs $3 an hour to run and forgets about it,  he could run up a $2160 bill in a month (more than his health insurance premiums) -- and this situation could go on for months if the bill keeps being paid.
 
 Be you a moonlighter or a venture capitalist,  you will find Amazon Web Services expensive if you don't have financial controls.
 
