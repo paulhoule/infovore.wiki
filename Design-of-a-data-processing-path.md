@@ -6,7 +6,7 @@ This is starting out as a bitch session and will evolve into a real plan to get 
 
 A common kind of analysis is to project the triples in some way (say extract the ?s),  sort,  group and count on the projection,  then make a cumulative probability distribution over the projected variable.  
 
-If the variable is something numeric,  like a year,  it may make sense to sort the counts by the projected value.  On the other hand,  if the variable doesn't have a meaningful order (URI) it makes sense to sort the counts by the counts so that you can see right off who are the 20% of the beer drinkers that drink 80% of the the beer.
+If the variable is something numeric,  like a year,  it may make sense to sort the counts by the projected value.  On the other hand,  if the variable doesn't have a meaningful order (URI) it makes sense to sort the counts by the counts in descending order so that you can see right off who are the 20% of the beer drinkers that drink 80% of the the beer.
 
 We can do this in a not-so-scalable way in Pig by writing
 
