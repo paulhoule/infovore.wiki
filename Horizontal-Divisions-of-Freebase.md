@@ -2,7 +2,7 @@
 
 The plan is to (1) write down my picture of what Freebase looks like,  and (2) develop a specific plan to prove/disprove/quantify this.
 
-# The big plan
+# The big picture
 
 Note that this horizontal organization is thinking at the triple level and not at the node level or some more complex level.  For instance,  no attempt is made here to distinguish the CVT concepts in Freebase (i.e. "dark matter") from `/common/topic`(s) that at the very least have names because that is a property of the node,  not of the triple.
 
@@ -32,8 +32,11 @@ In Borges-ian fashion,  8 and 9 are really a catch bucket for anything that does
 
 Another segment which would be desirable to split out would be the 'schema material' section.  Practically this is a 'horizontal' section that is physically like a 'vertical' in that we're interested in a particular kind of node,  a 'schema object',  which is a property,  a type,  or a namespace.  We'd reject any facts that link a type to a particular instance,  but keep any other facts where a schema object is in the ?s or the ?o.
 
+# What are requirements?
 
+There are two artifacts produced for this project.
 
+One of them is a system,  packaged in `bakemono` that performs the subdivision into a group of artifacts that looks something like the list above.
 
-What are requirements?
+The other is a report generator, that describes the result of this partition,  which will be used to make a report that goes into my talk.
 
