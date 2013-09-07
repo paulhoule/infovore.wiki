@@ -48,3 +48,71 @@ In a worst case scenario we have to serialize the last step of putting things in
 I'm considering the case where we want to assign unique sequential ids to the concepts because we want to do arithmetic or entropy encoding.  (0 or 1 would be the most common concept,  2 the next common and so forth.)
 
 In the real world,  however,  a large number of items will turn out 1, 2 or 3 times and the serial order of these things is not important.  I'd imagine there is a way to turn the algorithm sideways and get a small amount of speed-up (a few times).
+
+# Getting Data from Hadoop to R
+
+Suppose we want to plot the CDF,  how do we do it with R?
+
+We can get data out of the hadoop cluster by writing something like
+
+```
+hadoop fs -cat /user/paul/cumNodes.gz/part-r-00000.gz > output.gz
+```
+
+but we get a file with 40 million lines that is 330 MB compressed and it doesn't seem practical to load that much data into R.  (Note there is a `gzfile()` function you can use in R to decompress gz on load.)  It's not hard to peel off the top 100,000 items,  however,
+
+```
+hadoop fs -cat /user/paul/cumNodes.gz/part-r-00000.gz | zcat - | head -n100000 > top100000.dat
+```
+
+at this point the file looks like
+
+```
+99996   <http://rdf.basekb.com/ns/m.06b7bc>     70196243        22
+99997   <http://rdf.basekb.com/ns/m.02bg6w>     70196265        22
+99998   <http://rdf.basekb.com/ns/m.06kk24>     70196287        22
+99999   <http://rdf.basekb.com/ns/m.01q1tw>     70196309        22
+100000  <http://rdf.basekb.com/ns/m.03drd_>     70196331        22
+```
+
+and if you try to load it in R like this:
+
+```
+cum = read.table("top100000.dat")
+```
+
+you get the cryptic error message
+
+```
+ in scan(file, what, nmax, sep, dec, quote, skip, nlines, na.strings,  : 
+  line 2 did not have 4 elements
+```
+
+so far I can tell this is caused by the 'string' field `$2` not being quoted.  This problem can be dealt with by reformatting the data with awk
+
+```
+awk '{print $1 " \"" $2 "\" " $3 " " $4}' < top100000.dat >t100000.dat
+```
+
+producing output that looks like
+
+```
+1 "<http://www.w3.org/1999/02/22-rdf-syntax-ns#type>" 7917328 7917328
+2 "<http://rdf.basekb.com/ns/type.object.key>" 13389771 5472443
+3 "<http://www.w3.org/2000/01/rdf-schema#label>" 16248001 2858230
+4 "<http://rdf.basekb.com/ns/type.object.name>" 19104400 2856399
+5 "<http://rdf.basekb.com/ns/common.topic.topic_equivalent_webpage>" 21852547 2748147
+6 "<http://rdf.basekb.com/ns/common.topic>" 23833411 1980864
+```
+
+you can read this into R with
+
+```
+cum = read.table("t100000.dat",as.is=TRUE,header=FALSE);
+```
+
+and then make the obvious plots such as
+
+```
+plot(log(cum$V1,cum$V4))
+```
