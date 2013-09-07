@@ -116,3 +116,5 @@ and then make the obvious plots such as
 ```
 plot(log(cum$V1,cum$V4))
 ```
+
+# Plotting a CDF with more dynamic range
