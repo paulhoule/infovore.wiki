@@ -117,4 +117,44 @@ and then make the obvious plots such as
 plot(log(cum$V1,cum$V4))
 ```
 
+the `as.is=TRUE` prevents R from doing type conversions that will bulk up the data.
+
 # Plotting a CDF with more dynamic range
+
+Although looking at individual instances is a good way to look at the most prevalent things (because you want to look at them individually) it scales poorly because we'd need to plot hundreds of millions or billions of points.
+
+I did
+
+```
+$ time hadoop fs -cat /user/paul/cumNodes.gz/part-r-00000.gz | zcat - | awk '{print $4'} | uniq -c > prevalence.curve
+
+
+real    0m51.228s
+user    1m13.652s
+sys     0m37.196s
+```
+
+and for the 5% database this has about 2600 points,  with a tail that looks like
+
+```
+  67546 10
+  87198 9
+ 116174 8
+ 164536 7
+ 250123 6
+ 428020 5
+ 875545 4
+2284636 3
+7344308 2
+28527534 1
+```
+
+that states that 67546 nodes appeared 10 times and so forth.  (I think the high prevalence of nodes that appear only once is an artifact of the statistical sampling,  I can't believe these are this common in Freebase.)
+
+Anyway,  this data set is 100,000 or so times smaller than the file it is derived from so it should not be at difficult to run this against the full data.
+
+I think this line of thinking can be carried back into Pig and Hadoop and the good news is that I think this reduces the serialization bottleneck.  There's definitely an Amdahl's law component,  because the 1 at the bottom is going to be reduced in one huge chunk,  but I bet I'll get some speed up by organizing the code better.
+
+
+
+
