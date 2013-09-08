@@ -2,11 +2,13 @@
 
 The purpose of this document is to write up some pros and cons of frameworks (Pig,  Cascading,  etc.) for Hadoop programs so we solve the problems immediately in front of us correctly and build in the right direction
 
+The immediate goal is the partitioning of Freebase data into horizontal partitions based on gross properties of the triples.  These issues will be revisited shortly,  when it will become necessary to merge in data from Dbpedia which is a matter of doing a join.
+
 ## Requirements.
 
 The very short term goal is the partitioning of Freebase data into several partitions.  Earlier I had considered doing this by an exploratory process implemented in Pig and then re-implementing this using a system that reads and write real Jena triples.
 
-At this point it doesn't seem worth developing two different systems,  but rather to focus on (i) implementing the partition effectively and (ii) making measurements from the results.  Perhaps part (ii) is appropriate to do with Pig,  but if the work is simple counting perhaps we just need a Hadoop version of 'wc' built into the bakemono Jar.
+At this point it doesn't seem worth developing two different systems,  but rather to focus on (i) implementing the partition effectively and (ii) making measurements from the results.  Perhaps part (ii) is appropriate to do with Pig,  but if the work is simple counting perhaps we just need a Hadoop version of 'wc' built into the bakemono Jar.  (Maybe we just get this out through counters)
 
 We've got the particular issue that we are reading and sometimes writiting RDF data,  either as PrimitiveTriples or Jena Triples,  so we need some appropriate IO plugins for the tools we are using.  So far it has always turned out easy to do this:  right now I/O is most developed for Native Hadoop and somewhat developed for Pig.
 
@@ -23,6 +25,8 @@ Another problem is a lack of support of composition.  For instance,  in the proc
 1. Native Hadoop
 2. Pig
 3. Cascading
+
+Note that future is likely to contain some development or support for all of these tools,  it's a question of how much and when and all the details.
 
 ## Native Hadoop
 
@@ -42,7 +46,7 @@ Another plus is that it is natural to express ideas like
 
 with the v2 API.
 
-Certain types of RDF operations could easily be packaged to be composable inside a Mapper or inside of a reducer but the kind of global composition possible with Pig or Cascading is not so possible.  On the other hand,  the easy of use of Native RDF types make it easier to comply with standards,  express logic in RDF form,  etc.  Another advantage is that Haruhi is already wired up to run a conventional Hadoop app,  whereas packaging a Pig problem for cloud use is another thing to figure out.
+Certain types of RDF operations could easily be packaged to be composable inside a Mapper or inside of a reducer but the kind of global composition possible with Pig or Cascading is not so possible.  On the other hand,  the easy of use of Native RDF types make it easier to comply with standards,  express logic in RDF form,  etc.  Another advantage is that Haruhi is already wired up to run a conventional Hadoop app,  whereas packaging a Pig problem for cloud use is one more thing to figure out.  Unit testing of Mappers and Reducers is a pleasure with Mockito,  also.
 
 ## Pig
 
@@ -58,4 +62,6 @@ I still like the idea of interactive experimentation with Pig,  but I don't like
 
 ## Cascading
 
-One of our group members has spoken glowingly of Cascading,  and it looks appealing to me too.  
+One of our group members has spoken glowingly of Cascading,  and it looks appealing to me.  In particular,  there is an elegant solution for managing multiple inputs and outputs,  and also the design is much better for unit testing.
+
+Immediate issues with cascading are (i) the lack of an RDF input plugin for it,  and (ii) finding the natural mechanism for splitting up a stream and diverting the non-matching nodes to their own stream.
