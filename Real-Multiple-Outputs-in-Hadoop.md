@@ -79,5 +79,17 @@ The following code snippet copied from PSE3Tool.java illustrates how it is done:
 
 ```
 
+# Real and Imagined Limitations
+
+In developing this I got close enough to Hadoop to smell its sweat,  so I feel it is likely to be reliable.
+
+There are a few cases where I've inlined private methods on classes from Hadoop.  The usual pattern is that this is a static 'setter' or 'getter' that sets or gets the value on a `Job` or `Configuration` object that is passed in.  If Hadoop or some Hadoop knockoff decides to change the way configuration works this could break.
+
+The system also assumes that all of the output formats are `FileOutputFormats`.  If this isn't the case,  something will break.  Using this together with `MultipleOutputs` or trying to stuff a `RealMultipleOutputsMainOutputWrapper` into itself is a recipe for disaster.
+
+If any other modules you are using need to be initialized last,  you may have problems.
+
+
+
 
 
