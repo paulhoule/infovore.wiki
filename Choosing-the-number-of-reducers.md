@@ -27,3 +27,25 @@ To say something specific,  I found that PSE3,  running on a 12 x c1.xlarge clus
 Excluding other kinds of overhead,  I think the difference you get from the mechanism above is unlikely to be more than a factor of two.  The argument is as such:
 
 > If it takes `C` minutes of CPU times and `I` minutes of I/O time,  the best we can do when we interleave I/O is `max(C,I)`.  If we don't interleave at at all,  it takes `C+I`.  `(C+I)/max(C,I) <= 2`
+
+# Reasons to disregard the above
+
+## You want exactly one reducer
+
+If you really need to output a sorted list or implement some algorithm that needs to see everything in a specific order,  you can create this situation by having exactly one reduce slot.
+
+By nature,  this isn't scalable at all and you'll be severely limited in the speedup you can get,  but it is not bad if you're dealing with a small amount of data.
+
+## You want to avoid problems with the grain of your filesystem
+
+HDFS is traditionally configured with a 64MB block size,  and that means that a 10kb file consumes 64MB.  If the number of reducers you have is so high that it results in files being much smaller than 64MB you can fill your HDFS cluster quickly.  On the other hand,  if you are motivated to pack your HDFS optimally you might try to choose a split that packages,  `(64-delta) MB` so that overflows are unusual.  (Competitive products,  such as MapR M3,  can save you this hassle.)
+
+If you are using S3N,  you face the opposite problem.  Amazon S3 has no problem with large numbers of small files,  but the reliability of S3 operations go downhill once the file size gets larger than 4GB or so.  Make life easier for you and your downstream and set your reducer so that your product files are no bigger than that.
+
+## The next phase of your process requires more concurrency
+
+If you're using a non-splittable compression (particularly GZIP) the number of reducers you set now sets the maximum level of concurrency of the next job.  That is,  if you split a file into 16 indivisible pieces,  you can have at most 16 map processes work on it later.
+
+Some people will say,  "use a splittable format like LZO" and that's certainly an answer.  However,  GZIP is going to appeal to people because of its very wide use and compatibility with tools other.
+
+If you were planning to run this reduce once to produce a data file that will be used again and again,  you might trade some efficiency in the reduce for the possibility of more concurrency later by increasing the number of reducers you use
