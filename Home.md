@@ -20,8 +20,8 @@ Paul Houle's talk on the motivations behind Infovore has been given in Ithaca an
 
 The development of Infovore has passed through three phases so far.
 
-* Infovore 1.0 -- a proprietary system for converting the old Freebase quad dump to RDF that was later released as open source
-* Infovore 1.1 -- an open source toolset for processing data sets such as Wikipedia and Freebase;  like Infovore 1.0,  one-computer concurrency was enabled with our own Millipede framework.
+* [Infovore 1.0](https://github.com/paulhoule/infovore/wiki/Infovore-1.0) -- a proprietary system for converting the old Freebase quad dump to RDF that was later released as open source
+* [Infovore 1.1](https://github.com/paulhoule/infovore/wiki/Infovore-1.1) -- an open source toolset for processing data sets such as Wikipedia and Freebase;  like Infovore 1.0,  one-computer concurrency was enabled with our own Millipede framework.
 * Infovore 2 -- as growing data sets broke components of Millipede,  we switched to Hadoop
 ## Additional Topics
 
