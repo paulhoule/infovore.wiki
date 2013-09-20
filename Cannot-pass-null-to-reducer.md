@@ -44,3 +44,5 @@ and the value is actually set in the `setup` method of the mapper:
 # An alternative solution
 
 A solution that may be better is to create new `KeyOnlyTextOutputFormat` and `ValueOnlyTextOutputFormat` classes that would output only the parts we want.  In the case we could (1) not have to have a bunch of special purpose logic spread throughout these classes,  and (2) the PassthroughReducer can really pass things through rather than rejecting the value,  which is what it does now.
+
+This work has been entered as [issue 31](https://github.com/paulhoule/infovore/issues/31)
