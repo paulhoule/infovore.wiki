@@ -45,3 +45,8 @@ Some people run Windows and like GUI programs,  such as [http://s3browser.com/](
 
 ## distcp
 
+The Hadoop command `distcp` can be used to efficiently transfer files from Amazon S3 to your local HDFS
+
+```
+hadoop distcp s3n://basekb-lime/freebase-rdf-2013-09-15-00-00/notability /notability/
+```
