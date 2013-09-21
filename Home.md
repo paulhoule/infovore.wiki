@@ -6,7 +6,8 @@ You will probably control Infovore 2 with the [Haruhi](wiki/haruhi) command line
 
 Most of Infovore 2 is packaged in the [Bakemono](wiki/bakemono) super jar -- a jar that contains multiple Hadoop applications.  Infovore contains another [Haruhi](wiki/haruhi) super jar that can deploy a bakemono configuration to any Hadoop-compatible platform for ease of manual use and automation.
 
-The two applications supported now are [freebaseRDFFilter](wiki/freebaseRDFFilter) and [pse3](wiki/pse3),  tools that produce a purified extract of freebase known as :BaseKB Lime.  Some immediate topics of work are
+Bakemono contains a number of applications (see [list of applications)(wiki/listOfApplications),  such as
+[freebaseRDFFilter](wiki/freebaseRDFFilter) and [pse3](wiki/pse3),  [sieve3](wiki/sieve3),  and [ranSample](wiki/ranSample).
 
 * perfecting the automation of a process that deploys :BaseKB Lime in the AMZN cloud weekly 
 * developing tools for rapidly exploring large RDF files with Pig (the [Chopper](wiki/chopper) project)
