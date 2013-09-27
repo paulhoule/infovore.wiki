@@ -38,9 +38,15 @@ By nature,  this isn't scalable at all and you'll be severely limited in the spe
 
 ## You want to avoid problems with the grain of your filesystem
 
-HDFS is traditionally configured with a 64MB block size,  and that means that a 10kb file consumes 64MB.  If the number of reducers you have is so high that it results in files being much smaller than 64MB you can fill your HDFS cluster quickly.  On the other hand,  if you are motivated to pack your HDFS optimally you might try to choose a split that packages,  `(64-delta) MB` so that overflows are unusual.  (Competitive products,  such as MapR M3,  can save you this hassle.)
+HDFS is not efficient for small files for a few reasons.
 
-If you are using S3N,  you face the opposite problem.  Amazon S3 has no problem with large numbers of small files,  but the reliability of S3 operations go downhill once the file size gets larger than 4GB or so.  Make life easier for you and your downstream and set your reducer so that your product files are no bigger than that.
+One of them is that RAM consumption in the namenode is about 600 bytes per file.  This is not a problem for thousands of files,  but it is if you are working with millions or billions of small files.
+
+Note also that a new map process is created for every input file,  so if your files are small,  the creation and setup of mapper processes can take more time than running the mappers.
+
+Hadoop has special tools,  such as the `SequenceFile` that can be used to pack a large number of blobs into a single big file if you want to process,  say,  millions of small GIF files.
+
+If you are using S3N,  you face another problem.  Amazon S3 has no problem with large numbers of small files,  but the reliability of S3 operations go downhill once the file size gets larger than 4GB or so.  Make life easier for you and your downstream and set your reducer so that your product files are no bigger than that.
 
 ## The next phase of your process requires more concurrency
 
