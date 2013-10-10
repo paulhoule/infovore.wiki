@@ -1,0 +1,3 @@
+Here are gathered documentation links for packages commonly used by Infovore developers.
+
+* [Spring Framework](http://docs.spring.io/spring/docs/3.2.4.RELEASE/spring-framework-reference/html/)
