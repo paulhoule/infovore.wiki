@@ -77,9 +77,6 @@ The development of Infovore has passed through three phases so far.
 * [Understanding the millipede framework](https://github.com/paulhoule/infovore/wiki/Millipede)
 * [Running Integration Tests](https://github.com/paulhoule/infovore/wiki/Run-tests)
 * [System requirements](https://github.com/paulhoule/infovore/wiki/System-Requirements)
-
-## Additional Topics
-
 * [UNA and the :BaseKB Point of View](wiki/POV)
 * [User documentation for :BaseKB itself](http://basekb.com/docs/)
 
