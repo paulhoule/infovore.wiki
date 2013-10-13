@@ -33,12 +33,13 @@ Paul's gave a talk about the application of Infovore to Freebase at SemtechBiz 2
  * [Design of a data processing path](https://github.com/paulhoule/infovore/wiki/Design-of-a-data-processing-path)
  * [External Documentation](https://github.com/paulhoule/infovore/wiki/Documentation-Links)
  * [Downloading Large Files](https://github.com/paulhoule/infovore/wiki/Downloading-Large-Files)
-
+ * (Economics of Amazon EMR)[https://github.com/paulhoule/infovore/wiki/Economics-of-Amazon-EMR]
 * Notes on Hadoop
  * [Alternative Frameworks For Hadoop Programs](https://github.com/paulhoule/infovore/wiki/Alternative-Frameworks-for-Hadoop-Programs)
 * Gotchas
  * [Don't upload Super JARs over slow connections](https://github.com/paulhoule/infovore/wiki/Bakemono-Gotcha:-Don't-Upload-Bakemono-Super-JAR-to-S3-over-a-DSL-Connection!)
  * [Cannot pass null to reducer](https://github.com/paulhoule/infovore/wiki/Cannot-pass-null-to-reducer)
+ * [Empty Files Are Normal In Early Processing](https://github.com/paulhoule/infovore/wiki/Empty-Files-Are-Normal-In-Early-Processing)
 
 ## Historical Versions of Infovore
 
