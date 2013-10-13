@@ -72,6 +72,7 @@ The development of Infovore has passed through three phases so far.
 * [Infovore and Jena](https://github.com/paulhoule/infovore/wiki/Infovore-And-Jena)
 * [Installing :BaseKB](https://github.com/paulhoule/infovore/wiki/Installing-:BaseKB)
 * [Understanding the millipede framework](https://github.com/paulhoule/infovore/wiki/Millipede)
+* [Running Integration Tests](https://github.com/paulhoule/infovore/wiki/Run-tests)
 
 ## Additional Topics
 
