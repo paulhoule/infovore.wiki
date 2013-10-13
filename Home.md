@@ -66,7 +66,7 @@ The development of Infovore has passed through three phases so far.
 * [Hydroxide](https://github.com/paulhoule/infovore/wiki/Hydroxide)
 * [Infovore and Jena](https://github.com/paulhoule/infovore/wiki/Infovore-And-Jena)
 * [Installing :BaseKB](https://github.com/paulhoule/infovore/wiki/Installing-:BaseKB)
-* [Understanding the millipede framework)(https://github.com/paulhoule/infovore/wiki/Millipede)
+* [Understanding the millipede framework](https://github.com/paulhoule/infovore/wiki/Millipede)
 
 ## Additional Topics
 
