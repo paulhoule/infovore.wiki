@@ -52,6 +52,7 @@ Paul's gave a talk about the application of Infovore to Freebase at SemtechBiz 2
  * [Cannot pass null to reducer](https://github.com/paulhoule/infovore/wiki/Cannot-pass-null-to-reducer)
  * [Empty Files Are Normal In Early Processing](https://github.com/paulhoule/infovore/wiki/Empty-Files-Are-Normal-In-Early-Processing)
  * [Type mismatch in key from map (expected)](https://github.com/paulhoule/infovore/wiki/Hadoop-Gotcha:-Type-mismatch-in-key-from-map)
+ * [Unit Testing Hadoop Mappers and Reducers](https://github.com/paulhoule/infovore/wiki/Unit-Testing-Hadoop-Mappers-and-Reducers)
 
 ## Historical Versions of Infovore
 
