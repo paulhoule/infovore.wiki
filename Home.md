@@ -36,6 +36,7 @@ Paul's gave a talk about the application of Infovore to Freebase at SemtechBiz 2
  * [Economics of Amazon EMR](https://github.com/paulhoule/infovore/wiki/Economics-of-Amazon-EMR)
 * Notes on Hadoop
  * [Alternative Frameworks For Hadoop Programs](https://github.com/paulhoule/infovore/wiki/Alternative-Frameworks-for-Hadoop-Programs)
+ * [Fetching results out of Hadoop](https://github.com/paulhoule/infovore/wiki/Getting-Data-Easily-Out-of-Hadoop)
 * Gotchas
  * [Don't upload Super JARs over slow connections](https://github.com/paulhoule/infovore/wiki/Bakemono-Gotcha:-Don't-Upload-Bakemono-Super-JAR-to-S3-over-a-DSL-Connection!)
  * [Cannot pass null to reducer](https://github.com/paulhoule/infovore/wiki/Cannot-pass-null-to-reducer)
