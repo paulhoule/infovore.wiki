@@ -63,7 +63,8 @@ The development of Infovore has passed through three phases so far.
 * [Configuring Tools](https://github.com/paulhoule/infovore/wiki/Configure-tools)
 * [Converting a Freebase Quad Dump to :BaseKB Pro](https://paulhoule/infovore/wiki/Converting-a-Freebase-Quad-Dump-to-:BaseKB-Pro)
 * [Creating :BaseKB Lite](https://github.com/paulhoule/infovore/wiki/Create-basekb-lite)
-* [https://github.com/paulhoule/infovore/wiki/Grounded-SPARQL](Grounded SPARQL)
+* [Grounded SPARQL](https://github.com/paulhoule/infovore/wiki/Grounded-SPARQL)
+* [Hydroxide](https://github.com/paulhoule/infovore/wiki/Hydroxide)
 
 ## Additional Topics
 
