@@ -1,3 +1,5 @@
+**Note: this material is relevant to the Infovore 1.0 and 1.1 branches;  these tools do not exist in Infovore 2**
+
 # Command Line Utilities 
 
 basekb-tools uses the appassembler plugin in the basekb-apps and hydroxide-apps projects to create Unix shell and Windows BAT wrappers for applications implemented in Java.  These are build when you run
@@ -30,19 +32,3 @@ $ liveturtle /en/frank_sinatra
 Windows: 
 $ liveturtle.bat /en/frank_sinatra
  
-
-
-
-► Sign in to add a comment 
-
-     
-     
-
-Terms - Privacy - Project Hosting Help 
-
-Powered by Google Project Hosting 
-
-
-
-
---------------------------------------------------------------------------------
