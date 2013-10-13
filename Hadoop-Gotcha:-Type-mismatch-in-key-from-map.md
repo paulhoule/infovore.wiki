@@ -1,4 +1,4 @@
-# Type mismatch in key from map
+# Type mismatch in key from map (expected)
 
 Here's an error message that had me scratching my head a bit:  (and yes,  spelling is "correct")
 
