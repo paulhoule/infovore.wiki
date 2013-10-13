@@ -50,12 +50,14 @@ The development of Infovore has passed through three phases so far.
 * [Infovore 1.1](https://github.com/paulhoule/infovore/wiki/Infovore-1.1) -- an open source toolset for processing data sets such as Wikipedia and Freebase;  like Infovore 1.0,  one-computer concurrency was enabled with our own Millipede framework.
 * Infovore 2 -- as growing data sets broke components of Millipede,  we switched to Hadoop
 
-### Documentation for 1.0-era Infovore
+### Documentation for era 1 Infovore
 
 * [Command Line Utilities](https://github.com/paulhoule/infovore/wiki/Command-Line-Utilities)
 * [Configuring Tools](https://github.com/paulhoule/infovore/wiki/Configure-tools)
 * [Converting a Freebase Quad Dump to :BaseKB Pro](https://paulhoule/infovore/wiki/Converting-a-Freebase-Quad-Dump-to-:BaseKB-Pro)
 * [Creating :BaseKB Lite](https://github.com/paulhoule/infovore/wiki/Create-basekb-lite)
+* [https://github.com/paulhoule/infovore/wiki/Grounded-SPARQL](Grounded SPARQL)
+
 ## Additional Topics
 
 * [UNA and the :BaseKB Point of View](wiki/POV)
