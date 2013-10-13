@@ -65,6 +65,7 @@ The development of Infovore has passed through three phases so far.
 * [Grounded SPARQL](https://github.com/paulhoule/infovore/wiki/Grounded-SPARQL)
 * [Hydroxide](https://github.com/paulhoule/infovore/wiki/Hydroxide)
 * [Infovore and Jena](https://github.com/paulhoule/infovore/wiki/Infovore-And-Jena)
+* [Installing :BaseKB](https://github.com/paulhoule/infovore/wiki/Installing-:BaseKB)
 
 ## Additional Topics
 
