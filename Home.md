@@ -40,6 +40,7 @@ Paul's gave a talk about the application of Infovore to Freebase at SemtechBiz 2
  * [Fetching results out of Hadoop](https://github.com/paulhoule/infovore/wiki/Getting-Data-Easily-Out-of-Hadoop)
  * [Hadoop For the Impatient](https://github.com/paulhoule/infovore/wiki/Hadoop-For-The-Impatient)
  * [Organizing Pig Code](https://github.com/paulhoule/infovore/wiki/Organizing-Pig-Code)
+ * [Real Multiple Outputs For Hadoop](https://github.com/paulhoule/infovore/wiki/Real-Multiple-Outputs-in-Hadoop)
 
 * Major Components
  * [Haruhi](https://github.com/paulhoule/infovore/wiki/Haruhi)
