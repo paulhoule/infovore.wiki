@@ -4,7 +4,7 @@
 
 To address the challenge of larger files,  such as recent Freebase dumps,  the Infovore framework is being rebuilt on the Hadoop framework.  Progress is rapid on this now,  and [Join our Google Group](https://groups.google.com/d/forum/infovore-basekb) to follow it.
 
-You will probably control Infovore 2 with the [Haruhi](wiki/haruhi) command line application.  Installed on your command line,  Haruhi can launch jobs on a locally available hadoop cluster (i.e. the "hadoop" command is in the $PATH) or it can provision a cluster in Amazon EMR for prices starting from 7.5 cents an hour.
+You will probably control Infovore 2 with the [Haruhi](wiki/haruhi) command line application.  Installed on your command line,  Haruhi can launch jobs on a locally available hadoop cluster (i.e. the "hadoop" command is in the `$PATH`) or it can provision a cluster in Amazon EMR for prices starting from 7.5 cents an hour.
 
 Most of Infovore 2 is packaged in the [Bakemono](wiki/bakemono) super jar -- a jar that contains multiple Hadoop applications.  Infovore contains another [Haruhi](wiki/haruhi) super jar that can deploy a bakemono configuration to any Hadoop-compatible platform for ease of manual use and automation.
 
@@ -17,7 +17,17 @@ Bakemono contains a number of applications (see the [list of applications](wiki/
 
 To get started quickly,  see [Hadoop for the Impatient](wiki/Hadoop-For-The-Impatient), and [Using the Eclipse IDE](wiki/Using-The-Eclipse-IDE).
 
-Paul Houle's talk on the motivations behind Infovore has been given in Ithaca and San Francisco -- see the [slides](http://www.slideshare.net/paulahoule/ithaca-thirdtuesday)
+Paul's gave a talk about the application of Infovore to Freebase at SemtechBiz 2013 NY -- see the [slides](http://www.slideshare.net/paulahoule/exploring-our-world-with-freebase). 
+
+### Infovore 2 Documentation
+
+* Editions of :BaseKB
+ * [:BaseKB-Lime](https://github.com/paulhoule/infovore/wiki/:BaseKB-Lime)
+ * [:BaseKB-Lite](https://github.com/paulhoule/infovore/wiki/Basekb-lite)
+* Notes on Hadoop
+ * [Alternative Frameworks For Hadoop Programs](https://github.com/paulhoule/infovore/wiki/Alternative-Frameworks-for-Hadoop-Programs)
+* Gotchas
+ * [Don't upload Super JARs over slow connections](https://github.com/paulhoule/infovore/wiki/Bakemono-Gotcha:-Don't-Upload-Bakemono-Super-JAR-to-S3-over-a-DSL-Connection!)
 
 ## Historical Versions of Infovore
 
