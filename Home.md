@@ -35,12 +35,14 @@ Paul's gave a talk about the application of Infovore to Freebase at SemtechBiz 2
  * [Downloading Large Files](https://github.com/paulhoule/infovore/wiki/Downloading-Large-Files)
  * [Economics of Amazon EMR](https://github.com/paulhoule/infovore/wiki/Economics-of-Amazon-EMR)
  * [Primitive Triples and Primitive Nodes](https://github.com/paulhoule/infovore/wiki/Primitive-Triples-and-Primitive-Nodes)
+ * [Using the Eclipse IDE](https://github.com/paulhoule/infovore/wiki/Using-The-Eclipse-IDE)
 * Notes on Hadoop
  * [Alternative Frameworks For Hadoop Programs](https://github.com/paulhoule/infovore/wiki/Alternative-Frameworks-for-Hadoop-Programs)
  * [Fetching results out of Hadoop](https://github.com/paulhoule/infovore/wiki/Getting-Data-Easily-Out-of-Hadoop)
  * [Hadoop For the Impatient](https://github.com/paulhoule/infovore/wiki/Hadoop-For-The-Impatient)
  * [Organizing Pig Code](https://github.com/paulhoule/infovore/wiki/Organizing-Pig-Code)
  * [Real Multiple Outputs For Hadoop](https://github.com/paulhoule/infovore/wiki/Real-Multiple-Outputs-in-Hadoop)
+
 
 * Major Components
  * [Haruhi](https://github.com/paulhoule/infovore/wiki/Haruhi)
