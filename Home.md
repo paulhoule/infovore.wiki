@@ -24,10 +24,16 @@ Paul's gave a talk about the application of Infovore to Freebase at SemtechBiz 2
 * Editions of :BaseKB
  * [:BaseKB-Lime](https://github.com/paulhoule/infovore/wiki/:BaseKB-Lime)
  * [:BaseKB-Lite](https://github.com/paulhoule/infovore/wiki/Basekb-lite)
+ * [:BaseKB-Pro](https://github.com/paulhoule/infovore/wiki/BaseKB-Pro)
+* Developer's Notes
+ * [Building Infovore](https://github.com/paulhoule/infovore/wiki/Building-Infovore)
+ * [Choosing the number of reducers](https://github.com/paulhoule/infovore/wiki/Choosing-the-number-of-reducers)
+ * [Cluster Types Supported By Haruhi](https://github.com/paulhoule/infovore/wiki/Cluster-Types-Supported-By-Haruhi)
 * Notes on Hadoop
  * [Alternative Frameworks For Hadoop Programs](https://github.com/paulhoule/infovore/wiki/Alternative-Frameworks-for-Hadoop-Programs)
 * Gotchas
  * [Don't upload Super JARs over slow connections](https://github.com/paulhoule/infovore/wiki/Bakemono-Gotcha:-Don't-Upload-Bakemono-Super-JAR-to-S3-over-a-DSL-Connection!)
+ * [Cannot pass null to reducer](https://github.com/paulhoule/infovore/wiki/Cannot-pass-null-to-reducer)
 
 ## Historical Versions of Infovore
 
