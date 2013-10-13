@@ -1,4 +1,4 @@
-** This material is relevant to Infovore 1.0 and 1.1;  the tools discussed here do not exist in Infovore 2**
+**This material is relevant to Infovore 1.0 and 1.1;  the tools discussed here do not exist in Infovore 2**
 
 #How configuration works
 
