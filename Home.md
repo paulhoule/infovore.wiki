@@ -29,6 +29,8 @@ Paul's gave a talk about the application of Infovore to Freebase at SemtechBiz 2
  * [Building Infovore](https://github.com/paulhoule/infovore/wiki/Building-Infovore)
  * [Choosing the number of reducers](https://github.com/paulhoule/infovore/wiki/Choosing-the-number-of-reducers)
  * [Cluster Types Supported By Haruhi](https://github.com/paulhoule/infovore/wiki/Cluster-Types-Supported-By-Haruhi)
+ * [Coding Conventions](https://github.com/paulhoule/infovore/wiki/Coding-Conventions)
+
 * Notes on Hadoop
  * [Alternative Frameworks For Hadoop Programs](https://github.com/paulhoule/infovore/wiki/Alternative-Frameworks-for-Hadoop-Programs)
 * Gotchas
