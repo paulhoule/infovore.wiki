@@ -33,7 +33,7 @@ Paul's gave a talk about the application of Infovore to Freebase at SemtechBiz 2
  * [Design of a data processing path](https://github.com/paulhoule/infovore/wiki/Design-of-a-data-processing-path)
  * [External Documentation](https://github.com/paulhoule/infovore/wiki/Documentation-Links)
  * [Downloading Large Files](https://github.com/paulhoule/infovore/wiki/Downloading-Large-Files)
- * (Economics of Amazon EMR)[https://github.com/paulhoule/infovore/wiki/Economics-of-Amazon-EMR]
+ * [Economics of Amazon EMR](https://github.com/paulhoule/infovore/wiki/Economics-of-Amazon-EMR)
 * Notes on Hadoop
  * [Alternative Frameworks For Hadoop Programs](https://github.com/paulhoule/infovore/wiki/Alternative-Frameworks-for-Hadoop-Programs)
 * Gotchas
