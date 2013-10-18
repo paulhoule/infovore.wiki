@@ -13,7 +13,7 @@ s3://basekb-now/2013-10-13-00-00/
 :BaseKB Now is broken into a number of files to allow parallel processing and selective download of the facts that you need.  The tree structure looks like
 
 ```
-rejected/
+  rejected/
   sieved/
     a/                     facts with predicates rdfs:type
     description/           facts with long-winded text descriptions
