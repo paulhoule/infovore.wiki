@@ -15,18 +15,18 @@ s3://basekb-now/2013-10-13-00-00/
 ```
 rejected/
   sieved/
-    a/
-    description/
-    key/
-    keyNs/
-    label/
-    links/
-    name/
-    notability/
-    notableForPredicate/
-    other/
-    text/
-    webpages/
+    a/                     facts with predicates rdfs:type
+    description/           facts with long-winded text descriptions
+    key/                   facts that spell out keys completely "/Wikipedia/en/Bon_Jovi"
+    keyNs/                 the directed acyclic graph that most completely represents Freebase name resolution
+    label/                 textual labels for concepts
+    links/                 relationships where the object is a URI
+    name/                  this information is largely duplicative of "label"
+    notability/            information about notable types
+    notableForPredicate/   notable type information in an alternative representation
+    other/                 relationships where the object is not a URI or matching other concepts
+    text/                  text blobs other than descriptions
+    webpages/              links to webpages that document concepts
 ```
 
 If you look at one of these directories,  you'll see something like
@@ -58,3 +58,17 @@ paul@amefurashi:~$ s3cmd ls s3://basekb-now/2013-10-13-00-00/sieved/a/
 2013-10-14 18:09  36834614   s3://basekb-now/2013-10-13-00-00/sieved/a/a-m-00021.nt.gz
 2013-10-14 18:09  36819400   s3://basekb-now/2013-10-13-00-00/sieved/a/a-m-00022.nt.gz
 ```
+
+If you wish to download a weekly release,  I recommend that you get the [s3cmd](http://s3tools.org/s3cmd) program and write something like
+
+```
+s3cmd get --recursive s3://basekb-now/2013-10-13-00-00/
+```
+
+If you're interested in downloading some specific subset,  you can write
+
+```
+s3cmd get --recursive s3://basekb-now/2013-10-13-00-00/sieved/a/
+```
+
+to retrieve all of the `rdfs:type` relationships.
