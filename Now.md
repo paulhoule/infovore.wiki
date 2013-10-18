@@ -72,3 +72,6 @@ s3cmd get --recursive s3://basekb-now/2013-10-13-00-00/sieved/a/
 ```
 
 to retrieve all of the `rdfs:type` relationships.
+
+The `rejected/` directory contains ill-formed statements as well as statements that we believe are incorrect.
+
