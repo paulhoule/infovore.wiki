@@ -17,5 +17,6 @@
  * release the staging repository
 11. git push
 12. mvn release:clean
+13. shutdown Infovore A
 13. submit the release to freecode
  
