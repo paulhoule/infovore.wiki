@@ -7,5 +7,6 @@
  * the release tag is the same as the version
  * future development will happen in 2.0-SNAPSHOT
 6. mvn release:perform
-7. go to the [github releases page](https://github.com/paulhoule/infovore/releases) and write up some notes for the release
+7. rename the 'N' milestone to tyyyymmdd 
+8. go to the [github releases page](https://github.com/paulhoule/infovore/releases) and write up some notes for the release
  
