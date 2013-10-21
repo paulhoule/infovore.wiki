@@ -9,5 +9,5 @@
 6. mvn release:perform
 7. rename the 'N' milestone to tyyyymmdd 
 8. go to the [github releases page](https://github.com/paulhoule/infovore/releases) and write up some notes for the release,  linking to the milestone page is a must and it's a good idea to use #NN to link up some of the important changes.
-9. log into [Sonatype](https://sonatype.org/)
+9. log into [Sonatype](https://oss.sonatype.org/)
  
