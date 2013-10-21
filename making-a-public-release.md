@@ -11,4 +11,11 @@
 8. go to the [github releases page](https://github.com/paulhoule/infovore/releases) and write up some notes for the release,  linking to the milestone page is a must and it's a good idea to use #NN to link up some of the important changes.
 9. log into [Sonatype](https://oss.sonatype.org/)
 10. follow the promotion procedure described [here](https://docs.sonatype.org/display/Repository/Sonatype+OSS+Maven+Repository+Usage+Guide#SonatypeOSSMavenRepositoryUsageGuide-8a.ReleaseIt)
+ * find the staging repository
+ * close the staging repository
+ * wait a few minutes
+ * release the staging repository
+11. git push
+12. mvn release:clean
+13. submit the release to freecode
  
