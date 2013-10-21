@@ -1,0 +1,10 @@
+1. Spin up Infovore A instance (attach 107.20.*.* Elastic IP address)
+2. cd /infovore/infovore
+3. git pull
+4. git status -- make sure there are no local changes
+5. mvn release:prepare
+ * the release version is tyyyymmdd (where t means time, y means year, m means month,  and d means date.)  An example is t20131021.  In case you're working exceptionally hard or screwing up a lot,  multiple releases on the same day get prefixed with lower case letters,  such as t20131021a, t20131021b,  etc.
+ * the release tag is the same as the version
+ * future development will happen in 2.0-SNAPSHOT
+
+ 
