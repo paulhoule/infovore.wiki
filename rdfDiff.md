@@ -6,9 +6,9 @@ Here is an example of applying rdfDiff to two different weeks of :BaseKB Now,
 
 ```
 haruhi run job -clusterId smallAwsCluster rdfDiff \
-    -R 4    
+    -R 4 \
     -dir s3n://basekb-now/2013-11-24-00-00/sieved \
-    -left a,description,dotdot,key,keyNs,label,links,literals,name,notability,notableForPredicate,text,webpages
+    -left a,description,dotdot,key,keyNs,label,links,literals,name,notability,notableForPredicate,text,webpages \
     -dir s3n://basekb-now/2013-12-01-00-00/sieved \
     -right a,description,dotdot,key,keyNs,label,links,literals,name,notability,notableForPredicate,text,webpages \
     -output s3n://basekb-sandbox/allDiff
