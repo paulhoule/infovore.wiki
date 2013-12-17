@@ -14,3 +14,4 @@ For instance,  Freebase expresses the `a` (`rdf:type`) predicate with three diff
 
 ### Major horizontal subdivisions
 
+* *a* -- `rdf:type` statements
