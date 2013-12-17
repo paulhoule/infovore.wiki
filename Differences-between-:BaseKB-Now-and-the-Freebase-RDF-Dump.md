@@ -14,4 +14,15 @@ For instance,  Freebase expresses the `a` (`rdf:type`) predicate with three diff
 
 ### Major horizontal subdivisions
 
-* *a* -- `rdf:type` statements
+* **a** -- `rdfs:type` statements
+* **description** -- fulltext descriptions with the `ns:common.topic.description` predicate
+* **dotdot** -- Property paths materialized from Compound Value Type Relationships
+* **key** -- fully spelled out Freebase keys expressed with `ns:type.object.key`
+* **keyNS** -- freebase keys expressed using namespace identifiers in the `key` namespace
+* **label** -- textual labels represented with `rdfs:label`
+* **links** -- relationships,  not captured in other subdivisions,  for which the object is a URI
+* **literals** -- relationships,  not captures in other subdivisions,  for whiich the object is a literal
+* **name** -- textual labels represented with `ns:type.object.name`
+* **notability** -- information about notable types
+* **notableForPredicate** -- information about notable types encoded in a different way
+* **text** -- textual descriptions encoded with `ns:common.document.text`
