@@ -15,8 +15,7 @@ Bakemono contains a number of applications (see the [list of applications](wiki/
 * developing tools for rapidly exploring large RDF files with Pig (the [Chopper](wiki/chopper) project)
 * developing bakemono apps for further processing of data sets.
 
-To get started quickly,  see [Hadoop for the Impatient](wiki/Hadoop-For-The-Impatient), and [Using the Eclipse IDE](wiki/Using-The-Eclipse-IDE).
-
+To get started quickly,  see [Hadoop for the Impatient](wiki/Hadoop-For-The-Impatient),  how to [run your own Jar](paulhoule/infovore/wiki/Running-your-own-JAR-with-Haruhi) and how to use [Persistent AWS Clusters](https://github.com/paulhoule/infovore/wiki/Persistent-AWS-Clusters)
 Paul's gave a talk about the application of Infovore to Freebase at SemtechBiz 2013 NY -- see the [slides](http://www.slideshare.net/paulahoule/exploring-our-world-with-freebase). 
 
 ### Infovore 2 Documentation
