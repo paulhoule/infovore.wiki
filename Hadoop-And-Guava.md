@@ -11,3 +11,8 @@ at line 314 we see it has version 11.0.2.  We're actually using an AMZN patched 
 http://svn.apache.org/viewvc/hadoop/common/tags/release-1.0.3/ivy.xml?revision=1339303&view=markup
 
 I don't see a guava dependency there,  but it could be coming in from some other direction or file.  I'd like to know the exact version we are linking against,  but odds are it is 11.0.2 or something close.
+
+Here is some discussion of the issue on the Hadoop list
+
+https://issues.apache.org/jira/browse/HADOOP-10101
+
