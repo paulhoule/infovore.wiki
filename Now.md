@@ -21,10 +21,11 @@ s3://basekb-now/2013-10-13-00-00/
     keyNs/                 the directed acyclic graph that most completely represents Freebase name resolution
     label/                 textual labels for concepts
     links/                 relationships where the object is a URI
+    literals/              relationships where a the object is a literal
     name/                  this information is largely duplicative of "label"
     notability/            information about notable types
     notableForPredicate/   notable type information in an alternative representation
-    other/                 relationships where the object is not a URI or matching other concepts
+    other/                 relationships that match no other category (this is currently empty)
     text/                  text blobs other than descriptions
     webpages/              links to webpages that document concepts
 ```
