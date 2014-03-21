@@ -85,4 +85,9 @@ The development of Infovore has passed through three phases so far.
 * [UNA and the :BaseKB Point of View](wiki/POV)
 * [User documentation for :BaseKB itself](http://basekb.com/docs/)
 
+## Supporting Infovore and :BaseKB
+
+We spend hundreds of dollars a month to store,  transfer and process data files.  Please join
+<a href="https://www.gittip.com/">Gittip</a> and sign up to make a <a href="https://www.gittip.com/paulhoule/">small weekly contribution</a> to keep this data
+free.
 
