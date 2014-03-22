@@ -36,3 +36,16 @@ select ?s ?l ?o {
 ```
 
 and it is really not so bad unless we consider that `:Barack_Obama` is one of the affected people.  Perhaps half the time we have a midnight date,  which probably means the time of day is not known,  and the other half we have an actual date and time which would please astrologers if we also knew the time of birth.
+
+Here is a query that gets people born on a particular day.
+
+```
+sparql
+prefix ns: <http://rdf.basekb.com/ns/>
+
+select ?s ?o str(?o) {
+  ?s ns:people.person.date_of_birth ?o  .
+  FILTER(datatype(?o)=xsd:date)
+  FILTER(str(?o)="1972-04-24")
+} 
+```
