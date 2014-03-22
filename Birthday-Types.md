@@ -1,7 +1,15 @@
 I run the following query to get the Birthday types:
 
 ```
+sparql
+prefix ns: <http://rdf.basekb.com/ns/>
+prefix public: <http://rdf.basekb.com/public/>
 
+select ?s ?o {
+  ?s ns:people.person.date_of_birth ?o .
+  ?s rdf:label ?l .
+  FILTER(datatype(?o)=xsd:dateTime)
+} 
 ```
 
 and get the following results
