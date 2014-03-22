@@ -49,3 +49,18 @@ select ?s ?o str(?o) {
   FILTER(str(?o)="1972-04-24")
 } 
 ```
+
+Right now I have the problem that
+
+```
+sparql
+prefix ns: <http://rdf.basekb.com/ns/>
+prefix public: <http://rdf.basekb.com/public/>
+
+select ?s ?o str(?o) {
+  ?s ns:people.person.date_of_birth ?o  .
+  FILTER(?o="1972-04-24"^^xsd:date)
+} 
+```
+
+isn't working the way I think it should.  I'm not getting results.
