@@ -16,7 +16,7 @@ and get the following results
 
 ```
  http://www.w3.org/2001/XMLSchema#gYearMonth	  9915
- http://www.w3.org/2001/XMLSchema#dateTime	  42
+ http://www.w3.org/2001/XMLSchema#dateTime        42
  http://www.w3.org/2001/XMLSchema#gYear	          346380
  http://www.w3.org/2001/XMLSchema#date	          924761
 ```
