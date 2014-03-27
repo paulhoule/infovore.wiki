@@ -9,8 +9,17 @@ It seems like you have to configure an S3 bucket to receive detailed billing inf
 https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/usage-reports.html#usage-reports-prereqs
 
 It also seems that this information is updated several times a day,  not up to the minute,  so probably
-we can't get a measurement of a job's cost right after the job runs,  which is really a bummer.  If all the instances in a job share the same tag,  we can certainly pick this data out of the GUI if not out of some API or out of the S3 files directly.  One issue is knowing what is already tagged for jobs (if they had the flow id as a tag that would be good because we use the flow id to refer to the tag.
+we can't get a measurement of a job's cost right after the job runs,  which is really a bummer.  If all the instances in a job share the same tag,  we can certainly pick this data out of the GUI if not out of some API or out of the S3 files directly.  (These are zipped CSV files)
+
+http://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/DetailedBillingReports.html#reportstagsresources
+
+One issue is knowing what is already tagged for jobs (if they had the flow id as a tag that would be good because we use the flow id to refer to the tag.
 
 Anyhow,  I am going to be looking at my reports next week to see if I can fix this.
 
 = Estimation
+
+In the case of a simple situation where the cluster size doesn't change,  this is simple. Determine the number of hours,  determine the cost per hour and multiply.  While the cluster is running we can keep track of time and display a cost figure that updates every hour)
+
+It would be nice if we could get exact numbers out of AWS such as the duration of the job and what the instance types cost.  We could build a cost table in,  but AWS changes the costs frequently and I don't want to work hard at keeping it up to date.
+
