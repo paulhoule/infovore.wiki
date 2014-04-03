@@ -166,12 +166,63 @@ As a relational database programmer I got in the habit of writing code like
 SELECT id,title,price,shipping,taxes,inventory_count FROM product WHERE product_type='z'
 ```
 
-if I was trying to draw a list of things.  It's tempting to try this in SPARQL but you have to be careful.  Since :BaseKB contains multiple `rdfs:label(s)` for a given subject,  you get an explosion in the size of the result set you get back,
+if I was trying to draw a list of things.  It's tempting to try this in SPARQL but you have to be careful.  Since :BaseKB contains multiple `rdfs:label(s)` for a given subject,  you get an explosion in the size of the result set you get back.  For example,  I count the number of ships in the system like so
 
 
 ```
+sparql
+
+prefix : <http://rdf.basekb.com/ns/>
+
+select count(?s) as ?cnt {
+   ?s a :boats.ship .
+} 
 ```
 
+and get `24909`.  If I write a query that brings both the subject key and the label,  like so
 
+```
+prefix : <http://rdf.basekb.com/ns/>
 
+select count(?l) as ?cnt {
+   ?s a :boats.ship .
+   ?s rdfs:label ?l .
+} 
+```
 
+it gets `67537` results,  which is the sum of the number of labels,  that is,  we get multiple rows for each subject.  That's a real waste of bits and an awful mess to disentangle at the client.  
+
+### Doing it like a relational database
+
+If you want this query to behave more like the typical query,  you have to choose some property (it could rdf:label if you apply discipline to it,  but will have to be different if you take other people's rdf:label) at face value.  Let's call it
+
+```
+?s mySystem:primaryLabel ?o .
+```
+
+and insist that this is be a `owl:FunctionalProperty` (one ?s can have only one ?o) and even a bit beyond that.  The query above will miss a ship it if has no `rdfs:label`,  so there is also the requirement that `mySystem:primaryLabel` always exist for a given ?s if statements about ?s exist (if one of them turns up in a result you have to show the user **something**) If we then write a query like
+
+```
+prefix : <http://rdf.basekb.com/ns/>
+
+select ?s ?l as ?cnt {
+   ?s a :boats.ship .
+   ?s mySystem:primaryLabel ?l .
+} 
+```
+
+we get results like the relational database query but run into the risk that any other predicate that has multiple values could cause the same multiplication of rows.
+
+### Where do names come from?
+
+One approach is to run a batch job that precomputes names.  This is easy in the M/R approach because we can bring all the data for a given ?s to one place,  then apply what rules we will to generate a name.  
+
+Wikipedia names are good when they are available.  But you will want rules to handle the easy cases.  If you don't have an "en" label available,  for instance,  for some crag in Spain that people rock climb,  it is reasonable to serve up the Italian or Spanish name but you'd want to serve up a name in a non-roman alphabet only as a last resort.  If no name is available you should make up something based on the identifier because at least people can send you a screenshot of a failure and you know what record is involved.
+
+### Paths not taken
+
+Note the are other ways to make this work.  For instance,  if you were doing CONSTRUCT queries and putting your results into an RDF graph which you process some way,  you could pass the `rdfs:label(s)` and other inputs to the name rule into a later graph,  against which you apply rules to create the name.  Perhaps you could make a triple store infer `mySystem:primaryLabel` on the fly.
+
+## Operating at webscale
+
+An opposite approach is used with [qLabel](http://googleknowledge.github.io/qlabel/),  which is JavaScript library that,  given a Linked Data URI annotating an HTML page,  looks up labels in a chosen language.  The [any23.org](http://any23.org/) service is used to locate the identifiers in the HTML markup,  and Wikidata is used to do the name lookup.  This is (1) name lookup as a service,  and (2) name lookup with a parameter,  which is the language.  It illustrates a big value of generic databaes
