@@ -1,0 +1,3 @@
+It's convenient to do some operations on S3 from a client machine,  but if you're doing lots of metadata read and write operations, it's a bad idea.  I just tried changing permissions on a large bucket and found that my downstream internet was saturated for a few minutes downloading metadata and then my upstream internet will stay saturated for half an hour or so doing the uploads.
+
+An obvious improvement is to move the work to a cloud instance,  but i am wondering what kind and I'm going to write up some specifics as I learn them.
