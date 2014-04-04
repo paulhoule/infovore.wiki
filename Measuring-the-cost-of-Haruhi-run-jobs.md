@@ -37,9 +37,9 @@ First,  AMZN gave me one 'big' ZIP file for the whole month of billing.  AMZN ha
 
 Also,  I downloaded the accounting file while I had a job running and found that the latest job wasn't represented in the file (the job ran for 1.75 hrs or so) so you can't expect to get instant results from this.
 
+Going through a few cycles,  I come to the conclusion that AWS writes only the tags to the billng log that you've enabled to see in the report,  so enabling a new tag in the report won't show you that tag from jobs you ran yesterday.  If you enable the report and wait to get a new report you won't see the columns for the new tags to appear until you actually run a job that has the tag.
 
-
-
+Now AWS automatically puts a tag called `aws:elasticmapreduce:job-flow-id` on the line items for the instances associated with an EMR job.  However there is at least one more line item that appears for the EMR mangement cost which is not so tagged.  We could pick this one up by looking in the resource ID field,  which contains the job-flow-id in it,  or we could just tag it all and that's what we do.
 
 # Estimation
 
