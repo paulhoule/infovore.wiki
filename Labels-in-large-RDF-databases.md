@@ -233,6 +233,8 @@ http://carpictures.cc/cars/photo/
 
 Thus we need the ability to make a service that works like the wikidata service used by qLabel,  but have it be a service that is under our control.
 
-qLabel batches name lookups on a web page together to reduce the system overhead of running multiple API calls over the public internet which can be slow in terms of bandwidth and latency.  This is essential for good performance over the web.  I'm thinking about running a service like that inside my server farm,  and there batching might still help.
+qLabel batches name lookups on a web page together to reduce the system overhead of running multiple API calls over the public internet which can be slow in terms of bandwidth and latency.  This is essential for good performance over the web.  I'm thinking about running a service like that inside my server farm,  and there batching might still help.  Long-term this system may be worth performance tuning,  but in the short-term the architecture should be designed to make performance tuning possible.
 
-In the cases of Freebase,  DBpedia,  and Wikidata we are not talking about a vast amount of data so it is practical to keep it in RAM
+Let's get some sense for the size of the data.  Let's assume a naïve implementation with Java that consumes 100 bytes per topic,  that would be 400MB with DBpedia,  1400MB for Wikidata or 4000MB for Freebase.  You could do much better than that with some of the data structures that come with Lucene or an off-heap Hashtable.  If a system is large at all might be worth keeping the labels in RAM somewhere for consistent low latency.
+
+
