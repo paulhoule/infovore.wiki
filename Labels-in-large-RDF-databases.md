@@ -24,12 +24,10 @@ Because Wikipedia forces pages to have unique name,  labels in DBpedia are uniqu
 Fortunately,  Wikipedia labels are hidden inside the Freebase keys.  If we've loaded the `key` shard of :BaseKB we can look up the sweet syrup with
 
 ```
-sparql
-
-prefix ns: <http://rdf.basekb.com/ns/>
+prefix : <http://rdf.basekb.com/ns/>
 
 select ?s {
-   ?s ns:type.object.key "/wikipedia/en_title/Honey" .
+   ?s :type.object.key "/wikipedia/en_title/Honey" .
 }
 ```
 
@@ -157,6 +155,24 @@ and we get back a lot of stuff.
 note there are keys pointing to all of the language Wikipedias.  The `/?lang/` ones can be interpreted as labels in that they are the names of other pages in Wikipedia that redirect to this page.  Most are good but some are superbad.  There are also the `/?lang_title/` keys that are the canonical title from Wikipedia,  which is almost always a good title to display.  Note the `/?lang_id/` fields point to the document id that is the real primary key of Wikipedia.
 
 You can use these keys to link back to Wikipedia or DBpedia or you can undo the character escaping of the keys and use them as labels.  I'm sure you can think of many other ways to express it that would be better,  but this data satisfies the most critical requirements of the job and is well-populated.
+
+## Alternate Representation of Keys in Freebase
+
+Keys are represented two different ways in the Freebase dump.  :BaseKB physically separates these two representations so you can choose to use none, either, or both.  In the example we used the `key` segment which stores Freebase keys as fully-spelled out strings.  Freebase keys form a directed acyclic graph,  and you can access that graph directly if you load the `keyNs` segment,  which looks like
+
+```
+<http://rdf.basekb.com/ns/m.01000w>     <http://rdf.basekb.com/key/key.wikipedia.en>    "Cross_Roads$002C_TX"   .
+```
+
+Note that the namespace of this key is "/wikipedia/en",  and that is encoded in the predicate field.  You can find the topic matching `Honey` with
+
+```
+prefix key: <http://rdf.basekb.com/key/key.>
+
+select ?s {
+   ?s key:wikipedia.en "Honey" .
+}
+```
 
 ## Label Lookup in SPARQL
 
