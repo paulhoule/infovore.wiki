@@ -235,6 +235,30 @@ Thus we need the ability to make a service that works like the wikidata service 
 
 qLabel batches name lookups on a web page together to reduce the system overhead of running multiple API calls over the public internet which can be slow in terms of bandwidth and latency.  This is essential for good performance over the web.  I'm thinking about running a service like that inside my server farm,  and there batching might still help.  Long-term this system may be worth performance tuning,  but in the short-term the architecture should be designed to make performance tuning possible.
 
-Let's get some sense for the size of the data.  Let's assume a naïve implementation with Java that consumes 100 bytes per topic,  that would be 400MB with DBpedia,  1400MB for Wikidata or 4000MB for Freebase.  You could do much better than that with some of the data structures that come with Lucene or an off-heap Hashtable.  If a system is large at all might be worth keeping the labels in RAM somewhere for consistent low latency.
+Let's get some sense for the size of the data.  Let's assume a naïve implementation with Java that consumes 100 bytes per topic,  that would be 400MB with DBpedia,  1400MB for Wikidata or 4000MB for Freebase.  You could do much better than that with some of the data structures that come with Lucene or an off-heap Hashtable.  If a system is large at all (in terms of needing a lot of CPU capacity or generating a lot of revenue) it's worth keeping the labels in RAM somewhere for consistent low latency.
 
+## Names of another sort
 
+The problem of looking up names is similar to the problem of looking up URLs.  There are many types of URLs that we may want to look up.  For instance,  in a public-facing site,  we may want to generate a URL to another page on our own site about a topic.  We might have several pages with different views on the topic,  sister web sites that we work with,  and also want to link the concept at places like DBpedia, Freebase, Wikipedia,  the New York Times,  etc.  The system ought to be smart enough that it doesn't need to store repetitive information.  For instance,  DBpedia and Wikipedia URLs are related by a simple rule,  so there is no need to store both.  It would be an efficient option to produce something that returns the links and labels for a concept in a single API call.
+
+## Integration with larger apps
+
+Imagine we are trying to generate a page like
+
+http://ookaboo.com/o/pictures/topic/87886/New_York_City
+
+The legacy system does a monster SQL query that joins several tables to generate the photograph links in the main UI and does similar queries to generate "related topics" and "nearby locations".  There are "canonical" links and titles in the major SQL rows,  so this works.  However,  the rows are fat with many other columns so that it takes a lot of RAM to keep the rows cached.
+
+With some kind of model-view-controller architecture,  we can easily separate name and link lookup from other concerns.
+
+In a first step we run queries (access whatever services,  etc.) to retrieve the backbone of the data,  that is,  omitting the labels and links.  After the model has been populated,  we do another stage that resolves labels and links for the topics that appeared.  This could be parameterized,  for instance,  we could have a language parameter so we get labels for a chosen language without affecting the rest of the system.  Then we pass the model,  with labels and links available,  to the view subsystem.  (If we're going to be balls-to-the-walls asynchronous we could start looking up labels as soon as they are added to the view,  but let's save that for a future phase.)
+
+## Internal and External Interfaces
+
+Note that it would be useful to define internal (inside a process) and external (outside a process) implementations of name lookup.  An internal interface is important for a few reasons:
+
+* these can be easily implemented internally (i.e. doing SPARQL queries,  applying rules,  or storing a map in RAM)
+* we can put a cache layer in front of something else
+* people won't be tempted to re-implement distributed clients
+
+an external interface will be important once we want to create a name lookup microservice.  I know JSON and things like that are fashionable,  but I'd really rather see something that is balls-to-the-walls efficient because name lookup just has to be fast.
