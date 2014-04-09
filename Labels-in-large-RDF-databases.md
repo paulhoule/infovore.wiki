@@ -225,4 +225,14 @@ Note the are other ways to make this work.  For instance,  if you were doing CON
 
 ## Operating at webscale
 
-An opposite approach is used with [qLabel](http://googleknowledge.github.io/qlabel/),  which is JavaScript library that,  given a Linked Data URI annotating an HTML page,  looks up labels in a chosen language.  The [any23.org](http://any23.org/) service is used to locate the identifiers in the HTML markup,  and Wikidata is used to do the name lookup.  This is (1) name lookup as a service,  and (2) name lookup with a parameter,  which is the language.  It illustrates a big value of generic databaes
+An opposite approach is used with [qLabel](http://googleknowledge.github.io/qlabel/),  which is JavaScript library that,  given a Linked Data URI annotating an HTML page,  looks up labels in a chosen language.  The [any23.org](http://any23.org/) service is used to locate the identifiers in the HTML markup,  and Wikidata is used to do the name lookup.  This is (1) name lookup as a service,  and (2) name lookup with a parameter,  which is the language.  It illustrates a big value of this kind of database -- once you've resolved a concept you get multilingual labels "for free";  this is in contrast to the usual situation of translating an application being an expensive process.
+
+It makes sense for name-lookup to work as a service because it can be separated from other concerns this way.  For instance,  there can be multiple lookup services or parameterizations of a single service that let you serve up different names in different contexts.  You have a choice of "AMC" or "American Motors Corporation" and that matters if you're trying to make a tight grid like the one here
+
+http://carpictures.cc/cars/photo/
+
+Thus we need the ability to make a service that works like the wikidata service used by qLabel,  but have it be a service that is under our control.
+
+qLabel batches name lookups on a web page together to reduce the system overhead of running multiple API calls over the public internet which can be slow in terms of bandwidth and latency.  This is essential for good performance over the web.  I'm thinking about running a service like that inside my server farm,  and there batching might still help.
+
+In the cases of Freebase,  DBpedia,  and Wikidata we are not talking about a vast amount of data so it is practical to keep it in RAM
