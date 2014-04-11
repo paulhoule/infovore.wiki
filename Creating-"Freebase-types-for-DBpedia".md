@@ -215,10 +215,43 @@ and get the results
  http://rdf.basekb.com/ns/m.0w7md8w  0.0003683906979858875    (no types)
  http://rdf.basekb.com/ns/m.0qt1120  0.000361097976565361     (no types)
  http://rdf.basekb.com/ns/m.0h3jhc2  0.0003584634396247566    (no types) 
- http://rdf.basekb.com/ns/m.01v18y  0.0003506605280563235     (no types) 
+ http://rdf.basekb.com/ns/m.01v18y  0.0003506605280563235     (Sarah Baartman, person) 
  http://rdf.basekb.com/ns/m.0ksnn  0.0002377235941821709      (Knossos, agent city on Crete)
  http://rdf.basekb.com/ns/m.0qtnq3l  0.0002314248849870637    (freebase says deleted)
  http://rdf.basekb.com/ns/m.0r0cc39  0.0001933913736138493    (no types)
 ```
 
+So we see that most of these records don't have types so there wouldn't be a lot of contamination if we had a few multiple mappings.  Note you can see only typed records here:
 
+```
+sparql
+
+prefix : <http://rdf.basekb.com/ns/>
+prefix public: <http://rdf.basekb.com/public/>
+
+select ?s ?eye {
+  { select ?s COUNT(?s) AS ?cnt { 
+    ?s :type.object.key ?label .
+    FILTER(REGEX(?label,"/wikipedia/en_title/"))
+  } GROUP BY ?s HAVING COUNT(?s)>1 }
+  ?s public:subjectiveEye3D ?eye .
+  FILTER EXISTS {?s a ?type}
+} ORDER BY DESC(?eye) LIMIT 10
+```
+in fact if we go a little futher,  we find that only 18 of these have types if we do a query like
+
+```
+sparql
+
+prefix : <http://rdf.basekb.com/ns/>
+prefix public: <http://rdf.basekb.com/public/>
+
+select count(*) {
+  { select ?s COUNT(?s) AS ?cnt { 
+    ?s :type.object.key ?label .
+    FILTER(REGEX(?label,"/wikipedia/en_title/"))
+  } GROUP BY ?s HAVING COUNT(?s)>1 }
+  ?s public:subjectiveEye3D ?eye .
+  FILTER EXISTS {?s a ?type}
+}
+```
