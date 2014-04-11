@@ -302,5 +302,9 @@ I see two fast ways forward.  One of them is to infer the obvious `owl:sameAs` f
 
 In the reducer we get the `owl:sameAs` statements before any of the other statements and when we get one,  we set a scalar variable with the `?o`,  so when we get an A-Box fact,  we'll rewrite it with the rewriting rule that arrived last at the reducer,  and I think the order facts arrived at the reducer is undefined.  This behavior is harmless compared to everything else going on,  so we can accept it.  Note that the other behavior mentioned (ignoring multiple `:owl.sameAs` statements) could be easily implemented at that point as well as another behavior,  which would be emitting all of the statements that could be inferred from the T-Box statements.  Recording a warning message is easy too.  All this ought to be configurable by the command line.
 
+I coded this mapping up and ran the following command to generate it:
 
+```
+haruhi run job -clusterId tinyAwsCluster -jarId bakemonoJar baseKBToDBpedia -input s3n://basekb-now/2014-04-06-00-00/sieved/a/ -output s3n://basekb-sandbox/baseKBtoDBpediaMapping
+```
 
