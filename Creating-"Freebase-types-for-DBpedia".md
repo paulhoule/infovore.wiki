@@ -49,8 +49,6 @@ select count(*) as ?cnt {
 and I get back `4396122`.  So there are some subjects that have two or more labels,  we can then see if the reverse happens by counting distinct Wikipedia labels:
 
 ```
-sparql
-
 prefix : <http://rdf.basekb.com/ns/>
 
 select count(*) as ?cnt {
@@ -175,7 +173,6 @@ The first one is exceptionally pathological (slicing up a topic like Salami),  I
 The total number of :BaseKB topics with multiple DBpedia labels can be found like this
 
 ```
-sparql
 
 prefix : <http://rdf.basekb.com/ns/>
 
@@ -192,7 +189,6 @@ I find that 12,944 topics are affected out of 4 million so the rate of occurrenc
 We can find out how important the involved topics are like so
 
 ```
-sparql
 
 prefix : <http://rdf.basekb.com/ns/>
 prefix public: <http://rdf.basekb.com/public/>
@@ -238,20 +234,66 @@ select ?s ?eye {
   FILTER EXISTS {?s a ?type}
 } ORDER BY DESC(?eye) LIMIT 10
 ```
-in fact if we go a little futher,  we find that only 18 of these have types if we do a query like
+in fact if we go a little futher,  we find that only 18 of these have types if we can get a look at them with this query
 
 ```
-sparql
-
 prefix : <http://rdf.basekb.com/ns/>
 prefix public: <http://rdf.basekb.com/public/>
 
-select count(*) {
+select ?s ?eye ?label2 {
   { select ?s COUNT(?s) AS ?cnt { 
     ?s :type.object.key ?label .
     FILTER(REGEX(?label,"/wikipedia/en_title/"))
   } GROUP BY ?s HAVING COUNT(?s)>1 }
   ?s public:subjectiveEye3D ?eye .
+  ?s :type.object.key ?label2 .
+  FILTER(REGEX(?label2,"/wikipedia/en_title/"))
   FILTER EXISTS {?s a ?type}
-}
+} ORDER BY DESC(?eye)
 ```
+
+and see
+
+```
+ http://rdf.basekb.com/ns/m.01v18y  0.0003506605280563235  /wikipedia/en_title/Sarah_Baartman 
+ http://rdf.basekb.com/ns/m.01v18y  0.0003506605280563235  /wikipedia/en_title/Hottentot_Venus 
+ http://rdf.basekb.com/ns/m.0ksnn  0.0002377235941821709  /wikipedia/en_title/Knossos_$0028modern_history$0029 
+ http://rdf.basekb.com/ns/m.0ksnn  0.0002377235941821709  /wikipedia/en_title/Knossos 
+ http://rdf.basekb.com/ns/m.0grmg9  6.097721052356064e-005  /wikipedia/en_title/The_Good_Night 
+ http://rdf.basekb.com/ns/m.0grmg9  6.097721052356064e-005  /wikipedia/en_title/The_Good_Night_$00282007_film$0029 
+ http://rdf.basekb.com/ns/m.03l5m1  3.28524511132855e-005  /wikipedia/en_title/Kingdom_of_Hungary 
+ http://rdf.basekb.com/ns/m.03l5m1  3.28524511132855e-005  /wikipedia/en_title/Kingdom_of_Hungary_$00281000$20131301$0029 
+ http://rdf.basekb.com/ns/m.03l5m1  3.28524511132855e-005  /wikipedia/en_title/Kingdom_of_Hungary_$00281301$20131526$0029 
+ http://rdf.basekb.com/ns/m.03l5m1  3.28524511132855e-005  /wikipedia/en_title/Kingdom_of_Hungary_$00281526$20131867$0029 
+ http://rdf.basekb.com/ns/m.03l5m1  3.28524511132855e-005  /wikipedia/en_title/Kingdom_of_Hungary_$00281920$201346$0029 
+ http://rdf.basekb.com/ns/m.088m3  1.627695201023016e-005  /wikipedia/en_title/Yarra_Valley_$0028wine$0029 
+ http://rdf.basekb.com/ns/m.088m3  1.627695201023016e-005  /wikipedia/en_title/Yarra_Valley 
+ http://rdf.basekb.com/ns/m.056kdn  1.609709033800755e-005  /wikipedia/en_title/DeCA 
+ http://rdf.basekb.com/ns/m.056kdn  1.609709033800755e-005  /wikipedia/en_title/Defense_Commissary_Agency 
+ http://rdf.basekb.com/ns/m.01scp0r  5.8831506066781e-006  /wikipedia/en_title/The_Mob_$0028American_rock_band$0029 
+ http://rdf.basekb.com/ns/m.01scp0r  5.8831506066781e-006  /wikipedia/en_title/The_Mob_$0028American_hardcore_band$0029 
+ http://rdf.basekb.com/ns/m.0gkympy  4.805795924767153e-006  /wikipedia/en_title/Julian_Gough_$0028novelist$0029 
+ http://rdf.basekb.com/ns/m.0gkympy  4.805795924767153e-006  /wikipedia/en_title/Julian_Gough 
+ http://rdf.basekb.com/ns/m.06609x8  3.999576620117296e-006  /wikipedia/en_title/Soft_landing_$0028rocketry$0029 
+ http://rdf.basekb.com/ns/m.06609x8  3.999576620117296e-006  /wikipedia/en_title/Soft_landing_$0028flight$0029 
+ http://rdf.basekb.com/ns/m.0_7l8  3.724137286553741e-006  /wikipedia/en_title/Upper_Providence_Township$002C_Montgomery_County$002C_Pennsylvania 
+ http://rdf.basekb.com/ns/m.0_7l8  3.724137286553741e-006  /wikipedia/en_title/Upper_Providence_Township$002C_Delaware_County$002C_Pennsylvania 
+ http://rdf.basekb.com/ns/m.03gxdws  2.699288643270847e-006  /wikipedia/en_title/Eru_$0028Gnetum_africanum$0029 
+ http://rdf.basekb.com/ns/m.03gxdws  2.699288643270847e-006  /wikipedia/en_title/Gnetum_africanum 
+ http://rdf.basekb.com/ns/m.0cmm0cp  1.1894638873855e-006  /wikipedia/en_title/Lope_$0028film$0029 
+ http://rdf.basekb.com/ns/m.0cmm0cp  1.1894638873855e-006  /wikipedia/en_title/The_Outlaw_$00282010_film$0029 
+ http://rdf.basekb.com/ns/m.0dgpj08  7.643204185114882e-007  /wikipedia/en_title/The_Refined_Poet 
+ http://rdf.basekb.com/ns/m.0dgpj08  7.643204185114882e-007  /wikipedia/en_title/Roderick_L$002E_Evans 
+ http://rdf.basekb.com/ns/m.09m7rcn  6.252611797208374e-007  /wikipedia/en_title/Chubb_Fire 
+ http://rdf.basekb.com/ns/m.09m7rcn  6.252611797208374e-007  /wikipedia/en_title/Chubb_Security 
+ http://rdf.basekb.com/ns/m.0285gpv  4.429582816101174e-007  /wikipedia/en_title/St$002E_Stephen$0027s_Episcopal_School_$0028Bradenton$002C_Florida$0029 
+ http://rdf.basekb.com/ns/m.0285gpv  4.429582816101174e-007  /wikipedia/en_title/Saint_Stephen$0027s_Episcopal_School 
+ http://rdf.basekb.com/ns/m.076wnmk  4.177620098744228e-007  /wikipedia/en_title/Wah_Engineering_College$002C_Wah_Cantt 
+ http://rdf.basekb.com/ns/m.076wnmk  4.177620098744228e-007  /wikipedia/en_title/Wah_Engineering_College 
+ http://rdf.basekb.com/ns/m.0r4k59z  3.398648686925299e-007  /wikipedia/en_title/Rock_the_Casbah_$0028film$0029 
+ http://rdf.basekb.com/ns/m.0r4k59z  3.398648686925299e-007  /wikipedia/en_title/Rock_the_Casbah_$00282012_film$0029 
+ http://rdf.basekb.com/ns/m.06zrzq6  3.506468004843555e-008  /wikipedia/en_title/Feelin$0027_You_$0028Bright_song$0029 
+ http://rdf.basekb.com/ns/m.06zrzq6  3.506468004843555e-008  /wikipedia/en_title/Feelin$0027_You_$0028Solange_Knowles_song$0029 
+
+```
+
