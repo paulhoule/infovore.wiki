@@ -320,8 +320,10 @@ haruhi run job \
   -jarId bakemonoJar \
   smushSubject \
   -input s3n://basekb-now/2014-04-06-00-00/sieved/a/ \
-  -output s3n://basekb-sandbox/freebaseTypesForDbpedia
-  -sameAs s3n://basekb-sandbox/baseKBtoDBpediaMappingRightShard
+  -output s3n://basekb-sandbox/freebaseTypesForDbpedia \
+  -sameAs s3n://basekb-sandbox/baseKBtoDBpediaMappingRightShard \
   -R 12
 ```
+
+and it works OK.  Note that the above two operations are pretty fast.  With the `tinyAwsCluster` the first job completes in 35 minutes,  it completes in about 10 with a `smallAwsCluster` but most of that time is spin-up time.  The `smallAwsCluster` tears up the smushing job in 28 minutes.
 
