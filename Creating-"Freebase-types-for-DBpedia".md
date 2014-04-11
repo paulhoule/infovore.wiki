@@ -305,6 +305,23 @@ In the reducer we get the `owl:sameAs` statements before any of the other statem
 I coded this mapping up and ran the following command to generate it:
 
 ```
-haruhi run job -clusterId tinyAwsCluster -jarId bakemonoJar baseKBToDBpedia -input s3n://basekb-now/2014-04-06-00-00/sieved/a/ -output s3n://basekb-sandbox/baseKBtoDBpediaMapping
+haruhi run job \
+  -clusterId smallAwsCluster \ 
+  -jarId bakemonoJar baseKBToDBpedia \
+  -input s3n://basekb-now/2014-04-06-00-00/sieved/key/ \
+  -output s3n://basekb-sandbox/baseKBtoDBpediaMapping \
+```
+
+Note we only have to process the 'key' data for this work,  so this is remarkably fast.  We can then convert the 'a' statements like so
+
+```
+haruhi run job \
+  -clusterId smallAwsCluster \
+  -jarId bakemonoJar \
+  smushSubject \
+  -input s3n://basekb-now/2014-04-06-00-00/sieved/a/ \
+  -output s3n://basekb-sandbox/freebaseTypesForDbpedia
+  -sameAs s3n://basekb-sandbox/baseKBtoDBpediaMappingRightShard
+  -R 12
 ```
 
