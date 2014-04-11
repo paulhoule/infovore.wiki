@@ -294,6 +294,13 @@ and see
  http://rdf.basekb.com/ns/m.0r4k59z  3.398648686925299e-007  /wikipedia/en_title/Rock_the_Casbah_$00282012_film$0029 
  http://rdf.basekb.com/ns/m.06zrzq6  3.506468004843555e-008  /wikipedia/en_title/Feelin$0027_You_$0028Bright_song$0029 
  http://rdf.basekb.com/ns/m.06zrzq6  3.506468004843555e-008  /wikipedia/en_title/Feelin$0027_You_$0028Solange_Knowles_song$0029 
-
 ```
+
+This isn't too bad.  One would think that you could hand-edit out this many glitches,  but when I look at Freebase a month and a half later (this is against the first Gold release),  I see that some of the offending keys have been removed so when we take a snapshot at one moment in time,  we get the things that haven't been corrected yet.
+
+I see two fast ways forward.  One of them is to infer the obvious `owl:sameAs` from the key data and do nothing about duplicates,  and the other is to remove all of the `owl:sameAs` facts for a subject if there are duplicate keys.  The reason I'm considering the latter is that my implementation of smushing was designed on the assumption that the subjects are unique in the `owl:sameAs` statements so I look at the code to see the consequences.
+
+In the reducer we get the `owl:sameAs` statements before any of the other statements and when we get one,  we set a scalar variable with the `?o`,  so when we get an A-Box fact,  we'll rewrite it with the rewriting rule that arrived last at the reducer,  and I think the order facts arrived at the reducer is undefined.  This behavior is harmless compared to everything else going on,  so we can accept it.  Note that the other behavior mentioned (ignoring multiple `:owl.sameAs` statements) could be easily implemented at that point as well as another behavior,  which would be emitting all of the statements that could be inferred from the T-Box statements.  Recording a warning message is easy too.  All this ought to be configurable by the command line.
+
+
 
