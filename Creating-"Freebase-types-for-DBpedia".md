@@ -172,6 +172,53 @@ Also if you look at it is encoded in Wikipedia in a rather [odd way](http://en.w
 
 The first one is exceptionally pathological (slicing up a topic like Salami),  I think the main issue with the other five is that people couldn't agree about what to name things and Freebase doesn't have a clear picture of what happened.
 
+The total number of :BaseKB topics with multiple DBpedia labels can be found like this
 
+```
+sparql
+
+prefix : <http://rdf.basekb.com/ns/>
+
+select COUNT(*) {
+  select ?s COUNT(?s) AS ?cnt { 
+    ?s :type.object.key ?label .
+    FILTER(REGEX(?label,"/wikipedia/en_title/"))
+   } GROUP BY ?s HAVING COUNT(?s)>1
+}
+```
+
+I find that 12,944 topics are affected out of 4 million so the rate of occurrence is around 0.3% or so.
+
+We can find out how important the involved topics are like so
+
+```
+sparql
+
+prefix : <http://rdf.basekb.com/ns/>
+prefix public: <http://rdf.basekb.com/public/>
+
+select ?s ?eye {
+  { select ?s COUNT(?s) AS ?cnt { 
+    ?s :type.object.key ?label .
+    FILTER(REGEX(?label,"/wikipedia/en_title/"))
+  } GROUP BY ?s HAVING COUNT(?s)>1 }
+  ?s public:subjectiveEye3D ?eye .
+} ORDER BY DESC(?eye) LIMIT 10
+```
+
+and get the results
+
+```
+ http://rdf.basekb.com/ns/m.0qxnxyh  0.0008733965223655105    (no types) 
+ http://rdf.basekb.com/ns/m.0w31g35  0.0007280462305061519    (no types)
+ http://rdf.basekb.com/ns/m.0v3bgkg  0.0004673035582527518    (no types)
+ http://rdf.basekb.com/ns/m.0w7md8w  0.0003683906979858875    (no types)
+ http://rdf.basekb.com/ns/m.0qt1120  0.000361097976565361     (no types)
+ http://rdf.basekb.com/ns/m.0h3jhc2  0.0003584634396247566    (no types) 
+ http://rdf.basekb.com/ns/m.01v18y  0.0003506605280563235     (no types) 
+ http://rdf.basekb.com/ns/m.0ksnn  0.0002377235941821709      (Knossos, agent city on Crete)
+ http://rdf.basekb.com/ns/m.0qtnq3l  0.0002314248849870637    (freebase says deleted)
+ http://rdf.basekb.com/ns/m.0r0cc39  0.0001933913736138493    (no types)
+```
 
 
