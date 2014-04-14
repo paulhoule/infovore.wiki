@@ -23,7 +23,7 @@ The `com.ontology2.jobFlowId` will appear on your list of tags if you have recen
 
 ### Configure haruhi
 
-In `$HOME\.haruhi\applicationContext.xml` you will need the following:
+In `$HOME\.haruhi\applicationContext.xml` you will need to configure your AWS credentials and the name of your bucket where you are storing your billing reports:
 
 ```
 <?xml version="1.0" encoding="UTF-8"?>
@@ -41,9 +41,43 @@ In `$HOME\.haruhi\applicationContext.xml` you will need the following:
     <constructor-arg value="*secret*"/>
   </bean>
   <bean name="awsBillingBucket" class="java.lang.String">
-    <constructor-arg value="*billing bucket" />
+    <constructor-arg value="*billing bucket*" />
   </bean>
 </beans>
 ```
 
+## Generating reports
 
+You can now run reports with the greatest of ease:
+
+```
+$ haruhi run accountant
+```
+
+getting back a report that looks like
+
+```
+ j-2GX2DG6VE5J8C      0.03
+ j-32W55MCLWOSMG      0.03
+ j-340E7SY0R501Q     15.80
+ j-2X8DDGUYQZEEO      0.03
+  j-CRMI4JVKCLHM     15.80
+ j-2UJ7P69805X8B      1.39
+ j-3HOMQZYRXWVEA      1.39
+  j-87JY5FJR3082      0.03
+ j-2C8CDXG5ZSINW      1.39
+```
+
+where column one is a job id and the second column is total cost in dollars and cents.
+
+### Future Possibilities
+
+`accountant` is deliberately a minimal viable product,  so many improvements are possible.
+
+Right now,  the system downloads a fresh copy of the cost allocation report whenever you run the `accountant` app.  My cost allocation reports are under 100k (uncompressed) for a reasonably active AWS account,  so this is OK.  If your cost allocation reports were much larger you'd benefit from a cache.
+
+It would also be nice to add some information about the jobs (start time, size, duration, cluster arguments, etc.) and this could be joined in from the EMR system.
+
+A typical job has several line items and it would be possible to break these down.
+
+Amazon can also produce an hourly usage report with tags.  A ZIP-compressed hourly report for my account is about 2MB a month,  although it can certainly get much bigger.  If you add the cost of the line items matching a job in the hourly report it should match the cost allocation report.  It would be possible to guess at the job start and end with this,  and also to visualize the time history of a job's cost -- this isn't so interesting for simple cases,  where we start up a fixed size cluster and run it for a certain time,  but could be interesting if we were adding and removing machines from the cluster while it runs.
