@@ -17,3 +17,13 @@ Running cost for a day would be $8.40,  and for a month would be $256.  (Compare
 Amazon offers many other SSD backed instances such as the m3, c3 and r3 series.  It would be nice to be able to "build once" and run in different instance sizes to meet varying workloads.  (Digital Ocean has a [competitive offering](https://www.digitalocean.com/pricing/) as well.)
 
 The prospects at this point look good.
+
+-----
+
+The first step I've taken towards this is making a snapshot of the EBS volume that contains a copy of :BaseKB Gold that is attached to the Torrent server.  We can attach this volume to whatever server we'll use to run the triple store.
+
+The next step is to create an AMI that has the Open Source edition of Virtuoso installed.  I think I want to have the OS root and the Virtuoso software on an EBS volume,  but I want the Virtuoso data to go onto an SSD.  I'm not sure how feasible this in because of the details of the AMI creation process.  I may end up putting everything on the root filesystem (instance-backed storage) for the first try
+
+After that we load the data into Virtuoso,  the last step is to make the AMI.  Looking at the [EBS-backed docs](http://docs.aws.amazon.com/AWSEC2/latest/UserGuide/creating-an-ami-ebs.html) and the [Instance Storage docs](http://docs.aws.amazon.com/AWSEC2/latest/UserGuide/creating-an-ami-instance-store.html#creating-ami-linux-instance) it may be difficult or impossible to use the first but the second ought to work.
+
+If things go well with the load and we can do it in 5 hours,  AMI creation may the long and error prone operation.
