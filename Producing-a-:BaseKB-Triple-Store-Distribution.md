@@ -73,8 +73,12 @@ cd virtuoso-opensource
 git checkout -b stable/7
 sh autogen.sh
 ./configure
+make
+sudo make install
 ```
 
 Now the compiler barfs on us, [the ticket is written up at the virtuoso site](https://github.com/openlink/virtuoso-opensource/issues/160).
 
 I'm going to try building it on my local VM with Ubuntu 13.10 to see if the problem is new.  The build worked!  It looks like `ami-d7dbc7be` is the right AMI to use so let's try it and see how it goes.
+
+The build succeeds on AWS.
