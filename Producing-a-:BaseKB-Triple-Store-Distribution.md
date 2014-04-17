@@ -32,4 +32,4 @@ If things go well with the load and we can do it in 5 hours,  AMI creation may t
 
 Some more notes.  I want to run a 64 bit Ubuntu 14.04 in an instance.  That's fine.  We have a choice between paravirtualization (ami-7fe7fe16) and hvm (ami-1f958c76).  I hear the second performs better in most cases,  but the [R3 docs](http://docs.aws.amazon.com/AWSEC2/latest/UserGuide/r3-instances.html) tell us to use HVM. 
 
-I set the system to allow port 8890 access from my DSL and wait for it to boot.
+I set the system to allow port 8890 access from my DSL and wait for it to boot.  I attend to other things and find I can log in 30 minutes later.  Boot time shown in the syslog is 8 seconds,  but it must have taken more time than that to get the root partition loaded.  It looks like the root partition is 10GB so we can get another 70GB (presumably just enough to fit the "favorite subset" but no room for growth.  9% of the partition is free so hopefully we can build Virtuoso here.  I'm going to try building Virtuoso first because we might get a smaller and faster loading snapshot that way.
