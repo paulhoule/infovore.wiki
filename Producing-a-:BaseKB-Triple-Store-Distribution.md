@@ -27,3 +27,9 @@ The next step is to create an AMI that has the Open Source edition of Virtuoso i
 After that we load the data into Virtuoso,  the last step is to make the AMI.  Looking at the [EBS-backed docs](http://docs.aws.amazon.com/AWSEC2/latest/UserGuide/creating-an-ami-ebs.html) and the [Instance Storage docs](http://docs.aws.amazon.com/AWSEC2/latest/UserGuide/creating-an-ami-instance-store.html#creating-ami-linux-instance) it may be difficult or impossible to use the first but the second ought to work.
 
 If things go well with the load and we can do it in 5 hours,  AMI creation may the long and error prone operation.
+
+----
+
+Some more notes.  I want to run a 64 bit Ubuntu 14.04 in an instance.  That's fine.  We have a choice between paravirtualization (ami-7fe7fe16) and hvm (ami-1f958c76).  I hear the second performs better in most cases,  but the [R3 docs](http://docs.aws.amazon.com/AWSEC2/latest/UserGuide/r3-instances.html) tell us to use HVM. 
+
+I set the system to allow port 8890 access from my DSL and wait for it to boot.
