@@ -33,3 +33,48 @@ If things go well with the load and we can do it in 5 hours,  AMI creation may t
 Some more notes.  I want to run a 64 bit Ubuntu 14.04 in an instance.  That's fine.  We have a choice between paravirtualization (ami-7fe7fe16) and hvm (ami-1f958c76).  I hear the second performs better in most cases,  but the [R3 docs](http://docs.aws.amazon.com/AWSEC2/latest/UserGuide/r3-instances.html) tell us to use HVM. 
 
 I set the system to allow port 8890 access from my DSL and wait for it to boot.  I attend to other things and find I can log in 30 minutes later.  Boot time shown in the syslog is 8 seconds,  but it must have taken more time than that to get the root partition loaded.  It looks like the root partition is 10GB so we can get another 70GB (presumably just enough to fit the "favorite subset" but no room for growth.  9% of the partition is free so hopefully we can build Virtuoso here.  I'm going to try building Virtuoso first because we might get a smaller and faster loading snapshot that way.
+
+```
+$ sudo parted /dev/xvda
+
+(parted) print
+Model: Xen Virtual Block Device (xvd)
+Disk /dev/xvda: 10.7GB
+Sector size (logical/physical): 512B/512B
+Partition Table: gpt
+
+Number  Start   End     Size    File system  Name  Flags
+14      1049kB  5243kB  4194kB                     bios_grub
+15      5243kB  116MB   111MB   fat32              boot
+ 1      116MB   10.7GB  10.6GB  ext4
+```
+we find out that /dev/xvda is only about 10GB and if we go looking we find
+
+```
+buntu@ip-10-95-179-220:~$ ls -l /dev/xvd*
+brw-rw---- 1 root disk 202,  0 Apr 17 19:56 /dev/xvda
+brw-rw---- 1 root disk 202,  1 Apr 17 19:06 /dev/xvda1
+brw-rw---- 1 root disk 202, 14 Apr 17 19:06 /dev/xvda14
+brw-rw---- 1 root disk 202, 15 Apr 17 19:06 /dev/xvda15
+brw-rw---- 1 root disk 202, 16 Apr 17 19:06 /dev/xvdb
+```
+
+Focusing on installing Virtuoso,  let's try
+
+```
+sudo apt-get install git make
+sudo apt-get install autoconf automake libtool
+sudo apt-get install bison flex gperf
+sudo apt-get install libssl-dev
+
+
+git clone git://github.com/openlink/virtuoso-opensource.git
+cd virtuoso-opensource
+git checkout -b stable/7
+sh autogen.sh
+./configure
+```
+
+Now the compiler barfs on us, [the ticket is written up at the virtuoso site](https://github.com/openlink/virtuoso-opensource/issues/160).
+
+I'm going to try building it on my local VM with Ubuntu 13.10 to see if the problem is new.
