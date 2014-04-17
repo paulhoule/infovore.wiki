@@ -82,3 +82,9 @@ Now the compiler barfs on us, [the ticket is written up at the virtuoso site](ht
 I'm going to try building it on my local VM with Ubuntu 13.10 to see if the problem is new.  The build worked!  It looks like `ami-d7dbc7be` is the right AMI to use so let's try it and see how it goes.
 
 The build succeeds on AWS.
+
+== What is to be done?
+
+I'm leaving the machine on overnight (12 hrs * 0.35 $/hr = $4.20;  less than an hour of work at US minimum wage) and will tomorrow try to get Virtuoso up on it's feet and hopefully add it to the init system so it starts up on boot (can't test that without forming an image) and then freeze it and produce a base image that has Virtuoso installed.
+
+After that,  I'll start one of them up,  try loading Virtuoso,  then snapshot it.  I've got a little fear that the standard snapshotting mechanism might not work,  but if it doesn't I can find another answer.
