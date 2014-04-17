@@ -65,7 +65,7 @@ Focusing on installing Virtuoso,  let's try
 sudo apt-get install git make
 sudo apt-get install autoconf automake libtool
 sudo apt-get install bison flex gperf
-sudo apt-get install libssl-dev
+sudo apt-get install libssl-dev gawk
 
 
 git clone git://github.com/openlink/virtuoso-opensource.git
@@ -77,4 +77,4 @@ sh autogen.sh
 
 Now the compiler barfs on us, [the ticket is written up at the virtuoso site](https://github.com/openlink/virtuoso-opensource/issues/160).
 
-I'm going to try building it on my local VM with Ubuntu 13.10 to see if the problem is new.
+I'm going to try building it on my local VM with Ubuntu 13.10 to see if the problem is new.  The build worked!  It looks like `ami-d7dbc7be` is the right AMI to use so let's try it and see how it goes.
