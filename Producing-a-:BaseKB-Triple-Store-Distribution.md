@@ -83,8 +83,90 @@ I'm going to try building it on my local VM with Ubuntu 13.10 to see if the prob
 
 The build succeeds on AWS.
 
-== What is to be done?
+## What is to be done?
 
 I'm leaving the machine on overnight (12 hrs * 0.35 $/hr = $4.20;  less than an hour of work at US minimum wage) and will tomorrow try to get Virtuoso up on it's feet and hopefully add it to the init system so it starts up on boot (can't test that without forming an image) and then freeze it and produce a base image that has Virtuoso installed.
 
 After that,  I'll start one of them up,  try loading Virtuoso,  then snapshot it.  I've got a little fear that the standard snapshotting mechanism might not work,  but if it doesn't I can find another answer.
+
+## Next morning
+
+I started with the init script that mox601 supplies here
+
+http://boards.openlinksw.com/phpBB3/viewtopic.php?f=12&t=961#p3000
+
+I fixed a few things,  the most outrageous of which was that that init script will have virtuoso running as `root`.  Given that this is a single-service machine,  I felt OK running virtuoso as `ubuntu`.  Another minus is that the script needs a hard-coded username and password for shutdown,  and I'm currently setting it to the default "dba/dba",  so if you change the password the shutdown you'll need to edit the shutdown script if you expect it to work.  It ought to be possible to have a dedicated account for this purpose (created by an ISQL script so you can set it up again after nuking the database,  but I'm not worrying about it now because shutting this machine down will mean losing all your data anyway.
+
+The following init script is installed at `/etc/init.d/virtuoso`,
+
+```
+#!/bin/sh
+PATH=/usr/local/sbin:/usr/local/bin:/sbin:/bin:/usr/sbin:/usr/bin
+TOPDIR="/usr/local/virtuoso-opensource"
+DAEMON=$TOPDIR/bin/virtuoso-t
+CONFIG_DIR="/usr/local/virtuoso-opensource/var/lib/virtuoso/db/"
+ISQL_BIN=$TOPDIR/bin/isql
+# [path to virtuoso-t, starting from virtuoso.ini directory]
+EXEC_STRING="../../../../bin/virtuoso-t"
+PARAMETERS="+configfile /usr/local/virtuoso-opensource/var/lib/virtuoso/db/virtuoso.ini"
+
+NAME=virtuoso
+DESC="OpenLink Virtuoso Opensource"
+RUNAS=ubuntu
+DB_USER=dba
+DB_PASSWORD=dba
+
+test -x $DAEMON || exit 0
+
+set -e
+
+case "$1" in
+start)
+echo -n "Starting $DESC: $NAME "
+# I cd to that directory so the logfiles are written there
+cd $CONFIG_DIR
+# PARAMETERS could be omitted
+sudo -u $RUNAS $EXEC_STRING $PARAMETERS
+echo "."
+;;
+stop)
+echo -n "Stopping $DESC: $NAME "
+sudo $ISQL_BIN localhost:1111 $DB_USER $DB_PASSWORD -K
+echo "."
+;;
+*)
+N=/etc/init.d/$NAME
+# echo "Usage: $N {start|stop|restart|reload|force-reload}" >&2
+echo "Usage: $N {start|stop|restart|force-reload}" >&2
+exit 1
+;;
+esac
+
+exit 0
+```
+For the virtuoso.ini,  I set
+
+```I
+NumberOfBuffers          = 2720000
+MaxDirtyBuffers          = 2000000
+```
+
+(the perfect version sets this based on machine size) and then I eliminate the timeouts for SPARQL endpoints and increase the MaxRows (I haven't had good luck getting millions of rows back so I set it to something modest.)
+
+```
+ResultSetMaxRows                = 100000
+MaxQueryCostEstimationTime      = 0     ; in seconds
+MaxQueryExecutionTime           = 0     ; in seconds
+```
+
+for the good of bulk loading,  I also set
+
+```
+DirsAllowed = /mnt, /usr/local/virtuoso-opensource/share/virtuoso/vad
+```
+
+My plan is to mount an EBS volume that has the turtle files somewhere under /mnt and when doing a real data load,  mount an instance volume on top of /usr/local/virtuoso-opensource/var/lib/virtuoso/db.
+
+At this point,  I want to make an AMI out of this system so I have the software ready to go.
+
+
