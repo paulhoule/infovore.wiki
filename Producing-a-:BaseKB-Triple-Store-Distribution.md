@@ -158,7 +158,7 @@ MaxQueryExecutionTime           = 0     ; in seconds
 for the good of bulk loading,  I also set
 
 ```
-DirsAllowed = /mnt, /usr/local/virtuoso-opensource/share/virtuoso/vad
+DirsAllowed = /mnt,.,/usr/local/virtuoso-opensource/share/virtuoso/vad
 ```
 
 My plan is to mount an EBS volume that has the turtle files somewhere under /mnt and when doing a real data load,  mount an instance volume on top of /usr/local/virtuoso-opensource/var/lib/virtuoso/db.
@@ -184,7 +184,7 @@ A next step up from this would be to copy the data from the EBS volume to the SS
 
 Another possibility is to create a base AMI that looks to the user data and then downloads the database file itself out of S3.  This gets the data on SSD without a double-copy but the first thing is to make something that works.
 
-= Try 2
+# Try 2
 
 This time is plan is to make an EBS-backed system.  The latest 13.10 Ubuntu at this point is `ami-2525264c`.  I have it running now Let's be tidy and leave the source code distribution at `src/virtuoso-opensource`.  I add this to the .bashrc to put command-line functions on my fingertips:
 
@@ -215,7 +215,26 @@ http://private_ip_address:8890/conductor
 
 from inside.
 
-So let's talk about security and the lack thereof.  Right now this system is coming up with the default `dba/dba` password to log into Virtuoso.  Thus anybody can access your database unless you lock it down.  I set up the security rules for my own instance so only my office IP can connect to port 8890.  You can also change the password in the usual way,  but this breaks the init script which needs Virtuoso log credentials to shut the server down.  (There ought to be a ticket for that)
+So let's talk about security and the lack thereof.  Right now this system is starting out with the default `dba/dba` password to log into Virtuoso.  Thus anybody can access your database unless you lock it down.  I set up the security rules for my own instance so only my office IP can connect to port 8890.  You can also change the password in the usual way,  but this breaks the init script which needs Virtuoso log credentials to shut the server down.  (There ought to be a ticket for that)
 
+Virtuoso is installed at `/usr/local/virtuoso-opensource/`.  I remember to edit the config file at `/usr/local/virtuoso-opensource/var/lib/virtuoso/db/virtuoso.ini`.
 
+Virtuoso starts when the system boots because I ran
 
+```
+sudo update-rc.d virtuoso defaults
+```
+
+If the passwords match you can stop the server like
+
+```
+sudo service stop virtuoso
+```
+
+and then start it again with
+
+```
+sudo service start virtuoso
+```
+
+So far so good.  I'm going to shut the machine down now and create an EBS AMI.
