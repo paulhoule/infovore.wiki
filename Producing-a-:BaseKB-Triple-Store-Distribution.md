@@ -169,4 +169,21 @@ My plan is to mount an EBS volume that has the turtle files somewhere under /mnt
 
 At this point,  I want to make an AMI out of this system so I have the software ready to go.
 
+To make a long story short,  I went through the process to create a new [instance store AMI](http://docs.aws.amazon.com/AWSEC2/latest/UserGuide/creating-an-ami-instance-store.html) and produced an AMI.  The AMI doesn't boot and at the moment I don't have an explanation why.
 
+The more I look at it,  however,  the less I like the idea of an instance store AMI.  It appears,  for instance,  that it will only snapshot the root volume and also that it wants to write the image file onto a disk and then split it,  compress it and such,  so there would not be enough room on a machine with 80GB of storage to pack up the contents the way that the system wants to.  I experienced plenty of bad smells such as complaints that the image building process would break software updates because it strips away all cryptographic keys,  many details that you're supposed to get right so that it will boot properly,  etc.
+
+I am leaning now towards using EBS AMIs.  The plan I am thinking of is like this:
+
+(1) Create a base AMI that has all the AMI-specific stuff installed
+(2) Create a Virtuso AMI that has Virtuoso installed
+(3) Point Virtuoso at the SSD and do the big load
+(4) Copy the conents of the SSD to an EBS disk
+(5) Point Virtuoso at the EBS disk
+(6) Snapshot the machine
+
+Now when you restore that snapshot,  the machine ought to come up in one step,  although it may take a while to duplicate the EBS volume.  Performance will probably not be as good as running off the SSD,  but queries should not be as demanding as the load,  so it may be "good enough".  The cost of the EBS volume would be $3.80 a month or so,  which is the cost of running the machine for ten hours.
+
+A next step up from this would be to copy the data from the EBS volume to the SSD when the machine boots.  This would be easy to do but it would take a while.  A slick version of this could read the user data for the instance and operate in either mode.  I might think of moving up to the next sized instance to get faster networking.
+
+Another possibility is to create a base AMI that looks to the user data and then downloads the database file itself out of S3.  This gets the data on SSD without a double-copy but the first thing is to make something that works.
