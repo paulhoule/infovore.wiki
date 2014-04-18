@@ -62,11 +62,7 @@ brw-rw---- 1 root disk 202, 16 Apr 17 19:06 /dev/xvdb
 Focusing on installing Virtuoso,  let's try
 
 ```
-sudo apt-get install git make
-sudo apt-get install autoconf automake libtool
-sudo apt-get install bison flex gperf
-sudo apt-get install libssl-dev gawk
-
+sudo apt-get install -y git make autoconf automake libtool bison flex gperf libssl-dev gawk
 
 git clone git://github.com/openlink/virtuoso-opensource.git
 cd virtuoso-opensource
@@ -190,4 +186,36 @@ Another possibility is to create a base AMI that looks to the user data and then
 
 = Try 2
 
-This time is plan is to make an EBS-backed system.  The latest 13.10 Ubuntu at this point is `ami-2525264c`.
+This time is plan is to make an EBS-backed system.  The latest 13.10 Ubuntu at this point is `ami-2525264c`.  I have it running now Let's be tidy and leave the source code distribution at `src/virtuoso-opensource`.  I add this to the .bashrc to put command-line functions on my fingertips:
+
+```
+export PATH=/usr/local/virtuoso-opensource/bin:$PATH
+```
+
+Now you can log into the "ubuntu" account and access the database with the SQL monitor:
+
+```
+$ isql
+OpenLink Interactive SQL (Virtuoso), version 0.9849b.
+Type HELP; for help and EXIT; to exit.
+SQL>
+```
+
+You can also access the http interface like so
+
+```
+http://public_ip_address:8890/conductor
+```
+
+from outside the Amazon cloud and
+
+```
+http://private_ip_address:8890/conductor
+```
+
+from inside.
+
+So let's talk about security and the lack thereof.  Right now this system is coming up with the default `dba/dba` password to log into Virtuoso.  Thus anybody can access your database unless you lock it down.  I set up the security rules for my own instance so only my office IP can connect to port 8890.  You can also change the password in the usual way,  but this breaks the init script which needs Virtuoso log credentials to shut the server down.  (There ought to be a ticket for that)
+
+
+
