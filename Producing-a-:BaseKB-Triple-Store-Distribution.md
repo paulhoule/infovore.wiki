@@ -187,3 +187,7 @@ Now when you restore that snapshot,  the machine ought to come up in one step,  
 A next step up from this would be to copy the data from the EBS volume to the SSD when the machine boots.  This would be easy to do but it would take a while.  A slick version of this could read the user data for the instance and operate in either mode.  I might think of moving up to the next sized instance to get faster networking.
 
 Another possibility is to create a base AMI that looks to the user data and then downloads the database file itself out of S3.  This gets the data on SSD without a double-copy but the first thing is to make something that works.
+
+= Try 2
+
+This time is plan is to make an EBS-backed system.  The latest 13.10 Ubuntu at this point is `ami-2525264c`.
