@@ -237,4 +237,4 @@ and then start it again with
 sudo service start virtuoso
 ```
 
-So far so good.  I'm going to shut the machine down now and create an EBS AMI.
+So far so good.  I'm going to shut the machine down now and create an EBS AMI.  I use the web interface,  to make sure I have access to the Instance Storage,  I click "Add New Volume" and map "Instance Store 0" to /dev/sdb.  Then I wait for the snapshot to arrive.
