@@ -268,11 +268,11 @@ Now we just do the load
 
 ```
 isql
-ld_dir('/mnt/data/sieved/a/','*.gz','http://basekb.com/graph/bakeKB');
-ld_dir('/mnt/data/sieved/literals','*.gz','http://basekb.com/graph/bakeKB');
-ld_dir('/mnt/data/sieved/links','*.gz','http://basekb.com/graph/bakeKB');
-ld_dir('/mnt/data/sieved/label','*.gz','http://basekb.com/graph/bakeKB');
-ld_dir('/mnt/data/sieved/key','*.gz','http://basekb.com/graph/bakeKB');
+ld_dir('/mnt/data/sieved/a/','*.gz','http://basekb.com/graph/BaseKB');
+ld_dir('/mnt/data/sieved/literals','*.gz','http://basekb.com/graph/BaseKB');
+ld_dir('/mnt/data/sieved/links','*.gz','http://basekb.com/graph/BaseKB');
+ld_dir('/mnt/data/sieved/label','*.gz','http://basekb.com/graph/BaseKB');
+ld_dir('/mnt/data/sieved/key','*.gz','http://basekb.com/graph/BaseKB');
 rdf_loader_run()
 ```
 
@@ -281,3 +281,17 @@ In the V6 era I used to run as many rdf_loader_run()(s) in parallel as I could. 
 I came back in 2 hours or so and found that the load seems to be done according to the SQL monitor but that the database is still working very hard.  After observing this for maybe 15 minutes,  the system seems to quiet down.
 
 ![cpu history](https://raw.githubusercontent.com/paulhoule/images/master/CpuForVirtuosoLoad.PNG)
+
+## Loading :SubjectiveEye3D
+
+```
+sudo mkdir /mnt/data/local
+cd /mnt/data/local
+wget https://subjective-eye.s3.amazonaws.com/0.9/subjectiveEye3D/part-r-00000.gz
+isql
+ ld_dir('/mnt/data/local','*.gz','http://basekb.com/graph/BaseKB');
+```
+
+## Ooops...
+
+I found out at this point that I screwed up an important URI and I have to fix it.  So I'll throw this one away,  write a script to handle this job and try it again another day.
