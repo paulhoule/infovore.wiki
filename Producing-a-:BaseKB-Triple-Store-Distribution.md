@@ -269,7 +269,13 @@ Now we just do the load
 ```
 isql
 ld_dir('/mnt/data/sieved/a/','*.gz','http://basekb.com/graph/bakeKB');
+ld_dir('/mnt/data/sieved/literals','*.gz','http://basekb.com/graph/bakeKB');
+ld_dir('/mnt/data/sieved/links','*.gz','http://basekb.com/graph/bakeKB');
+ld_dir('/mnt/data/sieved/label','*.gz','http://basekb.com/graph/bakeKB');
+ld_dir('/mnt/data/sieved/key','*.gz','http://basekb.com/graph/bakeKB');
 rdf_loader_run()
 ```
 
 In the V6 era I used to run as many rdf_loader_run()(s) in parallel as I could.  Now I see that one instance is consuming 250% or so of CPU so now this process causes multiple threads to run and I don't know what the optimal numbers.  It's true now we're not taking full advantage of the CPU on this machine.  I start a second "rdf_loader_run" and it runs at 399% utilization,  which looks like peak.
+
+I came back in 2 hours or so and found that the load seems to be done according to the SQL monitor but that the database is still working very hard.  After observing this for maybe 15 minutes,  the system seems to quiet down.
