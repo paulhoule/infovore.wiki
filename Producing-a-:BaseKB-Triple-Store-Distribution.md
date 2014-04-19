@@ -280,4 +280,4 @@ In the V6 era I used to run as many rdf_loader_run()(s) in parallel as I could. 
 
 I came back in 2 hours or so and found that the load seems to be done according to the SQL monitor but that the database is still working very hard.  After observing this for maybe 15 minutes,  the system seems to quiet down.
 
-!(https://raw.githubusercontent.com/paulhoule/images/master/CpuForVirtuosoLoad.PNG)
+![cpu history](https://raw.githubusercontent.com/paulhoule/images/master/CpuForVirtuosoLoad.PNG)
