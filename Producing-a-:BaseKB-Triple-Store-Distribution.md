@@ -272,4 +272,4 @@ ld_dir('/mnt/data/sieved/a/','*.gz','http://basekb.com/graph/bakeKB');
 rdf_loader_run()
 ```
 
-In the V6 era I used to run as many rdf_loader_run()(s) in parallel as I could.  Now I see that one instance is consuming 250% or so of CPU so now this process causes multiple threads to run and I don't know what the optimal numbers.  It's true now we're not taking full advantage of the CPU on this machine.
+In the V6 era I used to run as many rdf_loader_run()(s) in parallel as I could.  Now I see that one instance is consuming 250% or so of CPU so now this process causes multiple threads to run and I don't know what the optimal numbers.  It's true now we're not taking full advantage of the CPU on this machine.  I start a second "rdf_loader_run" and it runs at 399% utilization,  which looks like peak.
