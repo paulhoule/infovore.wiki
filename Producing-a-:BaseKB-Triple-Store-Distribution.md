@@ -238,3 +238,22 @@ sudo service start virtuoso
 ```
 
 So far so good.  I'm going to shut the machine down now and create an EBS AMI.  I use the web interface,  to make sure I have access to the Instance Storage,  I click "Add New Volume" and map "Instance Store 0" to /dev/sdb.  Then I wait for the snapshot to arrive.
+
+== Switching over to the SSD drive
+
+We shut down the server,  move the `var` directory sideways,  create and mount the SSD filesystem, copy the var files and restart
+
+```
+sudo service virtuoso stop
+cd /usr/local/virtuoso-opensource/
+sudo mv var var.orig
+sudo mkdir var
+sudo parted /dev/xvdb
+sudo mkfs.ext4 /dev/xvdb
+sudo mount /dev/xvdb var
+sudo cp -r var.orig/* var
+sudo chown -R ubuntu var
+sudo service virtuoso start
+```
+
+Now Virtuoso is running on SSD.  Next step is to mount the volume that has the data files.
