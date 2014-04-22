@@ -347,5 +347,16 @@ the database boots up and answers queries so let's shut the database down and sn
 
 We also want to add something to the fstab so the new drive works
 
+```
 sudo su
 echo "/dev/xvdf /usr/local/virtuoso-opensource/var/ auto defaults,noatime 0 3" >> /etc/fstab
+```
+
+Note that it took about one hour to copy the data from SSD to EBS and it will probably be similar going back
+
+```
+sudo mkfs.ext4 /dev/xvdb
+sudo mount /dev/xvdb /mnt/database
+sudo chown -R ubuntu /mnt/database
+time cp -r /usr/local/virtuoso-opensource/var/* /mnt/database
+```
