@@ -295,3 +295,57 @@ isql
 ## Ooops...
 
 I found out at this point that I screwed up an important URI and I have to fix it.  So I'll throw this one away,  write a script to handle this job and try it again another day.
+
+# RDFeasy
+
+I made another repository to hold the scripts that are packaged to manage the distribution
+
+https://github.com/paulhoule/RDFeasy
+
+These scripts are installed at ~ubuntu/RDFeasy.  Because I don't want to leak my Github credentials,  I edit the files on my local machine and then send them to the server that I test them on as I make changes.
+
+I have the basic scripts done now and I have the process running and the last critical piece left is something that knows when the load is done.  I wrote a `still_loading` script that checks the queue,  but I also want to see inactivity before I say we are out of the woods.  The load average looks hot during the load
+
+```
+$ cat /proc/loadavg
+2.37 1.95 1.95 5/163 3051
+```
+
+I like load average because it is averaged over some long time so we know if load average is low the system has been quiet for an extended time.  Note the $1, $2 and $3 fields are averaged over 1, 5 and 15 minutes.
+
+I think we'd get OK results with a script like
+
+```
+awk '{print ($1>0.05) ? 1 : 0}' < /proc/loadavg
+```
+
+so we pack that up as still_thinking.  The script `still_active` checks that the system is either loading or active and writes `1` to zero out if it is unsafe to shutdown.  You can check this by hand,  but it is also good for a programmatic check running inside or outside the system.
+
+You can do what you want,  but when I am working on anything that is going into an AMI,  I want to avoid keeping any credentials or passwords for services outside the server inside the server.  If we want to fully automate the process of creating an AMI (a worthy goal) the executive function needs to have a point-of-residence outside of the Virtuoso instance.  That could go into Haruhi.  If it's done that way,  any time that we need to do an AWS API call to change configuration,  it would be done outside the machine.
+
+The chink I see in that armor is that it would be reasonable for somebody (maybe even us) to load content from S3.  This could be moved with s3cmd onto an EBS disk created by the process,  or possibly using spare space on a SSD.
+
+## Packaging
+
+OK,  now we need a ~75GB EBS volume to keep the data on so we create and attach.
+
+```
+  sudo mkfs.ext4 /dev/xvdf
+  sudo mkdir /mnt/database
+  sudo mount /dev/xvdf /mnt/database
+  sudo chown -R ubuntu /mnt/database
+  sudo service virtuoso stop
+  time cp -r /usr/local/virtuoso-opensource/var/* /mnt/database
+  sudo service virtuoso start
+```
+
+the database boots up and answers queries so let's shut the database down and snapshot
+
+```
+  sudo service virtuoso stop
+```
+
+We also want to add something to the fstab so the new drive works
+
+sudo su
+echo "/dev/xvdf /usr/local/virtuoso-opensource/var/ auto defaults,noatime 0 3" >> /etc/fstab
