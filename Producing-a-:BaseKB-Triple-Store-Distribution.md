@@ -366,7 +366,12 @@ The copy back took 18 minutes once when I did it on the r3.xlarge and an hour wh
 I submit the query of doom with `isql`.
 
 ```
-sparql select ?s count(?s) as ?cnt { ?s ?p ?o .} group by ?s order by(?cnt) limit 10;
+sparql select ?s count(?s) as ?cnt { ?s ?p ?o .} group by ?s order by desc(?cnt) limit 10;
 ```
 
 and now I watch the virtuoso-temp.db file swell in size to more than 8GB.  Virtuoso is often running the system around 300% of CPU and I am seeing SSD I/O is bursty up to 50% busy.  (If we have to delete stuff,  shouldn't we enable TRIM on the SSD?)
+
+The query finished in 1600 seconds and the temp database expanded in size up to 13GB.  If you want to be paranoid,  let's say the temp database could be up to 1/3 of the size of the real database,  we shouldn't fill the disk more than 75%.  We could drop the `reserved-blocks-percentage` for the filesystem to zero since nothing runs as root on this partition,  thus free up a little space.  It looks like there is an option for TRIM support in mkfs.ext4 but this only affects the actual filesystem construction process.  It looks like supplying 'discard' to mount is a different business.
+
+Looking through [my old notes](http://basekb.com/docs/virtuoso.php),  I also see that I used to crank up the `MaxCheckpointRemap` to a high number and found this was essential in Virtuoso 6.  I'm wondering if this may help with the odd problem I'm experiencing that the system has a high CPU load for along time after the load is officially complete.
+
