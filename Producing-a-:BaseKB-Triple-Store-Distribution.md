@@ -375,3 +375,18 @@ The query finished in 1600 seconds and the temp database expanded in size up to 
 
 Looking through [my old notes](http://basekb.com/docs/virtuoso.php),  I also see that I used to crank up the `MaxCheckpointRemap` to a high number and found this was essential in Virtuoso 6.  I'm wondering if this may help with the odd problem I'm experiencing that the system has a high CPU load for along time after the load is officially complete.
 
+Some more thoughts about optimization.  Since an SSD volume is ephemeral and will go away if this instance is destroyed,  we could live dangerously and choose mount options and Virtuoso options that are focused on performance more than durability (if the power goes out we are dead) so according to [this article](http://blog.loxal.net/2009/04/tuning-ext4-for-performance-with.html) we should add the option values
+
+```
+noatime
+data=writeback
+barrier=0
+noatime
+commit=60      // something longer than the 5 which is usually used
+nouser_xattr
+```
+
+Tomorrow let's work out what we can do from the Virtuoso side.
+
+```
+
