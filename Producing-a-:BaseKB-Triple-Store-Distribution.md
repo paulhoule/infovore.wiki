@@ -386,7 +386,18 @@ commit=60      // something longer than the 5 which is usually used
 nouser_xattr
 ```
 
-Tomorrow let's work out what we can do from the Virtuoso side.
+Tomorrow let's work out what we can do from the Virtuoso side.  An oh yeah,  here are the things that come up when you run the 'top 10' query for subjects.
 
+```
+http://rdf.basekb.com/ns/m.02lx2r                                                 677802
+http://rdf.basekb.com/ns/m.0bnv1wf                                                375346
+http://rdf.basekb.com/ns/m.02hrh1q                                                364886
+http://rdf.basekb.com/ns/m.0290ngj                                                297244
+http://rdf.basekb.com/ns/m.0bnv1sz                                                279784
+http://rdf.basekb.com/ns/m.092s60c                                                274434
+http://rdf.basekb.com/ns/m.08mbj32                                                273731
+http://rdf.basekb.com/ns/m.08mbj5d                                                266589
+http://rdf.basekb.com/ns/m.08vh4w5                                                210193
+http://rdf.basekb.com/ns/m.02jbfk                                                 193498
 ```
 
