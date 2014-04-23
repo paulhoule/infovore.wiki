@@ -360,3 +360,13 @@ sudo mount /dev/xvdb /mnt/database
 sudo chown -R ubuntu /mnt/database
 time cp -r /usr/local/virtuoso-opensource/var/* /mnt/database
 ```
+
+The copy back took 18 minutes once when I did it on the r3.xlarge and an hour when I did it on the r3.xlarge.  It could be I got lucky once and unlucky the other.  I smashed my last database because I ran out of disk running a (simple but hard) query,  and the fact that my database took up 90% of the disk maybe meant I need more headroom,  so I've upgraded to the r3.2xlarge.  I have it stacked and I'm about ready to run Virtuoso
+
+I submit the query of doom with `isql`.
+
+```
+sparql select ?s count(?s) as ?cnt { ?s ?p ?o .} group by ?s order by(?cnt) limit 10;
+```
+
+and now I watch the virtuoso-temp.db file swell in size to more than 8GB.  Virtuoso is often running the system around 300% of CPU and I am seeing SSD I/O is bursty up to 50% busy.  (If we have to delete stuff,  shouldn't we enable TRIM on the SSD?)
