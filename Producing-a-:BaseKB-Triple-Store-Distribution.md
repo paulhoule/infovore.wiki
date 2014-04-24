@@ -481,3 +481,7 @@ I set the checkpoint to a minute and ran it again and got even worse results.  O
 ```
 
 This is not so good.  I wonder how it is I seem to have a much easier time with my laptop.  Another obvious thing to try is a lower concurrency version just hoping we can reduce the error rate enough that jobs can be done most of the time.  Another obvious thing is to look at BigData.
+
+Ok,  I did it again with 5 min between checkpoints and one single `rdf_loader_run()`;  it seems that the single bulk loader instance increased concurrency because eventually I saw CPU in the 700% range,  so there is no point in running more than one in Virtuoso 7.
+
+We got into the state where the load was officially done but the CPU consumption was around 200%.  I tried running `status()` and guess what...  at that point Virtuoso CPU consumption went to 0% and then I couldn't get any queries to work.  So it looks like I broke it again.  Let's try something else tomorrow.
