@@ -417,5 +417,67 @@ that strikes me as a little insubordinate,  so I go for the kill -9 and I see it
 I restart Virtuoso and find the crash recovery is working.
 
 ```
+18:43:41 built-in procedure "repl_undot_name" overruled by the RDBMS
+18:43:41 Roll forward started
+18:43:45     1000 transactions, 6108644 bytes replayed (0 %)
+18:43:50     2000 transactions, 14046528 bytes replayed (1 %)
+18:43:56     3000 transactions, 21912513 bytes replayed (1 %)
+18:44:01     4000 transactions, 29616737 bytes replayed (2 %)
+...
+18:58:02     162000 transactions, 1232570069 bytes replayed (98 %)
+18:58:07     163000 transactions, 1239725652 bytes replayed (99 %)
+18:58:12     163936 transactions, 1246404042 bytes replayed (100 %)
+18:58:12 Roll forward complete
+18:58:21 Checkpoint started
+18:58:21 Checkpoint finished, log reused
+```
+
+Note we have huge files,  one at 60G,  but the real trouble is that
 
 ```
+sparql select count(*) {?s ?p ?o . }
+```
+
+gives just 5764 triples,  which is what is in an 'empty' Virtuoso server.  We wound up with an empty database so this was a complete failure.
+
+One of the ideas of the last load was to make checkpoints few (and presumably big.)  An alternate approach is to make the checkpoints frequent so that they don't become big enough to have problems.  The checkpoints will compete with the other tasks,  but perhaps that won't be a problem.
+
+I set the checkpoint to a minute and ran it again and got even worse results.  One file had an error in the status table that said the transaction had been rolled back.  At that point I think a script could go through a list and re-load the files that failed.  Then I go upstairs to brush my teeth and come back to see the Virtuoso process is dead and it wailed in pain as it died
+
+```
+19:38:48 * Monitor: System is under high load. Adding cluster nodes or using more replicated copies may needed
+19:38:18 Free blob page refd start = 1353215 L=1353215
+19:38:18 Blob starting L=1353215 inconsistent before delete.  Not deleted
+19:38:48 * Monitor: System is under high load. Adding cluster nodes or using more replicated copies may needed
+19:41:28 ../../../../bin/virtuoso-t() [0x8bf48a]
+19:41:28 ../../../../bin/virtuoso-t() [0x8bf4e8]
+19:41:28 ../../../../bin/virtuoso-t() [0x475ab2]
+19:41:28 ../../../../bin/virtuoso-t() [0x47a28f]
+19:41:28 ../../../../bin/virtuoso-t() [0x517fa0]
+19:41:28 ../../../../bin/virtuoso-t() [0x80c3bd]
+19:41:28 ../../../../bin/virtuoso-t() [0x810bd1]
+19:41:28 ../../../../bin/virtuoso-t() [0x628fa3]
+19:41:28 ../../../../bin/virtuoso-t() [0x629c25]
+19:41:28 ../../../../bin/virtuoso-t() [0x5c3c67]
+19:41:28 ../../../../bin/virtuoso-t() [0x5dd8f9]
+19:41:28 ../../../../bin/virtuoso-t(insert_node_input+0x5d) [0x5c3f1d]
+19:41:28 ../../../../bin/virtuoso-t() [0x59a613]
+19:41:28 ../../../../bin/virtuoso-t() [0x59a6f9]
+19:41:28 ../../../../bin/virtuoso-t() [0x599295]
+19:41:28 ../../../../bin/virtuoso-t() [0x5c15a0]
+19:41:28 ../../../../bin/virtuoso-t() [0x5cb9da]
+19:41:28 ../../../../bin/virtuoso-t() [0x6504b1]
+19:41:28 ../../../../bin/virtuoso-t() [0x6518c2]
+19:41:28 ../../../../bin/virtuoso-t() [0x593908]
+19:41:28 ../../../../bin/virtuoso-t() [0x59bd27]
+19:41:28 ../../../../bin/virtuoso-t() [0x5c1662]
+19:41:28 ../../../../bin/virtuoso-t() [0x5cb9da]
+19:41:28 ../../../../bin/virtuoso-t() [0x4150bb]
+19:41:28 ../../../../bin/virtuoso-t() [0x4155b8]
+19:41:28 ../../../../bin/virtuoso-t() [0x8c74fc]
+19:41:28 /lib/x86_64-linux-gnu/libpthread.so.0(+0x7f6e) [0x7fe8be819f6e]
+19:41:28 /lib/x86_64-linux-gnu/libc.so.6(clone+0x6d) [0x7fe8be03c9cd]
+19:41:28 GPF: disk.c:1046 buffer not in the hash of the would be space of residence
+```
+
+This is not so good.  I wonder how it is I seem to have a much easier time with my laptop.  Another obvious thing to try is a lower concurrency version just hoping we can reduce the error rate enough that jobs can be done most of the time.  Another obvious thing is to look at BigData.
