@@ -403,4 +403,19 @@ http://rdf.basekb.com/ns/m.02jbfk                                               
 
 = Same load,  bigger machine
 
-To see if we can get some more headroom,  let's try scaling up to a bigger machine
+To see if we can get some more headroom,  let's try scaling up to a bigger machine.  I make optimizations aimed at the file system and virtuoso.  It all goes great for a while,  I have three rdf_loaders_run() running,  and almost 800% CPU consumption (great!) and then the three loaders completed,  then it runs for a few minutes at 200% CPU,  I do status(),  there is nothing running except for status(),  then I note CPU consumption went to 0%,  then I can't do status() because the Virtuoso endpoints at 1111 and 8890 are both dead although the process is still there.  Probably the normal shutdown script won't work,  so I guess it's killing time,  let's try for the hell of hit
+
+```
+sudo kill -HUP 2222
+18:38:17 Server received signal 1
+sudo kill 2222
+18:40:37 Server received signal 15
+```
+
+that strikes me as a little insubordinate,  so I go for the kill -9 and I see it in the list as a <defunct> process with condition Zsl.
+
+I restart Virtuoso and find the crash recovery is working.
+
+```
+
+```
