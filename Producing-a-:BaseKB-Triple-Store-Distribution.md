@@ -401,3 +401,6 @@ http://rdf.basekb.com/ns/m.08vh4w5                                              
 http://rdf.basekb.com/ns/m.02jbfk                                                 193498
 ```
 
+= Same load,  bigger machine
+
+To see if we can get some more headroom,  let's try scaling up to a bigger machine
