@@ -520,3 +520,9 @@ sudo service
 ```
 
 once I got the machine started I realized I had not raised the RAM limit but I know we are staying CPU bound almost all the time,  so I don't think we're running out of buffers.
+
+Ok,  after a few hours I try a few things.  I try `CHECKPOINT` and that completes in 7 seconds and the machine keeps barreling alone.
+
+I was impatient enough to try status() and I got another 'crash';  in this case note what happens is that you can no longer run queries through isql or port 8890.  The server process is still there,  it just is no longer responsive.
+
+Here's another plan.  Let's nuke the database,  reload,  and this time try shutting down after the load is done but the CPU is still high.  Let's see what happens.
