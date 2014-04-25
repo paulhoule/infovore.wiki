@@ -485,3 +485,38 @@ This is not so good.  I wonder how it is I seem to have a much easier time with 
 Ok,  I did it again with 5 min between checkpoints and one single `rdf_loader_run()`;  it seems that the single bulk loader instance increased concurrency because eventually I saw CPU in the 700% range,  so there is no point in running more than one in Virtuoso 7.
 
 We got into the state where the load was officially done but the CPU consumption was around 200%.  I tried running `status()` and guess what...  at that point Virtuoso CPU consumption went to 0% and then I couldn't get any queries to work.  So it looks like I broke it again.  Let's try something else tomorrow.
+
+----
+
+Today I'm feeling conservative and seeing that CPU is the bottleneck here,  not I/O,  I decide to back off all of those heavy customizations aimed at increasing I/O efficiency.  I also don't see any evidence that the system is accumulating large numbers of "double-copied" pages,  so I'm not cranking up that number.  On top of
+the current base (all this will go into the next base) I do
+
+```
+git clone https://github.com/paulhoule/RDFeasy.git
+sudo apt-get -y install atop
+echo >> .bashrc
+echo 'source $HOME/RDFeasy/lib/myBashRc' >> .bashrc
+```
+
+to install the tools,  then I mount the /dev/sdp filesystem from the console,  then I mount it
+
+```
+mkdir /mnt/data
+sudo mount /dev/xvdp1 /mnt/data
+```
+
+then
+
+```
+initialize_ssd
+schedule_small_load
+rdf_loader_run
+```
+
+Now the plan is to let it run (just one rdf_loader_run) until the load list is empty and the 5-min load average drops below 0.1 and whatever I do,  I do not run `status()`.  I'll shut the database down with
+
+```
+sudo service 
+```
+
+once I got the machine started I realized I had not raised the RAM limit but I know we are staying CPU bound almost all the time,  so I don't think we're running out of buffers.
