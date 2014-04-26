@@ -538,3 +538,14 @@ and got back the answer
 ```
 776100175
 ```
+
+this is as expected.  So let's say that this is the procedure.  Note that I'm seeing a Virtuoso db that is 52 GB,  less than I've seen at other times.  Note after the reboot Virtuoso is not consuming CPU so it doesn't seem to be completing unfinished work from whatever it was doing before.
+
+Let's be super-conservative and allocate 85GB for the EBS volume.  I go to the console to create the volume,  mount on /xvdf/.
+
+== Next steps
+
+I'd feel more comfortable about the different sized database issue if I knew what was going on,  but it's very possible that the size of a database is sensitive to it's loading history.  If I'm putting a product up it's going to be a free alpha test loader to send over to the OpenLink people so they can reproduce my 'irreproducable' bugs.
+
+Think about other things,  work on business development,  if I'm going to do anything in this area it is improve the automation by backporting the RDFeasy directory and other configuration changes back into the base image.  With that done I can ship out an AMI and instructions on how to break it over the wall to upstream.
+
