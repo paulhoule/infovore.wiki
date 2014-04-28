@@ -549,3 +549,24 @@ I'd feel more comfortable about the different sized database issue if I knew wha
 
 Think about other things,  work on business development,  if I'm going to do anything in this area it is improve the automation by backporting the RDFeasy directory and other configuration changes back into the base image.  With that done I can ship out an AMI and instructions on how to break it over the wall to upstream.
 
+== Shrinking the problem
+
+The goal now is to create an AMI that demonstrates the strange behavior (CPU runs long after load is 'complete')  This shouldn't be too hard.
+
+Here is what I did.  I created a new base AMI that adds the RDFEasy directory,  atop and such.  I started an r3.large. I created a `schedule_tiny_load` script which contains
+
+```
+cd /mnt/data/sieved
+
+schedule_load_basekb a
+schedule_load_basekb key
+schedule_load_basekb label
+```
+
+and I mounted the EBS volume with the RDF data files.  My belief is that there is some set of files I can run,  other than the complete set,  which will trigger the problem.  Here are a couple of possibilities
+
+1. This always happens (but doesn't get noticed when the data is small)
+2. This happens when the number of triples (or size of data) hits a threshold
+3. There is some particular file that contains toxic data that causes the problem.
+
+I don't believe (1) because I've never noticed this behavior when I was loading the 'a' file.  To search for (2) a logical approach is to do a binary search,  which ought to find the threshold in 3 steps.  It might be interesting to do a run loading only the threshold file since there is some possibility that's a toxic file.
