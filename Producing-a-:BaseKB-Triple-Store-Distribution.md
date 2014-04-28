@@ -570,3 +570,11 @@ and I mounted the EBS volume with the RDF data files.  My belief is that there i
 3. There is some particular file that contains toxic data that causes the problem.
 
 I don't believe (1) because I've never noticed this behavior when I was loading the 'a' file.  To search for (2) a logical approach is to do a binary search,  which ought to find the threshold in 3 steps.  It might be interesting to do a run loading only the threshold file since there is some possibility that's a toxic file.
+
+I just did the experiment,  ran that set,  and found that VOS was running about 200% of CPU after those three files completed loading.
+
+Now I believe the "toxic file" hypothesis,  because I think what's happening is that the system is doing full text indexing in the background.  This explains all of the observations such as CPU running forever,  database size increasing and such.
+
+I predict then that text-heavy files such as key or label will provoke the "problem" but that it won't be provoked by files like a or links that have nothing linkable in them.
+
+I want to test this idea by disabling full text search and seeing if the phenomenon stops.
