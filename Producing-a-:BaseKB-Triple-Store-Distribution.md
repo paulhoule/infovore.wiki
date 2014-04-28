@@ -577,4 +577,239 @@ Now I believe the "toxic file" hypothesis,  because I think what's happening is 
 
 I predict then that text-heavy files such as key or label will provoke the "problem" but that it won't be provoked by files like a or links that have nothing linkable in them.
 
-I want to test this idea by disabling full text search and seeing if the phenomenon stops.
+I want to test this idea by disabling full text search and seeing if the phenomenon stops.  The FT index stuff is documented here:
+
+http://docs.openlinksw.com/virtuoso/sparqlextensions.html
+
+And if I look at the rules table
+
+```
+select * from rdf_obj_ft_rules;
+```
+
+I see that the system is configured to index all triples.  I can just turn this off and the problem goes away.  I try to provoke the "status()" bug.  The first time I try it takes a while and I thought maybe I killed it,  but it comes back in a few seconds.  The second time I call it I get back what's below.  The interesting thing is I've seen that IER INTERNAL thing the last time status() worked before.
+
+```
+OpenLink Virtuoso  Server
+Version 07.10.3208-pthreads for Linux as of Apr 18 2014
+Started on: 2014-04-28 19:30 GMT+0
+
+Database Status:
+  File size 0, 5453568 pages, 1574714 free.
+  2720000 buffers, 2703681 used, 1341179 dirty 0 wired down, repl age 10629179 0 w. io 1 w/crsr.
+  Disk Usage: 339516 reads avg 0 msec, 0% r 0% w last  194 s, 4992145 writes flush      64.82 MB,
+    1981 read ahead, batch = 121.  Autocompact 3262926 in 2387654 out, 26% saved col ac: 288980 in 29% saved.
+Gate:  238 2nd in reads, 0 gate write waits, 0 in while read 0 busy scrap.
+Log = /usr/local/virtuoso-opensource/var/lib/virtuoso/db/virtuoso.trx, 4815043721 bytes
+1860 pages have been changed since last backup (in checkpoint state)
+Current backup timestamp: 0x0000-0x00-0x00
+Last backup date: unknown
+Clients: 286 connects, max 2 concurrent
+RPC: 1148 calls, -198 pending, 1 max until now, 0 queued, 259 burst reads (22%), 0 second 2M large, 906M max
+Checkpoint Remap 38 pages, 0 mapped back. 0 s atomic time.
+    DB master 5453568 total 1574710 free 38 remap 1 mapped back
+   temp  256 total 250 free
+
+Lock Status: 0 deadlocks of which 0 2r1w, 0 waits,
+   Currently 2 threads running 0 threads waiting 0 threads in vdb.
+Pending:
+  1512451: IEP INTERNAL
+  1512452: IEP INTERNAL
+  1512453: IEP INTERNAL
+  1512454: IEP INTERNAL
+  5236997: IER INTERNAL
+      21: IER INTERNAL
+      86: IER INTERNAL
+      55: IER INTERNAL
+  5408775: IER INTERNAL
+      26: IER INTERNAL
+  5077515: IER INTERNAL
+      3: IER INTERNAL
+  5078543: IER INTERNAL
+      0: IER INTERNAL
+  2883344: IER INTERNAL
+      87: IER INTERNAL
+  1219344: IER INTERNAL
+      27: IER INTERNAL
+  5124626: IER INTERNAL
+      0: IER INTERNAL
+      22: IER INTERNAL
+  2303250: IER INTERNAL
+      33: IER INTERNAL
+  5199892: IER INTERNAL
+      4: IER INTERNAL
+  5120023: IER INTERNAL
+      69: IER INTERNAL
+  1602585: IER INTERNAL
+      113: IER INTERNAL
+  5200923: IER INTERNAL
+      67: IER INTERNAL
+  5077025: IER INTERNAL
+      5: IER INTERNAL
+  5118241: IER INTERNAL
+      30: IER INTERNAL
+  5117217: IER INTERNAL
+      65: IER INTERNAL
+      134: IER INTERNAL
+  5066274: IER INTERNAL
+      8: IER INTERNAL
+  5127971: IER INTERNAL
+      53: IER INTERNAL
+  1767971: IER INTERNAL
+      6: IER INTERNAL
+  5243939: IER INTERNAL
+      5: IER INTERNAL
+  5263399: IER INTERNAL
+      51: IER INTERNAL
+  2752039: IER INTERNAL
+      113: IER INTERNAL
+  1920296: IER INTERNAL
+      58: IER INTERNAL
+  4762413: IER INTERNAL
+      70: IER INTERNAL
+  4180014: IER INTERNAL
+      108: IER INTERNAL
+  5452343: IER INTERNAL
+      0: IER INTERNAL
+  5148219: IER INTERNAL
+      0: IER INTERNAL
+  5077567: IER INTERNAL
+      9: IER INTERNAL
+  5145664: IER INTERNAL
+      90: IER INTERNAL
+  5232192: IER INTERNAL
+      3: IER INTERNAL
+  1954627: IER INTERNAL
+      80: IER INTERNAL
+  5187653: IER INTERNAL
+      4: IER INTERNAL
+  835141: IER INTERNAL
+      44: IER INTERNAL
+  1954632: IER INTERNAL
+      69: IER INTERNAL
+  4623692: IER INTERNAL
+      34: IER INTERNAL
+  4604494: IER INTERNAL
+      31: IER INTERNAL
+  1954639: IER INTERNAL
+      52: IER INTERNAL
+  2347858: IER INTERNAL
+      2: IER INTERNAL
+  5066580: IER INTERNAL
+      3: IER INTERNAL
+  3348312: IER INTERNAL
+      6: IER INTERNAL
+  1954661: IER INTERNAL
+      37: IER INTERNAL
+  1954662: IER INTERNAL
+      22: IER INTERNAL
+  5277032: IER INTERNAL
+      72: IER INTERNAL
+  2020458: IER INTERNAL
+      7: IER INTERNAL
+  1102961: IER INTERNAL
+      50: IER INTERNAL
+  2347889: IER INTERNAL
+      0: IER INTERNAL
+  1507445: IER INTERNAL
+      7: IER INTERNAL
+  1616504: IER INTERNAL
+      0: IER INTERNAL
+      62: IER INTERNAL
+  5267065: IER INTERNAL
+      16: IER INTERNAL
+  1507452: IER INTERNAL
+      54: IER INTERNAL
+  5235333: IER INTERNAL
+      65: IER INTERNAL
+  5089926: IER INTERNAL
+      12: IER INTERNAL
+  2752136: IER INTERNAL
+      31: IER INTERNAL
+  1836424: IER INTERNAL
+      58: IER INTERNAL
+  5248651: IER INTERNAL
+      82: IER INTERNAL
+  2568587: IER INTERNAL
+      186: IER INTERNAL
+  5248655: IER INTERNAL
+      11: IER INTERNAL
+  4604565: IER INTERNAL
+      29: IER INTERNAL
+      30: IER INTERNAL
+  4052126: IER INTERNAL
+      51: IER INTERNAL
+  5315493: IER INTERNAL
+      6: IER INTERNAL
+  1675177: IER INTERNAL
+      28: IER INTERNAL
+      27: IER INTERNAL
+  1766321: IER INTERNAL
+      106: IER INTERNAL
+  1232563: IER INTERNAL
+      27: IER INTERNAL
+  3497651: IER INTERNAL
+      21: IER INTERNAL
+  946612: IER INTERNAL
+      2: IER INTERNAL
+  1919416: IER INTERNAL
+      39: IER INTERNAL
+  5318840: IER INTERNAL
+      6: IER INTERNAL
+      7: IER INTERNAL
+  3216825: IER INTERNAL
+      32: IER INTERNAL
+  3319748: IER INTERNAL
+      98: IER INTERNAL
+  4446150: IER INTERNAL
+      58: IER INTERNAL
+  1919430: IER INTERNAL
+      2: IER INTERNAL
+  1602760: IER INTERNAL
+      27: IER INTERNAL
+  5126090: IER INTERNAL
+      141: IER INTERNAL
+  1837003: IER INTERNAL
+      6: IER INTERNAL
+  5128140: IER INTERNAL
+      48: IER INTERNAL
+  5148370: IER INTERNAL
+      36: IER INTERNAL
+  4495836: IER INTERNAL
+      63: IER INTERNAL
+  5079264: IER INTERNAL
+      16: IER INTERNAL
+  5095395: IER INTERNAL
+      90: IER INTERNAL
+  1048812: IER INTERNAL
+      80: IER INTERNAL
+  3319791: IER INTERNAL
+      123: IER INTERNAL
+  3022833: IER INTERNAL
+      41: IER INTERNAL
+  5081075: IER INTERNAL
+      120: IER INTERNAL
+  1579508: IER INTERNAL
+      34: IER INTERNAL
+  5067259: IER INTERNAL
+      75: IER INTERNAL
+
+Client 1111:286:  Account: dba, 484 bytes in, 2811 bytes out, 1 stmts.
+PID: 3736, OS: unix, Application: unknown, IP#: 127.0.0.1
+Transaction status: PENDING, 1 threads.
+Locks:
+
+
+Running Statements:
+ Time (msec) Text
+         309 status()
+
+
+Hash indexes
+
+
+217 Rows. -- 311 msec.
+
+```
+
+The third time is the charm.  I call `status()` and then Virtuoso hits 0% CPU and I can't get any answers out of it at all.
