@@ -820,3 +820,36 @@ I add a script to turn off indexing,  run it,  and then virtuoso loads the `smal
 
 At this point I switch fulltext indexing on and the CPU goes up.
 
+A few hours later I see the CPU oscillating up and down and ominous messages in the log.  I saw the database growing to 70GB,  far beyond the usual size this database ends up at with the FT index 65GB.  It ran out of disk.  
+
+```
+16:09:26 Write load high relative to disk write throughput.  Flushing at        51 MB/s while application is making dirty pages at        23 MB/s. Doing a second flushing pass before checkpoint
+16:11:17 Checkpoint started
+16:11:48 Checkpoint finished, log reused
+16:31:53 * Monitor: Locks are held for a long time
+17:13:30 Write load high relative to disk write throughput.  Flushing at        53 MB/s while application is making dirty pages at        30 MB/s. Doing a second flushing pass before checkpoint
+17:14:51 Write wait on column page 5211189.  Waits should be on the index leaf page, except when col page is held for read by background write
+17:15:16 Checkpoint started
+17:16:44 Checkpoint removed 4653 MB of remapped pages, leaving 15 MB. Duration     51.29 s.  To save this time, increase MaxCheckpointRemap and/or set Unremap quota to 0 in ini file.
+17:16:49 Checkpoint finished, log reused
+18:03:01 PL LOG: No more files to load. Loader has finished,
+18:20:19 Checkpoint started
+18:21:35 Checkpoint removed 6511 MB of remapped pages, leaving 15 MB. Duration     75.38 s.  To save this time, increase MaxCheckpointRemap and/or set Unremap quota to 0 in ini file.
+18:21:40 Checkpoint finished, log reused
+18:21:41 Checkpoint started
+18:21:41 Checkpoint finished, log reused
+22:02:55 Checkpoint started
+22:04:44 Checkpoint removed 9112 MB of remapped pages, leaving 15 MB. Duration     106.4 s.  To save this time, increase MaxCheckpointRemap and/or set Unremap quota to 0 in ini file.
+22:04:49 Checkpoint finished, log reused
+23:30:50 Out of disk space for log
+23:30:50 Out of disk space for log
+23:30:50 Scheduler error 40004 : SR174: Log out of disk : Problem writing to the transaction log
+23:31:35 Checkpoint started
+23:31:38 Checkpoint finished, log reused
+```
+
+Here is the graphic of CPU usage
+
+![cpu chart](https://github.com/paulhoule/images/raw/master/OutOfDisk.PNG)
+
+The ft index build seemed to run for a while at a steady space and then it got unstable and ran out of disk.  At this point I think the fulltext index is definitely not part of the MVP and the problem gets kicked to upstream.
