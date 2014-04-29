@@ -813,3 +813,10 @@ Hash indexes
 ```
 
 The third time is the charm.  I call `status()` and then Virtuoso hits 0% CPU and I can't get any answers out of it at all.
+
+## The way out
+
+I add a script to turn off indexing,  run it,  and then virtuoso loads the `small` set in about 3.5 hours on the r2.xlarge.  Great!  The CPU doesn't run afterwards,  and we wind up with a file that is 55 decimal GB.
+
+At this point I switch fulltext indexing on and the CPU goes up.
+
