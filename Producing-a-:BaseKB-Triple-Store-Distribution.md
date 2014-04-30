@@ -871,7 +871,8 @@ Here we have a simple script for doing it manually,  which can be turned into an
 11. wait_and_beep still_loading
 12. [create EBS database volume]
 13. [add EBS database volume /dev/xvdp1
-14 ** run TBC script to dump database contents to EBS **
-15. shred_evidence_and_halt
+14. copy_to_ebs
+15. add fstab entry for new data volume
+16. shred_evidence_and_halt
 
 (If I was automating this I would have written that and...  poof it's in code!)  Note that this implies a synchronous computing style which is easy to reason about but isn't particularly reliable in the large.
