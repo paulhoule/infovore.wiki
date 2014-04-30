@@ -853,3 +853,25 @@ Here is the graphic of CPU usage
 ![cpu chart](https://github.com/paulhoule/images/raw/master/OutOfDisk.PNG)
 
 The ft index build seemed to run for a while at a steady space and then it got unstable and ran out of disk.  At this point I think the fulltext index is definitely not part of the MVP and the problem gets kicked to upstream.
+
+## Modelling success
+
+Here we have a simple script for doing it manually,  which can be turned into an automated procedure:
+
+1. [Start up instance from Base AMI in same AZ as the data drive]
+2. sudo apt-get update
+3. sudo apt-get upgrade -y     # what about a kernel upgrade?
+4. In pre-packaging development I'd do cd RDFeasy; git pull
+5. initialize_ssd
+6. disable_fulltext # after some delay so Virtuoso can get back up (need wait on Virtuoso function)
+7. [mount data drive on /dev/xvdp1]
+8. sudo mkdir /mnt/data ; sudo mount /dev/xvdp1 /mnt/data
+9. schedule_small_load
+10. rdf_loader_run
+11. wait_and_beep still_loading
+12. [create EBS database volume]
+13. [add EBS database volume /dev/xvdp1
+14 ** run TBC script to dump database contents to EBS **
+15. shred_evidence_and_halt
+
+(If I was automating this I would have written that and...  poof it's in code!)  Note that this implies a synchronous computing style which is easy to reason about but isn't particularly reliable in the large.
