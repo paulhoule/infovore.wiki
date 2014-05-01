@@ -876,3 +876,24 @@ Here we have a simple script for doing it manually,  which can be turned into an
 16. shred_evidence_and_halt
 
 (If I was automating this I would have written that and...  poof it's in code!)  Note that this implies a synchronous computing style which is easy to reason about but isn't particularly reliable in the large.
+
+## Details, Details
+
+So I did all that and tried to run the `group ?s` query as a torture test against an EBS volume and was unable to get results even though I think the triple store was undamaged.  I'm still dealing with AMZN paperwork,  so I might as well get the script that copies to EBS into what get released.
+
+I tried running the 'copy' script and it failed to shut down Virtuoso at the beginning.  When that was investigated the logs showed that Virtuoso was taking a Checkpoint:
+
+```
+17:33:00 Roll forward started
+17:33:00 Roll forward complete
+17:33:16 Checkpoint started
+17:35:39 Checkpoint removed 14 MB of remapped pages, leaving 0 MB. Duration     141.9 s.  To save this time, increase MaxCheckpointRemap and/or set Unremap quota to 0 in ini file.
+17:37:03 Checkpoint finished, log reused
+17:37:03 HTTP/WebDAV server online at 8890
+17:37:03 Server online at 1111 (pid 1097)
+```
+
+5 minutes of startup latency isn't the end of the world but to automate the process we need to wait until Virtuoso is in a good state.  Increasing the the `MaxCheckpointRemap` would be good and that we could `CHECKPOINT` Virtuoso before we image it.
+
+I guess the state that we need to wait in is "virtuoso process running BUT NOT answering queries" although sometimes the server gets in that state and it will never get out of it because it is b0rked for good.
+
