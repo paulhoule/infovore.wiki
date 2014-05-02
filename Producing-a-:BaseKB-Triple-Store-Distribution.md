@@ -902,3 +902,7 @@ Ok,  I managed to switch over to SSD and run the ?s GROUP query in 1134 seconds 
 ## Final Battle
 
 So the product looks good and the AMZN paperwork is even in order but reading the AWS Marketplace requirements I see that I am not allowed to package an AMI that has a default password on it,  so I need to make something that generates a password (easy) sets it in the database (may be tricky because the database can take 5 min to wake up...) and then puts the credentials somewhere the shutdown script and ISQL can find them.  Bonus point for having a least-privilege shutdown script.
+
+So there is documentation and it turns out there are three accounts with default passwords
+
+http://docs.openlinksw.com/virtuoso/newadminui.html
