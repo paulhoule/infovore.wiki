@@ -9,7 +9,9 @@ Right now I am writing the exact sequence of steps I use to create :BaseKB.  Soo
 4) Run the (not open source) downloader script by going to /infovore/new/data-movin/freebaseDownloader and running 
 
 ```
-nohup mvn exec:java -Dexec.mainClass=com.ontology2.freebaseDownloader.Main -Dexec.args="run download" &
+nohup mvn exec:java \
+  -Dexec.mainClass=com.ontology2.freebaseDownloader.Main \
+  -Dexec.args="run download" &
 ```
 
 This script will run for several hours as it downloads the Freebase dump,  splits it into segments,  and uploads the segments to Amazon S3.
