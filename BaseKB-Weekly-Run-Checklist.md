@@ -11,3 +11,4 @@ nohup mvn exec:java -Dexec.mainClass=com.ontology2.freebaseDownloader.Main -Dexe
 
 This script will run for several hours as it downloads the Freebase dump,  splits it into segments,  and uploads the segments to Amazon S3.
 
+5. Alive
