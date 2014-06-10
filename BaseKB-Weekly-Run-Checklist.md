@@ -8,3 +8,6 @@ Right now I am writing the exact sequence of steps I use to create :BaseKB.  Soo
 ```
 nohup mvn exec:java -Dexec.mainClass=com.ontology2.freebaseDownloader.Main -Dexec.args="run download" &
 ```
+
+This script will run for several hours as it downloads the Freebase dump,  splits it into segments,  and uploads the segments to Amazon S3.
+
