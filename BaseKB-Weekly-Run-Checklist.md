@@ -14,4 +14,8 @@ nohup mvn exec:java -Dexec.mainClass=com.ontology2.freebaseDownloader.Main -Dexe
 
 This script will run for several hours as it downloads the Freebase dump,  splits it into segments,  and uploads the segments to Amazon S3.
 
-5) Alive
+5) source /infovore/infovore/haruhi/target/path.sh (Bake into configuration)
+
+6) haruhi run flow -clusterId largeAwsCluster basekbNowFlow s3n://freebase-dumps/ yyyy-mm-dd-aa-bb s3n://basekb-now/
+
+7) sometool yyyy-mm-dd-aa-bb   -- to be written script that will update the release database and create the script on some other page
