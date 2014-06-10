@@ -18,4 +18,4 @@ This script will run for several hours as it downloads the Freebase dump,  split
 
 6) haruhi run flow -clusterId largeAwsCluster basekbNowFlow s3n://freebase-dumps/ yyyy-mm-dd-aa-bb s3n://basekb-now/
 
-7) sometool yyyy-mm-dd-aa-bb   -- to be written script that will update the release database and create the script on some other page
+7) sometool yyyy-mm-dd-aa-bb   -- to be written script that will update the release database and create the release notes on the Github wiki
