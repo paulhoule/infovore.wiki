@@ -27,3 +27,9 @@ Data from :BaseKB can be viewed in the OpenLink LOD cloud,  see for example:
 [JP Morgan Chase](http://lod.openlinksw.com/describe/?uri=http%3A%2F%2Frdf.basekb.com%2Fns%2Fm.01hlwv)
 
 [Alcoa Inc.](http://lod.openlinksw.com/describe/?uri=http%3A%2F%2Frdf.basekb.com%2Fns%2Fm.02fk36)
+
+**Information about BaseKB users**
+
+We did a poll of people who registered to use an early version of :BaseKB and got the following result about their choice of tools:
+
+[Popular tools for :BaseKB users](http://www.slideshare.net/paulahoule/popular-tools-for-basekb-users)
