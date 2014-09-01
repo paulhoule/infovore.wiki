@@ -18,7 +18,7 @@ Linernotes.com uses :BaseKB as a source of information about artists, albums and
 
 [They Might Be Giants](http://www.linernotes.com/o/1/183d6ef6-e161-47ff-9085-063c8b897e97)
 
-** OpenLink Software's LOD cloud **
+** OpenLink Software LOD cloud **
 
 Data from :BaseKB can be viewed in the OpenLink LOD cloud,  see for example:
 
