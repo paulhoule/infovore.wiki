@@ -13,3 +13,11 @@ Linernotes.com uses :BaseKB as a source of information about artists, albums and
 [Daniel Dumile](http://www.linernotes.com/o/1/188711ed-c99b-439c-844a-ca831f63a727)
 [Shonen Knife](http://www.linernotes.com/o/1/5089b746-7612-4a13-9153-33ff2560e161)
 [They Might Be Giants](http://www.linernotes.com/o/1/183d6ef6-e161-47ff-9085-063c8b897e97)
+
+** OpenLink Software's LOD cloud **
+
+Data from :BaseKB can be viewed in the OpenLink LOD cloud,  see for example:
+
+[Prime Minister](http://lod.openlinksw.com/describe/?uri=http%3A%2F%2Frdf.basekb.com%2Fns%2Fm.060bp)
+[JP Morgan Chase](http://lod.openlinksw.com/describe/?uri=http%3A%2F%2Frdf.basekb.com%2Fns%2Fm.01hlwv)
+[Alcoa Inc.](http://lod.openlinksw.com/describe/?uri=http%3A%2F%2Frdf.basekb.com%2Fns%2Fm.02fk36)
