@@ -24,6 +24,8 @@ Bakemono contains a number of applications (see the [list of applications](wiki/
 To get started quickly,  see [Hadoop for the Impatient](wiki/Hadoop-For-The-Impatient),  how to [run your own Jar](paulhoule/infovore/wiki/Running-your-own-JAR-with-Haruhi) and how to use [Persistent AWS Clusters](https://github.com/paulhoule/infovore/wiki/Persistent-AWS-Clusters)
 Paul's gave a talk about the application of Infovore to Freebase at SemtechBiz 2013 NY -- see the [slides](http://www.slideshare.net/paulahoule/exploring-our-world-with-freebase). 
 
+See [Academic Papers About BaseKB](/paulhoule/infovore/wiki/Academic-Papers-About-BaseKB) and [Projects that use :BaseKB](https://github.com/paulhoule/infovore/wiki/Projects-that-use-BaseKB)
+
 ### Infovore 2 Documentation
 
 * Editions of :BaseKB
