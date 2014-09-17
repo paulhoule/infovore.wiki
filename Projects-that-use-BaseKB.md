@@ -8,6 +8,8 @@ This site is an [LEI Lookup](http://legalentityidentifier.info/lei/lookup/) serv
 
 [JP Morgan](https://legalentityidentifier.info/lei/get/8I5DZWZKVSZI1NUHU748)
 
+[... and even more](https://github.com/paulhoule/infovore/wiki/Three-way-Match-test)
+
 **linernotes.com**
 
 Linernotes.com uses :BaseKB as a source of information about artists, albums and music tracks.  Although the front page is not currently operational,  it is still possible to browse detail pages and search.  Some examples are
