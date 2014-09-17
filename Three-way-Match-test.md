@@ -1,6 +1,5 @@
 Here is are some results from match testing
 
-```
 [VERIZON COMMUNICATIONS INC](https://legalentityidentifier.info/get/2S72QS2UO2OESLG6Y829)
 
 [PIONEER NATURAL RESOURCES CO](https://legalentityidentifier.info/get/FY8JBF7CCL2VE4F1B628)
