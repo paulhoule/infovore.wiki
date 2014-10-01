@@ -1,9 +1,3 @@
-## Supporting Infovore and :BaseKB
-
-We spend hundreds of dollars a month to store,  transfer and process data files.  Please join
-<a href="https://www.gittip.com/">Gratipay</a> and sign up to make a <a href="https://www.gittip.com/paulhoule/">small weekly contribution</a> to keep this data
-free.
-
 ## Version 2
 
 [![Build Status](https://travis-ci.org/paulhoule/infovore.png?branch=master)](https://travis-ci.org/paulhoule/infovore)
