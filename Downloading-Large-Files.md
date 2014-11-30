@@ -37,6 +37,8 @@ will reliably download all of the files associated with this release.
 
 Requester paid downloads cost 12 cents per GB unless you qualify for a bulk discount or if your usage is covered by the free usage tier.  Downloading a 20GB file (about the size of a current Freebase dump) costs $2.40.
 
+Note that older versions of s3cmd are shipping with recent Linux distributions;  these older versions do not support "Requester Pays" downloads.  If your distribution has an old s3cmd,  upgrade to the latest version (currently 1.5.0-rc1) and let go.
+
 ## s3browser
 
 Some people run Windows and like GUI programs,  such as [http://s3browser.com/](http://s3browser.com/).  Using s3browser,  the experience is a lot like `s3cmd`,  except that you have a nice GUI.
