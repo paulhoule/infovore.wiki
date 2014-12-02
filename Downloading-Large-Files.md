@@ -30,7 +30,7 @@ Many :BaseKB products are hash partitioned into multiple files and stored in req
 s3cmd can recursively download the contents of a directory,  so something like
 
 ```
-s3cmd get --add-header="x-amz-request-payer:requester" -r s3://basekb-lime/freebase-rdf-2013-09-15-00-00/ .
+s3cmd get --add-header="x-amz-request-payer:requester" -r s3://basekb-now/2014-11-23-00-00/ .
 ```
 
 will reliably download all of the files associated with this release.
